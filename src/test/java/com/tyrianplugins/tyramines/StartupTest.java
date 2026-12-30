@@ -16,6 +16,15 @@ class StartupTest {
             TyraMines plugin = MockBukkit.load(TyraMines.class);
             assertTrue(plugin.isEnabled());
             server.getScheduler().performTicks(40);
+            System.out.println("STARTED OK");
+            for (var sub : new com.tyrianplugins.tyramines.command.TyraCommand(plugin).getSubCommands()) {
+                try {
+                    System.out.println("command " + sub.getName() + " " + sub.createNodes().size());
+                } catch (Throwable t) {
+                    System.out.println("BROKEN " + sub.getName());
+                    t.printStackTrace(System.out);
+                }
+            }
         } catch (Throwable t) {
             t.printStackTrace(System.out);
             throw t;
