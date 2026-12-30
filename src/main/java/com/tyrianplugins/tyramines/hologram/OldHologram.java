@@ -20,7 +20,7 @@ import java.util.Objects;
  * stand per row, with the text as its name or the item on its head. For them, ViaVersion would show every text display
  * as a name at the hologram's position, all on top of each other. Sizes, outlines and backgrounds don't exist there.
  */
-final class OldHologram {
+class OldHologram {
 
     /** From one row of text to the next. A name is 0.25 blocks high. */
     private static final double TEXT_HEIGHT = 0.28;
@@ -76,9 +76,14 @@ final class OldHologram {
         return true;
     }
 
-    private static ArmorStand stand(Location at, Row row) {
+    /** Nobody sees it unless it's shown to them. Its own method because tests can't simulate it. */
+    void hideByDefault(ArmorStand stand) {
+        stand.setVisibleByDefault(false);
+    }
+
+    private ArmorStand stand(Location at, Row row) {
         return at.getWorld().spawn(at, ArmorStand.class, stand -> {
-            stand.setVisibleByDefault(false);
+            hideByDefault(stand);
             stand.setPersistent(false);
             stand.setVisible(false);
             stand.setMarker(true); // no hitbox: never in the way of mining

@@ -74,8 +74,13 @@ class OldClientsTest {
     @Test
     void rowsAreBelowEachOtherAndChangeWithTheText() {
         PlayerMock old = server.addPlayer();
-        PlayerMock modern = server.addPlayer();
-        OldHologram hologram = new OldHologram();
+        int[] hidden = {0};
+        OldHologram hologram = new OldHologram() {
+            @Override
+            void hideByDefault(ArmorStand stand) { // not simulated
+                hidden[0]++;
+            }
+        };
         Location at = new Location(world, 1.5, 30, 1.5);
         ItemStack block = new ItemStack(Material.GOLD_BLOCK);
         hologram.show(plugin, at, List.of(new Row(Component.text("pvp"), null, null),
@@ -85,7 +90,8 @@ class OldClientsTest {
                 first.stream().map(ArmorStand::customName).toList());
         assertEquals(0.28, first.get(0).getLocation().getY() - first.get(1).getLocation().getY(), 1e-6);
         assertTrue(first.stream().allMatch(stand -> stand.isMarker() && !stand.isVisible()
-                && stand.isCustomNameVisible() && old.canSee(stand) && !modern.canSee(stand)));
+                && stand.isCustomNameVisible() && old.canSee(stand)));
+        assertEquals(2, hidden[0]);
 
         // The countdown changes: the same armor stands
         hologram.show(plugin, at, List.of(new Row(Component.text("pvp"), null, null),
