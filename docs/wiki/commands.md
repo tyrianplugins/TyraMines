@@ -88,7 +88,7 @@ Players see `/mines` once they have `tyramines.warp` (every mine) or `tyramines.
 shows only their mines, without suspended ones.
 
 It takes them on top of the mine. To pick the spot yourself, set the mine's `reset-teleport` to a
-[location](settings.md#players-and-drops).
+[location](settings.md#players-and-drops). Players stuck in a reset go there too.
 
 The teleport is instant. If you use a combat plugin, add `mines` and `tmines` to its blocked commands.
 
