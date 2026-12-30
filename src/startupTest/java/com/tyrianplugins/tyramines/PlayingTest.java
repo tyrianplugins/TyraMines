@@ -8,11 +8,13 @@ import com.tyrianplugins.tyramines.gui.MineListMenu;
 import com.tyrianplugins.tyramines.gui.MineMenu;
 import com.tyrianplugins.tyramines.gui.ResetConditionsMenu;
 import com.tyrianplugins.tyramines.gui.WarpMenu;
+import com.tyrianplugins.tyramines.model.MineSettings;
 import com.tyrianplugins.tyramines.model.RegionDefinition;
 import com.tyrianplugins.tyramines.runtime.Mine;
 import com.tyrianplugins.tyramines.utils.Presets;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import org.bukkit.Material;
+import org.bukkit.command.CommandSender;
 import org.bukkit.event.inventory.ClickType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -69,11 +71,10 @@ class PlayingTest {
         return player;
     }
 
-    private void run(PlayerMock player, String command) throws CommandSyntaxException {
+    private void run(CommandSender sender, String command) throws CommandSyntaxException {
         commands.execute(command, (CommandSourceStack) Proxy.newProxyInstance(getClass().getClassLoader(),
                 new Class<?>[]{CommandSourceStack.class}, (proxy, method, args) -> switch (method.getName()) {
-                    case "getSender", "getExecutor" -> player;
-                    case "getLocation" -> player.getLocation();
+                    case "getSender" -> sender;
                     default -> null;
                 }));
     }
@@ -95,7 +96,7 @@ class PlayingTest {
         mine.state().skipReset(1); // long overdue
         server.getScheduler().performTicks(3);
         assertEquals(1, mine.state().lastReset());
-        run(admin, "resume gold");
+        run(server.getConsoleSender(), "resume gold");
         server.getScheduler().performTicks(3);
         assertFalse(mine.definition().reset().paused());
         assertTrue(plugin.getResetScheduler().secondsUntilReset(mine, System.currentTimeMillis() + 2000)
@@ -137,11 +138,15 @@ class PlayingTest {
         assertNotNull(player.getOpenInventory().getTopInventory().getItem(0));
         assertNull(player.getOpenInventory().getTopInventory().getItem(1), "not the vip mine");
         assertThrows(CommandSyntaxException.class, () -> run(player, "warp vip"));
+        // Its own spot: looking for room above the mine isn't simulated
+        plugin.getMineRegistry().update(mine, mine.definition().withSettings(mine.definition().settings()
+                .withResetTeleport(MineSettings.ResetTeleport.LOCATION,
+                        new MineSettings.Position("world", 50.5, 20, 60.5, 90, 0))));
         // What the click listener calls; the listener itself isn't simulated
         Method click = Menu.class.getDeclaredMethod("click", int.class, ClickType.class);
         click.setAccessible(true);
         click.invoke(menu(player), 0, ClickType.LEFT);
-        assertEquals(13, player.getLocation().getY());
-        assertEquals(2, player.getLocation().getX(), 0.51);
+        assertEquals(50.5, player.getLocation().getX());
+        assertEquals(20, player.getLocation().getY());
     }
 }
