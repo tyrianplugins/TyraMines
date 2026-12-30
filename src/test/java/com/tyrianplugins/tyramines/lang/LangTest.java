@@ -113,6 +113,24 @@ class LangTest {
     }
 
     @Test
+    void hungarianHasEveryTextAndReadsWell() throws Exception {
+        Map<String, Object> english = LangFiles.read(bundled("en"));
+        Map<String, Object> hungarian = LangFiles.read(bundled("hu"));
+        assertEquals(List.copyOf(english.keySet()), List.copyOf(hungarian.keySet()));
+        hungarian.forEach((key, value) -> {
+            List<?> lines = value instanceof List<?> list ? list : List.of(value);
+            for (Object line : lines) {
+                assertDoesNotThrow(() -> MiniMessage.miniMessage().deserialize((String) line), key);
+                assertFalse(((String) line).toLowerCase(Locale.ROOT).contains("a(z)"), key);
+            }
+        });
+        Translations hu = new Translations(Map.of(), Map.of("hu", hungarian, "en", english), "en");
+        assertEquals("hu", hu.match(Locale.of("hu", "HU")));
+        assertEquals("7 perc 45 másodperc", TimeFormat.words(hu, "hu", 465));
+        assertEquals("7p45mp", TimeFormat.compact(hu, "hu", 465));
+    }
+
+    @Test
     void escapedAngleBracketsStayVisible() throws Exception {
         String usage = (String) LangFiles.read(bundled("en")).get("command.create.usage");
         assertEquals("/mine create <mine> [clipboard|schematic]",
@@ -231,7 +249,7 @@ class LangTest {
             Map<String, Object> texts = LangFiles.read(yaml);
             Map<String, Object> older = new LinkedHashMap<>(texts);
             older.put("time.long.day.1", "an old default");
-            String user = yaml.replace("\"1 day\"", "\"an old default\"");
+            String user = yaml.replace("\"" + texts.get("time.long.day.1") + "\"", "\"an old default\"");
             LangFiles.Update update = LangFiles.update(yaml, user, older);
             assertEquals(List.of("time.long.day.1"), update.updated(), language);
             assertEquals(texts, LangFiles.read(update.yaml()), language);

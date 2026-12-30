@@ -1,7 +1,7 @@
 # TyraMines settings. You don't need to change anything here: /mine quick <mine> makes a working mine.
 # Everything below is a default; a mine's own settings (/mine gui) win. Docs: https://github.com/tyrianplugins/TyraMines/tree/main/docs/wiki
 
-# en, a file you added to lang/ (like de), or auto (each player's game language)
+# en, hu (magyar), a file you added to lang/ (like de), or auto (each player's game language)
 language: en
 
 # Without FastAsyncWorldEdit: milliseconds per tick (of 50) resets may use. Lower = smoother, higher = faster.

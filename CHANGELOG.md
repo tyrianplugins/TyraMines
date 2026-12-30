@@ -2,6 +2,11 @@
 
 TyraMines starts from CataMines 3.4.2 by CatalysmRL.
 
+## 1.1.0
+
+**New**
+- Hungarian: set `language: hu` in `config.yml`, or `language: auto` to show each player their own game language. All messages, menus and command help are translated.
+
 ## 1.0.0
 
 **New**

@@ -2,7 +2,7 @@
 
 ## Language files
 
-All texts are in `plugins/TyraMines/lang/`, one file per language (`en.yml`, ...). Each file starts with what
+All texts are in `plugins/TyraMines/lang/`, one file per language. English (`en.yml`) and Hungarian (`hu.yml`) come with the plugin. Each file starts with what
 players see (the `mine:` messages and the `time:` format), then errors, commands and the menus.
 
 Edit them freely: your changes are kept. When TyraMines updates, new texts are added, and texts you never changed
@@ -11,7 +11,7 @@ get the improved defaults. The previous file is kept as `<lang>.yml.old`. `/mine
 Set the language in `config.yml`:
 
 ```yaml
-language: en       # or auto: each player sees their own game language, when there's a file for it
+language: en       # or hu, or auto: each player sees their own game language, when there's a file for it
 ```
 
 To translate, copy `en.yml` to a new file like `de.yml` and translate the texts. A text missing in your file falls

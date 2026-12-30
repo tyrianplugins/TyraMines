@@ -1,0 +1,2099 @@
+# TyraMines üzenetek (magyar). Bekapcsolás: language: hu a config.yml-ben, vagy auto, és mindenki a saját nyelvén látja.
+# Nyugodtan írd át: a módosításaidat frissítéskor sem bántja. Az új szövegeket hozzáadja, a többit csak akkor
+# cseréli le, ha nem nyúltál hozzá.
+#
+# Szövegek: MiniMessage (https://docs.advntr.dev/minimessage/format.html) vagy & színkódok, egy sor vagy több sor listában.
+# A <prefix> az itt lenti előtag. A többi <szó> helyére a plugin ír be valamit, a <mine> például a bánya neve.
+#
+# mine:   ezt látják a játékosok a bányák közelében. A config.yml-ben vagy a bánya beállításainál kapcsolhatod be.
+#         hit, hit-many: <hp> a hátralévő ütések, <max-hp> az összes ütés, <bar> ugyanez csíkként.
+# time:   <time> 7:45 (egy perc alatt csak 5), <time-short> 7p45mp, <time-long> 7 perc 45 másodperc.
+# custom: a saját szövegeid, a bányafájlokban így használhatod őket: <lang:custom.a-kulcsod>.
+
+prefix: "<gradient:#55ffff:#55ff55>TyraMines</gradient> <dark_gray>»<reset>"
+
+mine:
+  warning: "<aqua><mine> <gray>újratöltődik <green><time-long> <gray>múlva!"
+  reset: "<aqua><mine> <gray>újra tele van, mehet a bányászás!"
+  countdown: "<green><time>"
+  # Hátralévő ütések: 10-ig minden ütés egy kocka, fölötte a szám is kell
+  hit: "<bar>"
+  hit-many: "<bar> <gray><hp>/<max-hp>"
+  # A hotbar fölött, ha a dropok nem férnek el (drops-to: inventory)
+  full-inventory: "<red>Tele van az eszköztárad!"
+  # A hotbar fölött, ha valaki hibás bányában ásna vagy építene; a második annak szól, aki újra is olvashatja
+  suspended: "<red>Ez a bánya most zárva van."
+  suspended-admin: "<red>Gond van ezzel a bányával: <mine>. <white>/mine reload <mine>"
+  # A saját szöveg nélküli hologramok (/mine hologram). Használható: <mine.display-name>, <mine.next-reset>,
+  # <mine.remaining-percent>, <mine.remaining>, <mine.total>, <mine.players>, <var...> és PlaceholderAPI.
+  hologram:
+    - "<mine.display-name>"
+    - "<dark_gray><st>                    </st>"
+    - "<gray>Újratöltés: <green><mine.next-reset>"
+
+update:
+  available: "<prefix> <gray>Megjelent a TyraMines <green><version><gray>, nálad még a <current> fut. <click:open_url:'https://github.com/tyrianplugins/TyraMines/releases/latest'><hover:show_text:'<gray>Letöltési oldal megnyitása'><aqua><u>Letöltés</u></hover></click>"
+
+time:
+  short:
+    day: "n"
+    hour: "ó"
+    minute: "p"
+    second: "mp"
+  long:
+    separator: " "
+    day:
+      1: "1 nap"
+      other: "<n> nap"
+    hour:
+      1: "1 óra"
+      other: "<n> óra"
+    minute:
+      1: "1 perc"
+      other: "<n> perc"
+    second:
+      1: "1 másodperc"
+      other: "<n> másodperc"
+
+error:
+  save-failed: "<prefix> <red>Nem sikerült menteni ezt a bányát: <mine>. Nézd meg a konzolt."
+  delete-failed: "<prefix> <red>Nem sikerült törölni a bánya fájlját: <mine>. Nézd meg a konzolt."
+  only-players: "<prefix> <red>Ezt a parancsot csak játékosok használhatják."
+  no-permission: "<prefix> <red>Ehhez nincs jogod."
+  no-nbt-permission: "<prefix> <red>NBT-s blokkokhoz ({...}) a tyramines-admin.nbt jog kell."
+  mine-not-found: "<prefix> <red>Nincs ilyen bánya."
+  invalid-target: "<prefix> <red>Ezzel nem tudok mit kezdeni: <gold><target>"
+  no-mines: "<prefix> <gray>Még nincs egy bánya sem. Kérj pálcát (<aqua>/mine wand<gray>), jelölj ki egy területet, aztán írd be: <aqua>/mine quick \\<bánya>"
+  no-pending-confirmation: "<prefix> <gray>Nincs mit megerősíteni."
+  command-failed: "<prefix> <red>Valami félrement (<gold><target><red>). Nézd meg a konzolt."
+
+command:
+  help:
+    header: "<bold><gradient:#55ffff:#55ff55>TyraMines</gradient></bold>"
+    version-hover: "<gray>Verzió: <green><version>"
+    entry: "<aqua>/mine <white><command> <dark_gray>▸ <gray><italic><description>"
+    entry-hover: "<dark_gray>Kattints, és beírom a chatbe"
+    footer: "<previous> <gray><page>/<pages> <next>"
+    previous: "«"
+    next: "»"
+    page-hover: "<gray><page>. oldal"
+    no-access: "<gray>Verzió: <green><version>"
+    unknown-command: "<prefix> <red>Nincs ilyen parancs: <gold><command><red>. Segítség: <aqua>/mine help"
+    command-description: "<gray><italic><description>"
+    description: "Felsorolja a parancsokat, vagy megmutatja, hogyan kell használni az egyiket."
+    summary: "A parancsok listája"
+    usage: "/mine help [oldal|parancs]"
+
+  pages:
+    footer: "<previous> <gray><page>. oldal, összesen <pages> <next>"
+
+  list:
+    header: "<bold><gradient:#55ffff:#55ff55>Bányák</gradient></bold> <dark_gray>(<gray><count><dark_gray>)"
+    entry: "<aqua><mine> <dark_gray>▸ <display-name> <dark_gray>| <gray>még <green><percent>%"
+    entry-suspended: "<red>✖ <mine> <dark_gray>▸ <display-name> <dark_gray>| <red>szünetel, <problems> hiba"
+    entry-broken: "<red>✖ <mine> <dark_gray>▸ <red>hibás a fájlja, nem töltődött be"
+    entry-hover: "<gray>Kattints a részletekért: <aqua><mine>"
+    broken-hover: "<gray>Kattints, hogy újra megpróbáljam betölteni: <aqua><mine>"
+    description: "Felsorolja a bányákat: mennyi maradt belőlük, és melyik nem működik."
+    summary: "Az összes bánya"
+    usage: "/mine list [oldal]"
+
+  stats:
+    header: "<prefix> <aqua><player> <gray>eddig <green><blocks> <gray>blokkot bányászott ki:"
+    entry: "<gray>- <aqua><mine><gray>: <green><blocks>"
+    none: "<prefix> <aqua><player> <gray>még egyik bányában sem ásott."
+    unknown-player: "<prefix> <red>Nem járt még itt ilyen nevű játékos: <player>"
+    description: "Megmutatja, hány blokkot bányászott ki egy játékos, összesen és bányánként."
+    summary: "Egy játékos kibányászott blokkjai"
+    usage: "/mine stats [játékos]"
+
+  top:
+    header: "<bold><gradient:#55ffff:#55ff55>A legjobb bányászok</gradient></bold>"
+    header-mine: "<bold><gradient:#55ffff:#55ff55>A legjobb bányászok</gradient></bold> <dark_gray>(<aqua><mine><dark_gray>)"
+    entry: "<gold><place>. <aqua><player> <dark_gray>▸ <green><blocks> <gray>blokk"
+    empty: "<prefix> <gray>Itt még senki sem bányászott."
+    description: "Felsorolja, kik bányászták a legtöbb blokkot, összesen vagy egy adott bányában."
+    summary: "Ki bányászott a legtöbbet"
+    usage: "/mine top [bánya]"
+
+  version:
+    header: "<bold><gradient:#55ffff:#55ff55>TyraMines</gradient></bold> <gray>verziók"
+    line: "<gray><name>: <white><value>"
+    copy: "<aqua><u><hover:show_text:'<gray>Kimásolja ezeket a sorokat, hogy beilleszthesd a hibajelentésbe'>Másolás</hover></u>"
+    description: "Kiírja a TyraMines, a szerver, a WorldEdit és a Java verzióját. Hibajelentéshez jól jön."
+    summary: "Verziók hibajelentéshez"
+    usage: "/mine version"
+
+  reload:
+    success: "<prefix> <green>Kész, <aqua><count> <green>bányát olvastam be, mindegyik rendben van."
+    problems: "<prefix> <gray>Beolvastam <aqua><count> <gray>bányát, de <red><files> <gray>helyen hibát találtam:"
+    suspended: "<red>✖ <mine> <gray>szünetel (nem töltődik újra, és bányászni sem lehet benne), amíg ezt ki nem javítod:"
+    broken: "<red>✖ <mine>.yml <gray>nem töltődött be:"
+    defaults: "<red>✖ <gray>Hiba van a config.yml mine-defaults részében vagy a holograms.yml-ben (addig a korábbi értékek maradnak):"
+    items: "<red>✖ <gray>Hiba van az <red>items.yml<gray>-ben:"
+    rules: "<red>✖ <gray>Hiba van a <red>rules.yml<gray>-ben:"
+    tables: "<red>✖ <gray>Hiba van a <red>drop-tables.yml<gray>-ben:"
+    lang: "<red>✖ <gray>Hiba van a <red>lang/ <gray>mappában:"
+    problem: "<gray>   - <white><problem>"
+    more: "<gray>   ...és még <count>, a többi a konzolban"
+    mine-loaded: "<prefix> <green>Beolvastam, minden rendben: <aqua><mine>"
+    mine-removed: "<prefix> <gray>Eltűnt a fájlja (<mine>.yml), ezért kivettem ezt a bányát: <aqua><mine>"
+    mine-not-found: "<prefix> <red>Nincs ilyen bányafájl: <gold><mine>.yml"
+    description: "Újra beolvassa az összes bányafájlt, vagy csak egyet."
+    summary: "Fájlok újraolvasása"
+    usage: "/mine reload [bánya]"
+
+  var:
+    set: "<prefix> <aqua><variable> <gray>új értéke: <aqua><value>"
+    set-for: "<prefix> <aqua><variable> <gray>új értéke: <aqua><value><gray>, ennyi ideig: <aqua><time>"
+    value: "<prefix> <aqua><variable> <gray>értéke: <aqua><value>"
+    value-for: "<prefix> <aqua><variable> <gray>értéke: <aqua><value><gray>, még ennyi ideig: <aqua><time>"
+    not-set: "<prefix> <aqua><variable> <gray>nincs beállítva (0-nak számít)."
+    deleted: "<prefix> <gray>Törölve: <aqua><variable>"
+    cleared: "<prefix> <gray>Mindenhonnan törölve: <aqua><variable> <gray>(<aqua><count> <gray>érték)"
+    invalid: "<prefix> <red><reason>"
+    needs-mine: "<prefix> <gold><variable> <red>bányánként külön érték: írd a végére a bányát is."
+    needs-player: "<prefix> <gold><variable> <red>játékosonként külön érték: írd a végére a játékost is."
+    needs-both: "<prefix> <gold><variable> <red>bányánként és játékosonként külön érték: írd a végére a bányát és a játékost is."
+    too-many: "<prefix> <red>Túl sok minden áll emögött: <gold><variable><red>. A global. után nem kell semmi, a mine. után egy bánya, a player. után egy játékos, a mine.player. után mindkettő."
+    unknown-player: "<prefix> <red>Nem járt még ezen a szerveren: <gold><player>"
+    bad-time: "<prefix> <red>Ezt nem tudom időnek venni: <gold><time><red>. Így írd: 30m, 1h vagy 1d12h."
+    not-a-number: "<prefix> <gold><variable> <red>értéke nem szám, hanem ez: <gold><value>"
+    description: "Beállít, módosít, töröl vagy megmutat egy változót."
+    summary: "Változók kezelése"
+    usage: "/mine var set \\<változó> \\<érték> [for \\<idő>] [bánya] [játékos] | add \\<változó> \\<mennyiség> [bánya] [játékos] | delete|get \\<változó> [bánya] [játékos] | clear \\<változó> [bánya]"
+
+  item:
+    list-header: "<bold><gradient:#55ffff:#55ff55>Tárgyak</gradient></bold> <dark_gray>(<gray><count><dark_gray>)"
+    list-entry: "<aqua>@<name> <dark_gray>▸ <gray><item>"
+    list-empty: "<prefix> <gray>Még nincs mentett tárgyad. Vegyél a kezedbe egyet, és írd be: <aqua>/mine item save \\<név>"
+    saved: "<prefix> <green>Elmentettem a kezedben lévő tárgyat: <aqua>@<name><green>. A bányákban így hivatkozhatsz rá: <gray>item: \"@<name>\""
+    replaced: "<prefix> <green>Mostantól a kezedben lévő tárgy ez: <aqua>@<name><green>. Ahol használod, ott is lecseréltem."
+    deleted: "<prefix> <gray>Törölve: <aqua>@<name><gray>. Ha valamelyik bánya még használja, a következő újraolvasáskor hibát fog jelezni."
+    given: "<prefix> <aqua><player> <gray>kapott <aqua><amount> <gray>darabot ebből: <aqua>@<name>"
+    not-found: "<prefix> <red>Nincs ilyen mentett tárgy: <gold>@<name><red>. A listát itt találod: /mine item list"
+    invalid-name: "<prefix> <red>Ez a név nem jó: <gold><name><red>. Csak a-z, 0-9, - és _ lehet benne."
+    empty-hand: "<prefix> <red>Vedd a kezedbe azt a tárgyat, amit el akarsz menteni."
+    description: "Tárgyakat ment el, ad oda és listáz, dropokhoz és jutalmakhoz."
+    summary: "Mentett tárgyak dropokhoz"
+    usage: "/mine item save \\<név> | give \\<név> [játékosok] [mennyiség] | list [oldal] | delete \\<név>"
+
+  confirm:
+    header: "<prefix> <red>⚠ Ez <gold><count> <red>bányát érint!"
+    footer: "<prefix> <gray>Ha biztos vagy benne: <gold><click:run_command:'/mine confirm'>/mine confirm</click>"
+    description: "Megerősíti, amit az előbb kértél."
+    summary: "Művelet megerősítése"
+    usage: "/mine confirm"
+
+  undo:
+    empty: "<prefix> <gray>Nincs mit visszavonni."
+    success: "<prefix> <green>Visszavonva: <gray><change> <dark_gray>(<aqua><count> <gray>bánya<dark_gray>)"
+    description: "Visszavonja az utolsó módosításodat."
+    summary: "Az utolsó módosítás visszavonása"
+    usage: "/mine undo"
+
+  redo:
+    empty: "<prefix> <gray>Nincs mit újra végrehajtani."
+    success: "<prefix> <green>Újra végrehajtva: <gray><change> <dark_gray>(<aqua><count> <gray>bánya<dark_gray>)"
+    description: "Újra végrehajtja, amit legutóbb visszavontál."
+    summary: "A visszavont módosítás újra"
+    usage: "/mine redo"
+
+  wand:
+    name: "<green>Bányakijelölő pálca"
+    lore:
+      - "<yellow>Bal katt <gray>egy blokkra: az egyik sarok"
+      - "<yellow>Jobb katt <gray>egy blokkra: a másik sarok"
+    given: "<prefix> <gray>Kattints a pálcával <yellow>bal gombbal <gray>az egyik sarokra, <yellow>jobb gombbal <gray>a másikra, aztán írd be: <gold>/mine quick \\<bánya>"
+    no-room: "<prefix> <red>Tele van az eszköztárad, nem fér bele a pálca."
+    first: "<prefix> <gray>Első sarok: <aqua><corner><gray>. Most <yellow>jobb gombbal <gray>jelöld ki a másikat."
+    second: "<prefix> <gray>Második sarok: <aqua><corner><gray>. Most <yellow>bal gombbal <gray>jelöld ki a másikat."
+    selected: "<prefix> <gray>Sarok: <aqua><corner><gray>. Kijelölve: <green><size> <gray>(<blocks> blokk)."
+    cleared: "<prefix> <gray>Kijelölés törölve."
+    description: "Ad egy pálcát a terület kijelöléséhez: bal katt az egyik sarok, jobb katt a másik. A first és a second oda teszi a sarkot, ahol állsz."
+    summary: "Kijelölőpálca"
+    usage: "/mine wand [first|second|clear]"
+
+  quick:
+    success: "<prefix> <green>Kész a bányád: <mine>! <gray>(sablon: <aqua><preset><gray>) Itt szabhatod át: <gold>/mine gui <mine><gray>. Ha mégsem kell: <gold>/mine undo"
+    unknown-preset: "<prefix> <red>Nincs ilyen sablon: <gold><preset><red>. Ezek közül választhatsz: <gold><presets>"
+    presets-broken: "<prefix> <red>Ez a sablon most nem használható, javítsd ki a presets.yml-t: <gold><problems>"
+    description: "Kész bányát csinál a kijelölt területből: feltölti, magától újratöltődik, és a WorldGuard is engedi benne a bányászást."
+    summary: "Kész bánya egy paranccsal"
+    usage: "/mine quick \\<bánya> [sablon]"
+
+  create:
+    mine-exists: "<prefix> <red>Már van ilyen nevű bánya: <gold><mine>"
+    incomplete-region: "<prefix> <red>Előbb jelölj ki egy területet. <click:run_command:'/mine wand'><hover:show_text:'<gray>Kijelölőpálca kérése'><gold><u>Kérek pálcát</u></hover></click>"
+    schematic-needs-worldedit: "<prefix> <red>Schematicot és vágólapot csak akkor használhatsz, ha fent van a WorldEdit."
+    unsupported-selection: "<prefix> <red>Ilyen alakú kijelölésből nem lehet bánya. Ezek jók: cuboid, poly2d, ellipsoid, sphere, cylinder vagy convex."
+    invalid-name: "<prefix> <red>Ez a név nem jó. Csak ékezet nélküli betű, szám, - és _ lehet benne."
+    invalid-schematic: "<prefix> <red>Nem találom ezt a schematicot: <gold><schematic><red>. Sem a plugins/TyraMines/schematics/ mappában, sem a WorldEditében nincs."
+    schematic-copy-failed: "<prefix> <red>Nem sikerült átmásolni a WorldEdit mappájából: <gold><schematic><red>. A részletek a konzolban vannak."
+    clipboard-empty: "<prefix> <red>Üres a WorldEdit-vágólapod. Előbb másolj ki valamit: <gold>//copy"
+    clipboard-transform: "<prefix> <red>A vágólapod tükrözve van, vagy nem 90 fokonként forgattad el. Másold ki újra."
+    clipboard-save-failed: "<prefix> <red>Nem sikerült schematicként elmenteni a vágólapodat. A részletek a konzolban vannak."
+    clipboard-saved: "<prefix> <gray>A vágólapodat ide mentettem: <aqua>schematics/<file><gray>. Oda kerül, ahová a <gold>//paste <gray>is tenné."
+    success: "<prefix> <gray>Létrejött a bánya: <aqua><mine><gray>. Így adhatsz hozzá blokkokat: <gold>/mine set <mine> \\<blokk> \\<súly>"
+    description: "Bányát hoz létre a kijelölésedből, a vágólapodból vagy egy schematicból."
+    summary: "Új bánya"
+    usage: "/mine create \\<bánya> [clipboard|schematic]"
+
+  delete:
+    success: "<prefix> <gray>Bánya törölve: <aqua><mine> <dark_gray>(/mine undo)"
+    description: "Töröl egy bányát."
+    summary: "Bánya törlése"
+    usage: "/mine delete \\<bánya>"
+
+  rename:
+    success: "<prefix> <gray>Bánya átnevezve: <aqua><mine> <gray>→ <green><new-name>"
+    variant-success: "<prefix> <gray>Változat átnevezve (<aqua><mine><gray>): <aqua><variant> <gray>→ <green><new-name>"
+    variant-exists: "<prefix> <red>Már van ilyen nevű változat: <gold><variant>"
+    description: "Átnevez egy bányát vagy az egyik változatát."
+    summary: "Bánya vagy változat átnevezése"
+    usage: "/mine rename \\<bánya[:változat]> \\<új-név>"
+
+  displayname:
+    success: "<prefix> <aqua><mine> <gray>mostantól ezen a néven látszik: <reset><display-name>"
+    description: "Beállítja, milyen néven látszódjon a bánya."
+    summary: "A bánya megjelenő neve"
+    usage: "/mine displayname \\<bánya> \\<megjelenő név>"
+
+  info:
+    header: "<display-name> <dark_gray>(<gray><mine><dark_gray>)"
+    region: "<gray>Régió: <aqua><region><gray> (<shape>, világ: <world>)"
+    region-hover: "<gray>Kattints a teleporthoz: <aqua><region>"
+    region-here: " <green>◀ itt állsz"
+    here-header: "<bold><gradient:#55ffff:#55ff55>Bányák itt</gradient></bold>"
+    not-in-mine: "<prefix> <gray>Nem bányában állsz. Írd be: <aqua>/mine info \\<bánya><gray>, vagy nézd meg az összeset: <aqua>/mine list"
+    variant: "<gray>Változat: <aqua><variant> <gray>(súly: <weight>, lépések: <steps>)"
+    step: "<dark_gray>  - <gray>feltöltés: <aqua><region><gray>, ezzel: <content>"
+    reset: "<gray>Újratöltődik: <conditions>"
+    state: "<gray>Hátralévő blokkok: <green><left><gray>/<green><total> <gray>(<percent>%) <dark_gray>| <gray>következő újratöltés: <next>"
+    next-variant: "<gray>Következő változat: <aqua><variant>"
+    problem: "<red>⚠ <problem>"
+    time:
+      in: "<time> múlva"
+      resetting: "<yellow>épp töltődik..."
+      none: "-"
+    reset-conditions:
+      manual: "csak kézzel"
+      timer: "időzítve (<time>)"
+      remaining: "ha már csak <amount> blokk maradt"
+    content:
+      empty: "<dark_gray>még nincs benne blokk"
+      pattern: "minta: <pattern>"
+      schematic: "schematic"
+    description: "Megmutatja egy bánya régióit, változatait és állapotát. Ha nem írsz nevet, azét, amelyikben állsz."
+    summary: "Egy bánya részletei"
+    usage: "/mine info [bánya]"
+
+  reset:
+    success: "<prefix> <gray>Újratöltve: <aqua><mine>"
+    already-resetting: "<prefix> <aqua><mine> <gray>már épp újratöltődik."
+    cancelled: "<prefix> <gray>Egy másik plugin leállította az újratöltést: <aqua><mine>"
+    failed: "<prefix> <gold><mine> <red>nem tölthető újra: <gray><reason>"
+    description: "Újratölt egy bányát. Ha változatot is megadsz, most azzal tölti fel, a már kisorsolt pedig a következő körben jön."
+    summary: "Bánya újratöltése"
+    usage: "/mine reset \\<bánya[:változat]>"
+
+  set:
+    invalid-block: "<prefix> <red>Nincs ilyen blokk: <gray><block>"
+    pattern-step: "<prefix> <red>Itt minta van beállítva (<target>), ezzel módosíthatod: <gold>/mine pattern"
+    no-step: "<prefix> <red>Nincs ilyen lépés: <gold><target>"
+    success: "<prefix> <gray>Beállítva (<gold><target><gray>): <aqua><block><gray>, súlya <green><weight><gray>. Az összsúly: <green><total>"
+    description: "Blokkot ad egy bányához, vagy átírja a súlyát."
+    summary: "Blokk hozzáadása vagy súlya"
+    usage: "/mine set \\<bánya[:változat[:régió]]> \\<blokk> [súly]"
+
+  unset:
+    not-found: "<prefix> <red>Nincs benne ilyen blokk (<gold><target><red>): <gold><block>"
+    success: "<prefix> <gray>Kivettem (<gold><target><gray>): <aqua><block>"
+    all: "<prefix> <gray>Az összes blokkot kivettem innen: <gold><target>"
+    empty: "<prefix> <red>Nincs mit kivenni, itt nincsenek blokkok: <gold><target>"
+    description: "Kivesz egy blokkot a bányából, bárhol is szerepel benne, a * pedig mindet. Ha változatot vagy régiót is írsz, csak ott keresi."
+    summary: "Blokk kivétele"
+    usage: "/mine unset \\<bánya[:változat[:régió]]> \\<blokk|*>"
+
+  region:
+    added: "<prefix> <gray>Új régió (<aqua><mine><gray>): <aqua><region> <gray>(<type>). Egy új lépésben használhatod."
+    removed: "<prefix> <gray>Régió törölve (<aqua><mine><gray>): <aqua><region>"
+    exists: "<prefix> <red>Már van ilyen régiója (<gold><mine><red>): <gold><region>"
+    renamed: "<prefix> <gray>Régió átnevezve (<aqua><mine><gray>): <aqua><region> <gray>→ <green><new-name><gray>. A lépésekben és a szabályokban is átírtam."
+    last: "<prefix> <red>Ez a bánya utolsó régiója, nem törölheted: <gold><mine>"
+    in-use: "<prefix> <red>Ezt a régiót még használják: <gold><region><red>. Itt: <gray><variants>"
+    cut: "<prefix> <gray>Levágva (<aqua><mine><gray>): <aqua><region> <gray>mostantól y <aqua><from> <gray>és <aqua><to> <gray>között van."
+    uncut: "<prefix> <gray>Megint egész gömb (<aqua><mine><gray>): <aqua><region>"
+    cut-not-sphere: "<prefix> <red>Csak gömb alakú régiót lehet elvágni. <gray>Más alaknál jelöld ki a kívánt magasságot, és használd a /mine redefine parancsot."
+    cut-everything: "<prefix> <red>Így semmi sem maradna belőle: <gold><region><red>. Most y <from> és <to> között van."
+    description: "Régiót ad hozzá, töröl, átnevez vagy elvág."
+    summary: "A bánya régióinak szerkesztése"
+    usage: "/mine region add \\<bánya> \\<név> [clipboard|schematic] | remove \\<bánya:régió> | rename \\<bánya:régió> \\<új-név> | cut \\<bánya:régió> below|above \\<y|here> | cut \\<bánya:régió> none"
+
+  variant:
+    added: "<prefix> <gray>Új változat (<aqua><mine><gray>): <aqua><variant><gray>. Így tölthetsz bele blokkokat: <aqua>/mine set <mine>:<variant> \\<blokk>"
+    copied: "<prefix> <gray>Új változat (<aqua><mine><gray>): <aqua><variant><gray>, ennek a másolata: <aqua><copy-of>"
+    not-found: "<prefix> <red>Nincs ilyen változata (<gold><mine><red>): <gold><variant>"
+    last: "<prefix> <red>Ez a bánya utolsó változata, nem törölheted: <gold><mine>"
+    removed: "<prefix> <gray>Változat törölve (<aqua><mine><gray>): <aqua><variant>"
+    weight: "<prefix> <gold><target> <gray>új súlya: <aqua><weight>"
+    description: "Változatot ad hozzá, töröl, átnevez, vagy átírja a súlyát."
+    summary: "A bánya változatainak szerkesztése"
+    usage: "/mine variant add \\<bánya> \\<név> [minek-a-másolata] | remove \\<bánya:változat> | rename \\<bánya:változat> \\<új-név> | weight \\<bánya[:változat]> \\<súly>"
+
+  pattern:
+    success: "<prefix> <gold><target> <gray>mostantól ezzel töltődik: <aqua><pattern>"
+    added: "<prefix> <gray>Új lépés (<aqua><mine><gray>, változat: <aqua><variant><gray>): <aqua><region> <gray>ezzel töltődik: <aqua><pattern>"
+    invalid: "<prefix> <red>Ez a minta nem jó: <gold><pattern><red>. <gray><reason>"
+    description: "Blokklista helyett mintát ad meg egy lépésnek, mint a WorldEditben."
+    summary: "Feltöltés mintával"
+    usage: "/mine pattern \\<bánya[:változat[:régió]]> \\<minta>"
+
+  redefine:
+    success: "<prefix> <aqua><region> <gray>mostantól az a terület, amit kijelöltél."
+    description: "Áthelyez egy régiót arra a területre, amit kijelöltél."
+    summary: "Régió áthelyezése"
+    usage: "/mine redefine \\<bánya[:régió]>"
+
+  copy:
+    success: "<prefix> <gray>Lemásolva: <aqua><mine> <gray>→ <aqua><copy><gray>. Már töltöm is fel."
+    failed: "<prefix> <red>Nem másolható: <gold><mine><red>. <gray><reason>"
+    schematic: "<prefix> <red>Ennek a bányának az első régiója schematic: <gold><mine><red>. Állj oda, ahová szeretnéd, és írd be: <gold>/mine copy <mine> \\<név> here"
+    description: "Lemásol egy bányát a kijelölt területre, vagy oda, ahol állsz."
+    summary: "Bánya másolása"
+    usage: "/mine copy \\<bánya> \\<új-név> [here]"
+
+  hologram:
+    added: "<prefix> <gray>Kirakva egy hologram: <aqua><mine><gray>. Itt szerkesztheted: <aqua>/mine hologram edit <mine>"
+    removed: "<prefix> <gray>Hologram törölve: <aqua><mine>"
+    moved: "<prefix> <gray>A hologram szemmagasságba került hozzád: <aqua><mine>"
+    none-near: "<prefix> <red>Ennek a bányának nincs hologramja <distance> blokkon belül: <gold><mine>"
+    text: "<prefix> <gray>Átírtam a hologram szövegét: <aqua><mine>"
+    text-default: "<prefix> <gray>A hologram megint a sablonja szövegét vagy az alapszöveget mutatja: <aqua><mine>"
+    preset: "<prefix> <gray>A hologram új sablonja (<aqua><mine><gray>): <aqua><preset>"
+    preset-none: "<prefix> <gray>A hologram már nem használ sablont: <aqua><mine>"
+    unknown-preset: "<prefix> <red>Nincs ilyen hologramsablon: <gold><preset><red>. A holograms.yml-ben ezek vannak: <white><presets>"
+    no-number: "<prefix> <red>Ennek a bányának nincs <number>. hologramja (összesen <count> van): <gold><mine>"
+    click-hint: "<gray>Guggolva jobb katt: hologram szerkesztése"
+    description: "Lebegő szöveget rak ki a következő újratöltés idejével és a hátralévő blokkokkal."
+    summary: "Lebegő szöveg a bányánál"
+    usage: "/mine hologram add \\<bánya> [sablon] | edit|move|remove \\<bánya> [sorszám] | preset \\<bánya> \\<sablon|none> | text \\<bánya> \\<1. sor>|\\<2. sor>|... | text \\<bánya> default"
+
+  select:
+    success: "<prefix> <gray>Kijelölve (<aqua><mine><gray>): <aqua><region>"
+    box: "<prefix> <gray>Kijelöltem a régiót körülvevő dobozt (<aqua><mine><gray>): <aqua><region>"
+    cut: "<prefix> <gray>Kijelöltem a teljes gömböt (<aqua><mine><gray>): <aqua><region><gray>. A bánya ebből csak az y <aqua><from> <gray>és <aqua><to> <gray>közötti részt használja."
+    failed: "<prefix> <red>Nem jelölhető ki: <gold><mine><red>. <gray><reason>"
+    description: "Kijelöli egy bánya régióját, hogy átszabhasd vagy köré építhess."
+    summary: "Régió kijelölése"
+    usage: "/mine select \\<bánya[:régió]>"
+
+  show:
+    shown: "<prefix> <gray>Látod a körvonalát <aqua><seconds> <gray>másodpercig: <aqua><target><gray>. Ha még egyszer beírod, eltűnik."
+    hidden: "<prefix> <gray>Eltüntettem a körvonalat."
+    failed: "<prefix> <red>Nem tudom megmutatni: <gold><mine><red>. <gray><reason>"
+    description: "Részecskékkel kirajzolja egy bánya régióinak körvonalát."
+    summary: "A bánya körvonala"
+    usage: "/mine show \\<bánya[:régió]>"
+
+  timer:
+    invalid-time: "<prefix> <red>Ezt nem tudom időnek venni: <gold><time><red>. Így írd: 30s, 10m vagy 1h30m."
+    success: "<prefix> <aqua><mine> <gray>mostantól ennyi időnként újratöltődik: <green><time>"
+    disabled: "<prefix> <aqua><mine> <gray>már nem töltődik újra időzítve."
+    description: "Beállítja, milyen gyakran töltődjön újra a bánya."
+    summary: "Időzített újratöltés"
+    usage: "/mine timer \\<bánya> \\<idő, pl. 7m30s|off>"
+
+  remaining:
+    success: "<prefix> <aqua><mine> <gray>mostantól akkor töltődik újra, ha legfeljebb <green><amount> <gray>blokk maradt benne."
+    invalid: "<prefix> <red>Ez nem jó: <gold><input><red>. Százalékot írj (25%) vagy darabszámot (100)."
+    disabled: "<prefix> <aqua><mine> <gray>már nem töltődik újra a hátralévő blokkok alapján."
+    description: "Újratölti a bányát, ha már kevés blokk van benne (százalék vagy darabszám, a 0 a teljesen kibányászott)."
+    summary: "Újratöltés, ha már fogytán van"
+    usage: "/mine remaining \\<bánya> \\<25%|100|off>"
+
+  worldguard:
+    created: "<prefix> <gray>Kész a WorldGuard-régió (<aqua><mine><gray>): <aqua><regions><gray>. Mostantól bányászhatnak benne a játékosok. A /rg flag paranccsal állíthatod."
+    updated: "<prefix> <gray>Az új alakhoz igazítottam (<aqua><mine><gray>): <aqua><regions><gray>. A flagjei maradtak."
+    removed: "<prefix> <gray>WorldGuard-régió törölve (<aqua><mine><gray>): <aqua><regions>"
+    none: "<prefix> <gray>Ennek a bányának nincs WorldGuard-régiója: <aqua><mine>"
+    failed: "<prefix> <red>Nem sikerült WorldGuard-régiót csinálni (<aqua><mine><red>): <problem>"
+    not-installed: "<prefix> <red>Nincs fent a WorldGuard."
+    description: "WorldGuard-régiót csinál a bányának, hogy a játékosok bányászhassanak benne."
+    summary: "WorldGuard-régió a bányának"
+    usage: "/mine worldguard \\<bánya> [remove]"
+
+  teleport:
+    success: "<prefix> <gray>Megérkeztél ide: <aqua><mine>"
+    success-other: "<prefix> <green><player> <gray>megérkezett ide: <aqua><mine>"
+    failed: "<prefix> <red>Ide nem tudlak elvinni: <gold><mine><red>. <gray><reason>"
+    description: "Téged vagy másokat a bánya (vagy az egyik régiója) tetejére teleportál."
+    summary: "Teleport a bányához"
+    usage: "/mine teleport \\<bánya[:régió]> [játékosok]"
+
+  gui:
+    description: "Megnyitja a bányák menüjét, ott, ahol legutóbb abbahagytad."
+    summary: "A bányák menüje"
+    usage: "/mine gui [bánya]"
+
+gui:
+  back:
+    name: "<gray>« Vissza"
+  close:
+    name: "<red>Bezárás"
+  previous-page:
+    name: "<gold>« Előző oldal"
+    lore: ["<gray>Oldal: <page>/<pages>"]
+  next-page:
+    name: "<gold>Következő oldal »"
+    lore: ["<gray>Oldal: <page>/<pages>"]
+  cancel:
+    name: "<dark_red><bold>Mégse"
+
+  button:
+    confirm: "<green><bold>[Rendben]"
+    back: "<red>[Vissza a menübe]"
+    clipboard: "<aqua><bold>[Vágólapról]"
+    add: "<green><bold>[Hozzáadás]"
+    cancel: "<red>[Mégse]"
+
+  value:
+    enabled: "<green>be"
+    disabled: "<red>ki"
+    source-mine: "<dark_gray>(ennél a bányánál állítva)"
+    source-defaults: "<dark_gray>(alapérték a config.yml-ből)"
+    source-step: "<dark_gray>(ennél a lépésnél állítva)"
+    source-mine-settings: "<dark_gray>(a bánya beállítása)"
+    regenerate-none: "ki"
+    regenerate-instant: "azonnal"
+    regenerate-after: "<time> után"
+    regenerate-roll: "új sorsolás a lépés blokkjaiból"
+    regenerate-same: "ugyanaz a blokk"
+    regenerate-no-placeholder: "semmi (üres)"
+    icon-own: "<dark_gray>(te választottad)"
+    icon-auto: "<dark_gray>(a blokkok alapján)"
+    teleport-top: "a bánya tetejére"
+    teleport-none: "maradnak, ahol vannak"
+    teleport-location: "ide: <location>"
+    drops-ground: "a földre"
+    drops-inventory: "az eszköztárba"
+    full-inventory-drop: "földre esik"
+    full-inventory-owned: "földre esik, de csak ő veheti fel"
+    full-inventory-stop: "amíg nincs hely, nem bányászhat"
+    hit-display-text: "lebegő szöveg"
+    hit-display-bossbar: "boss bar"
+    hit-display-actionbar: "a hotbar fölött"
+    hit-display-none: "csak a repedések"
+    countdown-actionbar: "<green>a hotbar fölött"
+    countdown-bossbar: "<green>boss bar"
+    countdown-none: "<red>ki"
+    reset-instant: "egyszerre az egész"
+    reset-rising: "alulról fölfelé, rétegenként"
+    reset-falling: "felülről lefelé, rétegenként"
+    reset-from-north: "észak felől"
+    reset-from-east: "kelet felől"
+    reset-from-south: "dél felől"
+    reset-from-west: "nyugat felől"
+    reset-outward: "középről kifelé"
+    reset-inward: "kívülről befelé"
+    reset-random: "blokkonként, véletlenszerűen"
+    from-mine: "<value> <dark_gray>(a bánya beállítása)"
+    hit-range-hitters: "csak aki üti"
+    owner-forever: "amíg fel nem veszi vagy el nem tűnik"
+    color-of-item: "a tárgy nevének színe"
+    show-name-item: "a tárgy neve"
+    beam-particles: "részecskék"
+    beam-pillar: "fényoszlop, mint a jelzőfénynél"
+    text-from-language: "<gray>a nyelvi fájlból"
+    text-empty: "<gray>semmi"
+
+  input:
+    hint: "<gray>Írd be a chatbe. Ha mégsem kell, írd be, hogy <red>cancel<gray>, vagy kattints ide: <cancel>"
+    cancelled: "<prefix> <gray>Jó, hagyjuk."
+    timeout: "<prefix> <gray>Nem jött válasz, úgyhogy hagytam."
+    timer: "<prefix> <gray>Milyen gyakran töltődjön újra a bánya? Például <aqua>10m<gray>, <aqua>7m30s <gray>vagy <aqua>1h<gray>."
+    remaining: "<prefix> <gray>Hány hátralévő blokknál töltődjön újra? Írj százalékot (<aqua>25%<gray>) vagy darabszámot (<aqua>100<gray>). A <aqua>0 <gray>azt jelenti, hogy teljesen kibányászták."
+    warning-times: "<prefix> <gray>Mikor szóljon előre? Például <aqua>60s, 20s, 5s<gray>, vagy <aqua>default<gray>, ha jó az alapérték."
+    reset-time: "<prefix> <gray>Mennyi ideig tartson, míg feltöltődik? Például <aqua>3s<gray> (legfeljebb <aqua>10m<gray>), vagy <aqua>default<gray>, ha jó az alapérték."
+    invalid-reset-time: "<prefix> <red>Ez nem jó: '<input>'. 1s és 10m közötti időt írj, például 3s."
+    targeter: "<prefix> <gray>Kik kapják meg? Írj be egy célcsoportot: <aqua>@playersNearMine{d=10}<gray>, <aqua>@playersInMine<gray>, <aqua>@world<gray> vagy <aqua>@server<gray>. Az alapértékhez: <aqua>default<gray>."
+    invalid-targeter: "<prefix> <red>Ez így nem megy: <problem>"
+    display-name: "<prefix> <gray>Milyen néven látszódjon? Színezheted is, például <aqua>&b <gray>vagy <aqua>\\<aqua><gray>."
+    new-mine: "<prefix> <gray>Mi legyen a bánya neve? Csak ékezet nélküli betű, szám, - és _ lehet benne."
+    rename: "<prefix> <gray>Mi legyen az új neve? Csak ékezet nélküli betű, szám, - és _ lehet benne."
+    invalid-times: "<prefix> <red>Ezek nem időpontok: <gold><input><red>. Így írd: 60s, 20s, 5s."
+    variant-name: "<prefix> <gray>Mi legyen az új változat neve? Csak ékezet nélküli betű, szám, - és _ lehet benne."
+    variant-rename: "<prefix> <gray>Mi legyen az új neve ennek: <aqua><variant><gray>? Csak ékezet nélküli betű, szám, - és _ lehet benne."
+    block: "<prefix> <gray>Mire cseréljem ezt: <aqua><block><gray>? Úgy írd, mint a /mine set parancsnál, például <aqua>redstone_ore[lit=true]<gray>. A súlya, a dropjai és a szabályai maradnak."
+    break-denied: "<prefix> <gray>Mit írjak ki annak, aki itt nem bányászhat? Színek is mehetnek, például <aqua>&c<gray>. Ha semmit: <aqua>none<gray>."
+    region-name: "<prefix> <gray>Mi legyen az új régió neve? Csak ékezet nélküli betű, szám, - és _ lehet benne."
+    amount: "<prefix> <gray>Hány darab essen belőle? Például <aqua>2 <gray>vagy <aqua>1-3<gray>."
+    hardness: "<prefix> <gray>Mennyi ideig tartson egy ütés? <aqua>1 <gray>a normál, <aqua>2 <gray>kétszer annyi, <aqua>0.5 <gray>a fele."
+    hits: "<prefix> <gray>Hány ütés után törjön ki? Például <aqua>5<gray>."
+    vein: "<prefix> <gray>Hány blokk legyen egy telérben? Például <aqua>8 <gray>vagy <aqua>6-14<gray>. Ha inkább szétszórnád őket: <aqua>none<gray>."
+    invalid-vein: "<prefix> <red>Ez nem jó telérméretnek: <gold><input><red>. Így írd: 8, 6-14 vagy none."
+    xp: "<prefix> <gray>Mennyi XP járjon érte? Egy szám (<aqua>5<gray>), egy tartomány (<aqua>2-6<gray>), <aqua>0<gray>, ha semennyi, vagy <aqua>vanilla<gray>, ha a megszokott."
+    invalid-xp: "<prefix> <red>Ez nem jó XP-mennyiségnek: <gold><input><red>. Így írd: 5, 2-6, 0 vagy vanilla."
+    regenerate: "<prefix> <gray>Mikor nőjön vissza a kibányászott blokk? <aqua>instant <gray>(azonnal), egy idő, például <aqua>5s<gray>, <aqua>none <gray>(csak újratöltéskor) vagy <aqua>default<gray>."
+    invalid-regenerate: "<prefix> <red>Ez nem jó: <gold><input><red>. Így írd: instant, none vagy egy idő, például 5s."
+    regenerate-placeholder: "<prefix> <gray>Melyik blokk legyen a helyén, amíg visszanő? Például <aqua>bedrock<gray>, <aqua>none <gray>vagy <aqua>default<gray>."
+    invalid-amount: "<prefix> <red>Ez nem jó mennyiségnek: <gold><input><red>. Így írd: 2 vagy 1-3."
+    pattern: "<prefix> <gray>Mi legyen a minta? Például <aqua>##logs <gray>vagy <aqua>50%stone,50%andesite<gray>. WorldEdittel bármi jó, amit a //set is elfogad."
+    weight: "<prefix> <gray>Mekkora legyen a súlya? Minél nagyobb, annál gyakrabban jön ki, például <aqua>90 <gray>és <aqua>10<gray>."
+    percent: "<prefix> <gray>Hány százalék legyen az esélye? A <aqua>100 <gray>azt jelenti, hogy mindig. Például <aqua>25 <gray>vagy <aqua>0.5<gray>."
+    block-weight: "<prefix> <gray>Mekkora legyen a súlya ennek: <aqua><block><gray>? Minél nagyobb, annál több lesz belőle a többihez képest, például <aqua>65<gray>."
+    invalid-number: "<prefix> <red>0-nál nagyobb számot írj, ez nem az: <gold><input>"
+    invalid-range: "<prefix> <gold><min> <red>és <gold><max> <red>közötti számot írj, ez nem az: <gold><input>"
+    action: "<prefix> <gray>Mi történjen? Például <aqua>message{m=\"Szép fogás!\"} @trigger <gray>vagy <aqua>money{amount=50} @trigger<gray>."
+    condition: "<prefix> <gray>Mi legyen a feltétel? Például <aqua>permission{p=mines.vip} <gray>vagy <aqua>holding{item=diamond_pickaxe}<gray>."
+    rule-at: "<prefix> <gray>Mennyivel az újratöltés előtt fusson le? Például <aqua>60s, 10s<gray>."
+    rule-remaining: "<prefix> <gray>Hány hátralévő blokknál fusson le? Százalék vagy darabszám, például <aqua>50%, 100, 0<gray>."
+    invalid-remaining: "<prefix> <red>Ez nem jó: <gold><input><red>. Százalékot (0% és 99% között) vagy darabszámot írj, például 50%, 100, 0."
+    rule-every: "<prefix> <gray>Milyen gyakran fusson le? Például <aqua>30s<gray> vagy <aqua>5m<gray>."
+    rule-cooldown: "<prefix> <gray>Mennyit várjon, mielőtt ugyanannál a játékosnál újra lefut? Például <aqua>30s<gray> vagy <aqua>5m<gray>."
+    invalid-cooldown: "<prefix> <red>Ezt nem tudom időnek venni: <gold><input><red>. Így írd: 30s vagy 5m."
+    drop-item: "<prefix> <gray>Melyik tárgy legyen? Például <aqua>diamond<gray>, <aqua>diamond_sword[enchantments={sharpness:5}]<gray>, egy mentett tárgy, mint a <aqua>@key<gray>, vagy <aqua>nexo:ruby<gray>."
+    invalid-item: "<prefix> <red>Nincs ilyen tárgy: <gold><item><red>. Írj egy azonosítót (diamond), /give formát, @mentett-nevet vagy plugin:azonosítót."
+    glow: "<prefix> <gray>Milyen színnel világítson? <aqua>true<gray>, ha fehérrel, egy szín, például <aqua>gold<gray>, <aqua>aqua <gray>vagy <aqua>#ff8800<gray>, vagy <aqua>none<gray>, ha sehogy."
+    glow-range: "<prefix> <gray>Milyen közelről látsszon a körvonala? <aqua>1 <gray>és <aqua>256 <gray>blokk között, vagy <aqua>default<gray>, ha a bánya beállítása szerint."
+    glow-limit: "<prefix> <gray>Legfeljebb hány világító blokkot lásson egy játékos? <aqua>1 <gray>és <aqua><max> <gray>között, vagy <aqua>default<gray>, ha a config.yml szerint."
+    hit-range: "<prefix> <gray>Milyen közelről látsszon, hány ütés van még hátra? <aqua>1 <gray>és <aqua>64 <gray>blokk között, vagy <aqua>default<gray>, ha a bánya beállítása szerint."
+    drop-color: "<prefix> <gray>Milyen színű legyen? <aqua>true<gray>, ha olyan, mint a tárgy neve, egy szín, például <aqua>gold <gray>vagy <aqua>#ff8800<gray>, vagy <aqua>none<gray>."
+    invalid-color: "<prefix> <red>Nincs ilyen szín: <gold><value><red>. Így írd: true, gold, aqua vagy #rrggbb."
+    owner: "<prefix> <gray>Meddig vehesse fel csak az, aki kibányászta? Egy idő, például <aqua>30s<gray>, <aqua>true<gray>, ha végig csak ő, vagy <aqua>none<gray>, ha bárki."
+    pity: "<prefix> <gray>Legkésőbb hányadik próbálkozásra essen biztosan? Például <aqua>1000<gray>, vagy <aqua>0<gray>, ha nem kell ilyen."
+    show-name: "<prefix> <gray>Mi lebegjen fölötte? <aqua>true<gray>, ha a tárgy neve, saját szöveg, például <aqua>\\<gold>Szerencsés vagy, \\<trigger.name>!<gray>, vagy <aqua>none<gray>, ha semmi."
+    rule-distance: "<prefix> <gray>Hány blokkal a bánya (vagy a régiói) körül is működjön a szabály? <aqua>1 <gray>és <aqua>100 <gray>között, vagy <aqua>0<gray>, ha csak belül."
+    setting-text: "<prefix> <gray>Írd be a szöveget. Mehet bele szín, például <aqua>\\<gold><gray>, és ugyanazok a placeholderek, mint a nyelvi fájlban. Ha jó a nyelvi fájl szövege: <aqua>default<gray>."
+    drop-multiplier: "<prefix> <gray>Hányszoros legyen a drop? Egy szám, például <aqua>2 <gray>vagy <aqua>1.5<gray>, egy képlet placeholderekkel, vagy <aqua>default<gray>."
+    hologram-line: "<prefix> <gray>Írd be a sort. Placeholderek is mehetnek bele, például <aqua>\\<mine.next-reset><gray>."
+    hologram-size: "<prefix> <gray>Mekkora legyen? <aqua><min> <gray>és <aqua><max> <gray>közötti szám, az <aqua>1 <gray>a normál."
+    hologram-opacity: "<prefix> <gray>Hány százalékban fedjen? <aqua><min> <gray>és <aqua><max> <gray>között."
+    hologram-range: "<prefix> <gray>Milyen messziről látsszon? <aqua><min> <gray>és <aqua><max> <gray>blokk között."
+    hologram-spacing: "<prefix> <gray>Mekkora hely legyen a sorok között? <aqua><min> <gray>és <aqua><max> <gray>blokk között, például <aqua>0.1<gray>."
+    hologram-color: "<prefix> <gray>Milyen színű legyen? Egy név, például <aqua>black<gray>, <aqua>gold <gray>vagy <aqua>aqua<gray>, <aqua>#rrggbb <gray>vagy <aqua>none<gray>."
+    hologram-background: "<prefix> <gray>Milyen legyen a háttere? <aqua>default<gray>, <aqua>none<gray>, <aqua>#rrggbb <gray>vagy <aqua>#aarrggbb <gray>(az első két jegy mondja meg, mennyire fedjen, az <aqua>ff <gray>teljesen)."
+    hologram-time: "<prefix> <gray>Mennyi ideig tartson? Például <aqua>3s <gray>vagy <aqua>1.5s <gray>(legalább fél másodperc), vagy <aqua>off<gray>, ha nem kell."
+    hologram-item: "<prefix> <gray>Melyik tárgy vagy blokk legyen? Például <aqua>diamond_pickaxe<gray>, <aqua>@sajat_targy <gray>vagy <aqua>oak_log[axis=x]<gray>. Az <aqua>icon <gray>a bánya ikonja, a <aqua>variant <gray>a mostani változaté, a <aqua>next-variant <gray>pedig a következőé."
+    match: "<prefix> <gray>Melyik blokkokra vonatkozzon? Írj be egy maszkot, például <aqua>diamond_ore <gray>vagy <aqua>#existing<gray>."
+    edit-invalid: "<prefix> <red>Nem mentettem el, mert ez így hibás:"
+    edit-problem: "<gray>   - <white><problem>"
+
+  list:
+    title: "<dark_gray>Bányák"
+    mine:
+      name: "<aqua><display-name>"
+      lore:
+        - "<dark_gray><mine>"
+        - ""
+        - "<gray>Hátralévő blokkok: <green><percent>%"
+        - "<gray>Következő újratöltés: <green><next>"
+        - ""
+        - "<yellow>Katt: <gray>megnyitás"
+    mine-suspended:
+      name: "<red>✖ <display-name>"
+      lore:
+        - "<dark_gray><mine>"
+        - ""
+        - "<red>Szünetel, <problems> hiba van benne"
+        - "<gray>Lásd: /mine info <mine> vagy /mine reload"
+        - ""
+        - "<yellow>Katt: <gray>megnyitás"
+    mine-broken:
+      name: "<red>✖ <mine>.yml"
+      lore:
+        - "<red>Hibás a fájl, ezért nem töltődött be."
+        - "<gray>Lásd: /mine reload <mine>"
+
+    mine-add:
+      name: "<green>Új bánya"
+      lore:
+        - "<gray>Előbb jelölj ki egy területet. Ha még"
+        - "<gray>nincs meg, kapsz hozzá egy pálcát."
+        - ""
+        - "<yellow>Bal katt: <gray>kész bánya"
+        - "<yellow>Jobb katt: <gray>üres bánya"
+
+  mine:
+    title: "<dark_gray>Bánya: <mine>"
+    composition:
+      name: "<gold>Blokkok"
+      lore:
+        - "<gray><blocks> blokk, <variants> változat"
+        - ""
+        - "<yellow>Katt: <gray>változatok és blokkok szerkesztése"
+    regions:
+      name: "<gold>Régiók"
+      lore:
+        - "<gray><count> régió"
+        - ""
+        - "<yellow>Katt: <gray>hozzáadás, áthelyezés, törlés"
+    drops:
+      name: "<gold>Minden blokk dropjai"
+      lore:
+        - "<gray><count> drop"
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    block-settings:
+      name: "<gold>Blokkbeállítások"
+      lore:
+        - "<gray><count> blokk"
+        - "<gray>Dropok, szabályok, ütések és körvonal"
+        - "<gray>azoknak a blokkoknak, amik nincsenek"
+        - "<gray>blokklistán: mintából, schematicból vagy"
+        - "<gray>szabályból (például setblock) jönnek."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    holograms:
+      name: "<gold>Hologramok"
+      lore:
+        - "<gray><count> hologram"
+        - ""
+        - "<yellow>Katt: <gray>hozzáadás, szerkesztés, törlés"
+    reset-conditions:
+      name: "<gold>Mikor töltődjön újra"
+      lore:
+        - "<gray>Időzítő: <yellow><timer>"
+        - "<gray>Hátralévő blokkoknál: <yellow><remaining>"
+        - ""
+        - "<yellow>Katt: <gray>módosítás"
+    timer:
+      name: "<gold>Időzítő: <yellow><timer>"
+      lore:
+        - "<gray>Ennyi időnként újratölti a bányát."
+        - ""
+        - "<yellow>Bal katt: <gray>idő beírása"
+        - "<yellow>Shift + bal/jobb katt: <gray>+1 / -1 perc"
+        - "<yellow>Jobb katt: <gray>kikapcsolás"
+    remaining:
+      name: "<gold>Hátralévő blokkoknál: <yellow><remaining>"
+      lore:
+        - "<gray>Újratölti a bányát, ha már csak ennyi"
+        - "<gray>blokk maradt. A 0: teljesen kibányászva."
+        - ""
+        - "<yellow>Bal katt: <gray>százalék vagy darabszám beírása"
+        - "<yellow>Shift + bal/jobb katt: <gray>föl / le (5% vagy 10 blokk)"
+        - "<yellow>Jobb katt: <gray>kikapcsolás"
+    settings:
+      name: "<gold>Beállítások"
+      lore:
+        - "<gray>Figyelmeztetések: <warnings>"
+        - "<gray>Üzenet újratöltéskor: <reset-message>"
+        - "<gray>Visszaszámlálás: <countdown>"
+        - ""
+        - "<yellow>Katt: <gray>módosítás"
+    rules:
+      name: "<gold>Szabályok"
+      lore:
+        - "<gray><count> szabály az egész bányára"
+        - "<gray>Jutalmak, üzenetek és parancsok ásáskor,"
+        - "<gray>újratöltéskor és előtte."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    icon:
+      name: "<gold>Ikon"
+      lore:
+        - "<gray>Ezzel látszik a bánya a menükben."
+        - "<source>"
+        - ""
+        - "<yellow>Kattints egy tárgyra az eszköztáradban<gray>, és az lesz"
+        - "<yellow>Jobb katt: <gray>válasszon a plugin"
+    name:
+      name: "<gold>Név: <reset><display-name>"
+      lore:
+        - "<dark_gray><mine>"
+        - ""
+        - "<yellow>Bal katt: <gray>a megjelenő név átírása"
+        - "<yellow>Jobb katt: <gray>a bánya átnevezése"
+    reset:
+      name: "<red>Újratöltés"
+      lore: ["<gray>Most azonnal feltölti a bányát"]
+    teleport:
+      name: "<light_purple>Teleport a bányához"
+      lore: ["<gray>A bánya tetejére visz"]
+    delete:
+      name: "<dark_red><bold>Törlés: <mine>"
+      lore: ["<gray>Visszavonható: /mine undo"]
+    running:
+      name: "<green>A bánya működik"
+      lore:
+        - "<gray>Hátralévő blokkok: <green><left><gray>/<green><total> <gray>(<percent>%)"
+        - "<gray>Következő újratöltés: <green><next>"
+    suspended:
+      name: "<gray>A bánya szünetel"
+      lore:
+        - "<red><problems> hiba van a bánya fájljában."
+        - "<gray>Amíg nem javítod ki, nem töltődik újra,"
+        - "<gray>és ásni sem lehet benne: /mine info <mine>"
+
+  reset-conditions:
+    title: "<dark_gray>Újratöltés: <mine>"
+
+  settings:
+    title: "<dark_gray>Beállítások: <mine>"
+    more:
+      name: "<gold>További beállítások"
+      lore:
+        - "<gray>Saját szövegek, dropszorzó"
+        - "<gray>és világító blokkok."
+        - ""
+        - "<yellow>Katt: <gray>megnyitás"
+    warnings:
+      name: "<gold>Figyelmeztetések: <state>"
+      lore:
+        - "<gray>Szól a chaten, mielőtt letelik az időzítő."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>átkapcsolás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    warning-times:
+      name: "<gold>Mikor szóljon: <yellow><times>"
+      lore:
+        - "<gray>Ennyivel az újratöltés előtt szól."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>idők beírása"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    reset-style:
+      name: "<gold>Feltöltés: <yellow><style>"
+      lore:
+        - "<gray>Hogyan telik meg a bánya. Ha nem egyszerre,"
+        - "<gray>akkor ennyi idő alatt: <green><time><gray>. De csak ha"
+        - "<gray>van a közelben valaki, különben egyből kész."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>váltás"
+        - "<yellow>Shift + katt: <gray>idő beírása"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    countdown:
+      name: "<gold>Visszaszámlálás: <mode>"
+      lore:
+        - "<gray>Mennyi idő van az újratöltésig: a hotbar"
+        - "<gray>fölött, vagy egy fogyó boss baron."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>váltás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    bossbar:
+      name: "<gold>Boss bar: <yellow><color><gray>, <yellow><style>"
+      lore:
+        - "<gray>A visszaszámláló boss bar színe és stílusa:"
+        - "<gray>egybefüggő (progress) vagy osztásokkal."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>következő szín"
+        - "<yellow>Shift + katt: <gray>következő stílus"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    reset-message:
+      name: "<gold>Üzenet újratöltéskor: <state>"
+      lore:
+        - "<gray>Kiírja, ha a bánya újra tele van."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>átkapcsolás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    messages-to:
+      name: "<gold>Üzenetek címzettjei: <yellow><who>"
+      lore:
+        - "<gray>Kik kapják a figyelmeztetéseket és az"
+        - "<gray>újratöltés üzenetét."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>váltás: a bányában, a közelében,"
+        - "<gray>a bánya világában, mindenki"
+        - "<yellow>Shift + katt: <gray>bármilyen célcsoport beírása"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    countdown-to:
+      name: "<gold>Visszaszámlálást látja: <yellow><who>"
+      lore:
+        - "<gray>Kik látják a visszaszámlálást. A bányanév"
+        - "<gray>nélküli placeholderek is ezt a bányát veszik."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>váltás: a bányában, a közelében,"
+        - "<gray>a bánya világában, mindenki"
+        - "<yellow>Shift + katt: <gray>bármilyen célcsoport beírása"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    reset-teleport:
+      name: "<gold>Aki épp bent van: <yellow><mode>"
+      lore:
+        - "<gray>Hová kerüljenek újratöltéskor azok, akik"
+        - "<gray>a bányában állnak."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>váltás (az \"ide\" a te helyed lesz)"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    drops-to:
+      name: "<gold>A dropok helye: <yellow><mode>"
+      lore:
+        - "<gray>Hová kerül, amit itt kibányásznak."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>váltás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    full-inventory:
+      name: "<gold>Tele eszköztárnál: <yellow><mode>"
+      lore:
+        - "<gray>Mi legyen azzal, ami nem fér el, ha a"
+        - "<gray>dropok egyből az eszköztárba mennek."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>váltás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    hit-display:
+      name: "<gold>Hátralévő ütések: <yellow><mode>"
+      lore:
+        - "<gray>Azoknál a blokkoknál, amikre többet kell ütni."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>váltás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    xp:
+      name: "<gold>XP: <yellow><xp>"
+      lore:
+        - "<gray>Mennyi XP jár a bánya blokkjaiért:"
+        - "<gray>vanilla, egy szám (5), egy tartomány"
+        - "<gray>(2-6), vagy 0, ha semennyi. A blokkok"
+        - "<gray>dropmenüjében külön is megadhatod."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>beírás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    regenerate:
+      name: "<gold>Visszanövő blokkok: <yellow><regenerate>"
+      lore:
+        - "<gray>Ha ki van kapcsolva, a kibányászott blokk"
+        - "<gray>helye újratöltésig üres. Különben új nő a"
+        - "<gray>helyére. Lépésenként is megadhatod."
+        - "<gray>Ez nő vissza: <green><block>"
+        - "<gray>Addig ez van ott: <green><placeholder>"
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>váltás"
+        - "<yellow>Jobb katt: <gray>mi nőjön vissza"
+        - "<yellow>Shift + bal katt: <gray>idő vagy default beírása"
+        - "<yellow>Shift + jobb katt: <gray>mi legyen ott addig"
+    none: "nincs"
+    break-requires-title: "<dark_gray>Ki bányászhat itt: <mine>"
+    break-requires:
+      name: "<gold>Ki bányászhat: <yellow><count> feltétel"
+      lore:
+        - "<gray>Aki ezeknek nem felel meg, nem"
+        - "<gray>üthet ki itt blokkot."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>szerkesztés"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    break-denied:
+      name: "<gold>Üzenet annak, aki nem bányászhat"
+      lore:
+        - "<white><text>"
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>beírás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+
+  more-settings:
+    title: "<dark_gray>További beállítások: <mine>"
+    warning-text:
+      name: "<gold>A figyelmeztetés szövege"
+      lore:
+        - "<white><text>"
+        - "<source>"
+        - "<gray>Placeholderek: \\<mine>, \\<time>"
+        - ""
+        - "<yellow>Bal katt: <gray>beírás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    reset-text:
+      name: "<gold>Az újratöltés szövege"
+      lore:
+        - "<white><text>"
+        - "<source>"
+        - "<gray>Placeholderek: \\<mine>"
+        - ""
+        - "<yellow>Bal katt: <gray>beírás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    countdown-text:
+      name: "<gold>A visszaszámlálás szövege"
+      lore:
+        - "<white><text>"
+        - "<source>"
+        - "<gray>Placeholderek: \\<mine>, \\<time>"
+        - ""
+        - "<yellow>Bal katt: <gray>beírás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    hit-text:
+      name: "<gold>A hátralévő ütések szövege"
+      lore:
+        - "<white><text>"
+        - "<source>"
+        - "<gray>Placeholderek: \\<hp>, \\<max-hp>, \\<bar>"
+        - ""
+        - "<yellow>Bal katt: <gray>beírás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    hit-range:
+      name: "<gold>Ütések láthatósága: <yellow><range>"
+      lore:
+        - "<gray>Aki ilyen közel van egy megütött blokkhoz,"
+        - "<gray>az is látja, hány ütés van még hátra, nem"
+        - "<gray>csak az, aki üti. Mindenkinél frissül."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>távolság beírása"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    full-inventory-text:
+      name: "<gold>A tele eszköztár szövege"
+      lore:
+        - "<white><text>"
+        - "<source>"
+        - "<gray>Ha ne írjon ki semmit: none."
+        - ""
+        - "<yellow>Bal katt: <gray>beírás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    drop-multiplier:
+      name: "<gold>Dropszorzó: <yellow><multiplier>"
+      lore:
+        - "<gray>Ennyiszeres drop esik a bánya blokkjaiból,"
+        - "<gray>a 2 a dupla. Képletet is írhatsz"
+        - "<gray>placeholderekkel, például boosterekhez."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>beírás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    glow-range:
+      name: "<gold>Körvonal láthatósága: <yellow><range>"
+      lore:
+        - "<gray>Ilyen közelről látszanak a világító"
+        - "<gray>blokkok. Blokkonként is megadhatod."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>távolság beírása"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    glow-in-mine:
+      name: "<gold>Körvonal csak a bányában: <state>"
+      lore:
+        - "<gray>Csak az látja a világító blokkokat,"
+        - "<gray>aki bent van a bányában."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>átkapcsolás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    glow-limit:
+      name: "<gold>Világító blokkok játékosonként: <yellow><limit>"
+      lore:
+        - "<gray>Legfeljebb ennyi világító blokkot lát"
+        - "<gray>egy játékos, a hozzá legközelebbieket."
+        - "<gray>Ha sok, eszi az FPS-t."
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>darabszám beírása"
+        - "<yellow>Jobb katt: <gray>alapérték"
+
+  holograms:
+    title: "<dark_gray>Hologramok: <mine>"
+    lines-title: "<dark_gray><number>. hologram sorai"
+    hologram:
+      name: "<gold><number>. hologram"
+      lore:
+        - "<gray>Helye: <white><where>"
+        - "<gray>Sorai: <white><lines>"
+        - "<gray>Sablon: <white><preset>"
+        - ""
+        - "<yellow>Bal katt: <gray>szerkesztés"
+        - "<yellow>Jobb katt: <gray>teleport oda"
+        - "<yellow><key:key.drop>: <gray>törlés"
+    default-lines: "a nyelvi fájl szövege"
+    add:
+      name: "<green>Új hologram"
+      lore:
+        - "<gray>Oda kerül, ahol most állsz."
+    line-add:
+      name: "<green>Új sor"
+
+  hologram:
+    title: "<dark_gray><number>. hologram: <mine>"
+    line-title: "<dark_gray><number>. hologram, <line>. sor"
+    frames-title: "<dark_gray><line>. sor szövegei"
+    source-own: "<dark_gray>(itt állítva)"
+    source-hologram: "<dark_gray>(a hologram beállítása)"
+    source-preset: "<dark_gray>(sablonból: <preset>)"
+    source-default: "<dark_gray>(alapérték a holograms.yml-ből)"
+    preset-unknown: "<red><preset> (nincs a holograms.yml-ben)"
+    when-title: "<dark_gray>Mikor látszik: <number>. hologram"
+    when-always: "mindig"
+    when-variants: "változattól függ"
+    when-shown: "<green>most látszik"
+    when-hidden: "<red>most el van rejtve"
+    when-any: "<gray>mindegy"
+    when-show-now: "<green>látszik, amíg ez van a bányában"
+    when-show-next: "<green>látszik, ha legközelebb ez jön"
+    when-hide-now: "<red>rejtve, amíg ez van a bányában"
+    when-hide-next: "<red>rejtve, ha legközelebb ez jön"
+    when:
+      name: "<gold>Mikor látszik: <yellow><when>"
+      lore:
+        - "<gray>Aszerint is mutathatod vagy elrejtheted,"
+        - "<gray>hogy melyik változat van a bányában, vagy"
+        - "<gray>melyik jön, például ha jackpot közeleg."
+        - "<state>"
+        - ""
+        - "<yellow>Bal katt: <gray>változatok kiválasztása"
+        - "<yellow>Jobb katt: <gray>mindig látsszon"
+    when-variant:
+      name: "<gold><variant>"
+      lore:
+        - "<mode>"
+        - ""
+        - "<yellow>Bal katt: <gray>következő lehetőség"
+        - "<yellow>Jobb katt: <gray>mindegy"
+    when-help:
+      name: "<aqua>Mikor látszik"
+      lore:
+        - "<gray>A <green>látszik <gray>változatoknál csak akkor látható,"
+        - "<gray>ha az egyikük van a bányában (vagy az jön)."
+        - "<gray>A <red>rejtve <gray>változatoknál pont ilyenkor tűnik el."
+        - "<gray>Ha a mostanira és a következőre is van"
+        - "<gray>feltétel, mindkettőnek teljesülnie kell."
+        - "<gray>Két hologram egy helyen felváltva is mehet,"
+        - "<gray>például hogy előre jelezd a jackpotot."
+    world-light: "a hely saját fénye"
+    background-default: "áttetsző fekete"
+    view-default: "64 (a Minecrafté)"
+    facing-player: "mindig feléd néz"
+    facing-vertical: "csak oldalra fordul feléd"
+    facing-horizontal: "csak föl-le fordul feléd"
+    facing-fixed: "rögzítve, irány: <yaw>°"
+    kind-item: "lebegő tárgy"
+    kind-block: "blokk"
+    invalid: "<prefix> <red>Ezt itt nem használhatod: <gold><input>"
+    size:
+      name: "<gold>Méret"
+      lore:
+        - "<gray>Most: <white><value>"
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>nagyobb"
+        - "<yellow>Shift + bal katt: <gray>méret beírása"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    outline:
+      name: "<gold>Szegély"
+      lore:
+        - "<gray>Keret a betűk körül."
+        - "<gray>Szín: <white><color> <gray>Vastagság: <white><width>"
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>következő szín"
+        - "<yellow>Shift + bal katt: <gray>szín beírása"
+        - "<yellow>Shift + jobb katt: <gray>vastagság"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    shadow:
+      name: "<gold>Árnyék"
+      lore:
+        - "<gray>Most: <white><value>"
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>átkapcsolás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    background:
+      name: "<gold>Háttér"
+      lore:
+        - "<gray>Most: <white><value>"
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>következő"
+        - "<yellow>Shift + bal katt: <gray>szín beírása"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    opacity:
+      name: "<gold>Fedettség"
+      lore:
+        - "<gray>Ennyire fed a szöveg: <white><value>%"
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>következő"
+        - "<yellow>Shift + bal katt: <gray>beírás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    brightness:
+      name: "<gold>Fényerő"
+      lore:
+        - "<gray>Megvilágítás: <white><value>"
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>következő"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    see-through:
+      name: "<gold>Falon át is látszik"
+      lore:
+        - "<gray>Átlátszik a blokkokon: <white><value>"
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>átkapcsolás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    align:
+      name: "<gold>Igazítás"
+      lore:
+        - "<gray>Egy szövegblokk sorai: <white><value>"
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>következő"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    lines:
+      name: "<gold>Sorok"
+      lore:
+        - "<gray>Sorok száma: <white><count>"
+        - "<gray>Szöveg, tárgy és blokk is lehet, és"
+        - "<gray>mindegyik kaphat saját kinézetet."
+        - "<source>"
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    facing:
+      name: "<gold>Merre nézzen"
+      lore:
+        - "<gray>Most: <white><facing>"
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>következő"
+        - "<yellow>Jobb katt: <gray>rögzítés feléd fordítva"
+        - "<yellow>Shift + katt: <gray>alapérték"
+    float:
+      name: "<gold>Lebegés"
+      lore:
+        - "<gray>Ennyit mozog föl-le: <white><height> <gray>blokk"
+        - "<gray>Egy kör ideje: <white><time>"
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>több"
+        - "<yellow>Shift + katt: <gray>idő beírása"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    spin:
+      name: "<gold>Forgás"
+      lore:
+        - "<gray>Egy fordulat ideje: <white><time>"
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>következő sebesség"
+        - "<yellow>Shift + katt: <gray>idő beírása"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    view-range:
+      name: "<gold>Látótávolság"
+      lore:
+        - "<gray>Ennyiről látszik: <white><range> <gray>blokk"
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>következő"
+        - "<yellow>Shift + katt: <gray>beírás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    spacing:
+      name: "<gold>Sorköz"
+      lore:
+        - "<gray>Plusz hely a sorok között: <white><spacing> <gray>blokk"
+        - "<source>"
+        - ""
+        - "<yellow>Bal katt: <gray>több"
+        - "<yellow>Shift + katt: <gray>beírás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    place:
+      name: "<gold>Hely"
+      lore:
+        - "<gray>Most itt van: <white><where>"
+        - ""
+        - "<yellow>Bal katt: <gray>hozzád hozza, szemmagasságba"
+        - "<yellow>Jobb katt: <gray>teleport oda"
+    preset:
+      name: "<gold>Sablon"
+      lore:
+        - "<gray>Most: <white><preset>"
+        - "<gray>Amit a hologramnál nem állítasz be, azt"
+        - "<gray>a sablonjából veszi, aztán a holograms.yml"
+        - "<gray>alapértékeiből."
+        - "<gray>Sablonok: <white><presets>"
+        - "<dark_gray>(a holograms.yml-ben)"
+        - ""
+        - "<yellow>Bal katt: <gray>következő sablon"
+        - "<yellow>Jobb katt: <gray>ne legyen sablon"
+    lines-from:
+      name: "<gold>Honnan jönnek a sorok"
+      lore:
+        - "<source>"
+        - "<gray>Ha átírsz egy sort, ami a sablonból"
+        - "<gray>vagy a holograms.yml-ből jön, onnantól"
+        - "<gray>ennek a hologramnak saját sorai lesznek."
+        - ""
+        - "<yellow>Shift + katt: <gray>vissza a sablon"
+        - "<gray>soraira vagy az alapsorokra"
+    remove:
+      name: "<red>Hologram törlése"
+      lore:
+        - "<yellow>Shift + katt: <gray>törlés"
+        - "<dark_gray>(/mine undo visszahozza)"
+    help:
+      name: "<aqua>Hologramok"
+      lore:
+        - "<gray>A fenti gombok az egész hologram"
+        - "<gray>kinézetét állítják. Egy sornak lehet"
+        - "<gray>saját is: nyisd meg a <white>Sorok<gray> menüt,"
+        - "<gray>és kattints rá jobb gombbal. A bánya"
+        - "<gray>fájljában is mindent átírhatsz."
+    lines-help:
+      name: "<aqua>Sorok"
+      lore:
+        - "<gray>Kattints egy tárgyra az eszköztáradban,"
+        - "<gray>és lebegő tárgyként bekerül."
+        - "<gray>Ha nincsenek sorai, a hologram a nyelvi"
+        - "<gray>fájl szövegét mutatja."
+    text-line:
+      name: "<gold><number>. sor"
+      lore:
+        - "<white><text>"
+        - "<gray>Váltakozó szövegek: <white><frames>"
+        - ""
+        - "<yellow>Bal katt: <gray>átírás"
+        - "<yellow>Jobb katt: <gray>kinézet és szövegek"
+        - "<yellow>Shift + bal/jobb katt: <gray>mozgatás"
+        - "<yellow><key:key.drop>: <gray>törlés"
+    item-line:
+      name: "<gold><number>. sor"
+      lore:
+        - "<gray>Ezt mutatja: <white><item>"
+        - "<gray>Méret: <white><size>"
+        - ""
+        - "<yellow>Katt: <gray>méret, forgás és körvonal"
+        - "<yellow>Shift + bal/jobb katt: <gray>mozgatás"
+        - "<yellow><key:key.drop>: <gray>törlés"
+    frames:
+      name: "<gold>Váltakozó szövegek"
+      lore:
+        - "<gray>Szövegek: <white><count>"
+        - "<gray>Ha több is van, a sor egymás után"
+        - "<gray>mutatja őket."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    frame-add:
+      name: "<green>Új szöveg"
+    frame-time:
+      name: "<gold>Szövegenkénti idő"
+      lore:
+        - "<gray>Egy szöveg eddig látszik: <white><time>"
+        - ""
+        - "<yellow>Bal katt: <gray>következő"
+        - "<yellow>Shift + katt: <gray>beírás"
+        - "<yellow>Jobb katt: <gray>alapérték"
+    item:
+      name: "<gold><item>"
+      lore:
+        - "<gray>Így látszik: <white><kind>"
+        - ""
+        - "<yellow>Jobb katt: <gray>tárgy / blokk váltása"
+        - "<yellow>Shift + katt: <gray>másik beírása"
+    item-size:
+      name: "<gold>Méret"
+      lore:
+        - "<gray>Most: <white><value> <gray>(1 = egy blokk)"
+        - ""
+        - "<yellow>Bal katt: <gray>nagyobb"
+        - "<yellow>Shift + katt: <gray>méret beírása"
+        - "<yellow>Jobb katt: <gray>vissza 1-re"
+    item-glow:
+      name: "<gold>Körvonal"
+      lore:
+        - "<gray>Világító körvonal: <white><color>"
+        - ""
+        - "<yellow>Bal katt: <gray>következő szín"
+        - "<yellow>Shift + katt: <gray>szín beírása"
+        - "<yellow>Jobb katt: <gray>ne legyen"
+
+  variants:
+    title: "<dark_gray>Változatok: <mine>"
+    exists: "<prefix> <red>Már van ilyen nevű változata a bányának: <gold><variant>"
+    last: "<prefix> <gray>Egy változat mindig kell a bányának, ezért az utolsónak csak a lépéseit töröltem. <dark_gray>(/mine undo)"
+    variant:
+      name: "<aqua><variant>"
+      lore:
+        - "<gray>Esélye: <odds>"
+        - "<gray>Lépések: <yellow><steps>"
+        - ""
+        - "<yellow>Bal katt: <gray>megnyitás"
+        - "<yellow>Jobb katt: <gray>átnevezés"
+        - "<yellow>Shift + bal/jobb katt: <gray>+1 / -1"
+        - "<yellow>Számbillentyű: <gray>szám beírása"
+        - "<yellow><key:key.drop>: <gray>törlés"
+    roll:
+      name: "<gold>Változat választása: <yellow><mode>"
+      lore:
+        - "<gray><description>"
+        - ""
+        - "<yellow>Bal/jobb katt: <gray>váltás"
+        - "<yellow>Shift + bal/jobb katt: <gray>több / kevesebb (weighted)"
+    add:
+      name: "<green>Új változat"
+      lore:
+        - "<gray>Üresen indul: utána add hozzá a"
+        - "<gray>régiókat, amiket feltölt."
+
+  variant:
+    title: "<dark_gray><mine>: <variant>"
+    content-blocks: "<count> blokk"
+    content-pattern: "minta: <pattern>"
+    content-schematic: "schematic"
+    replace-all: "mindent"
+    replace-air: "csak a kibányászott helyeket"
+    step:
+      name: "<gold><number>. lépés: <yellow><region>"
+      lore:
+        - "<gray>Ezzel tölt: <white><content>"
+        - "<gray>Ezt tölti újra: <white><replace>"
+        - "<gray>Lefut: <odds>"
+        - ""
+        - "<yellow>Bal katt: <gray>szerkesztés"
+        - "<yellow>Jobb katt: <gray>mit töltsön újra"
+        - "<yellow>Shift + bal/jobb katt: <gray>följebb / lejjebb"
+        - "<yellow>Számbillentyű: <gray>milyen gyakran fusson le"
+        - "<yellow><key:key.swapOffhand>: <gray>szabályok"
+        - "<yellow><key:key.drop>: <gray>törlés"
+    roll:
+      name: "<gold>Lépések futása: <yellow><mode>"
+      lore:
+        - "<gray><description>"
+        - ""
+        - "<yellow>Bal/jobb katt: <gray>váltás"
+        - "<yellow>Shift + bal/jobb katt: <gray>több / kevesebb (weighted)"
+    icon:
+      name: "<gold>Ikon"
+      lore:
+        - "<gray>Ezzel látszik a változat a menükben."
+        - "<source>"
+        - ""
+        - "<yellow>Kattints egy tárgyra az eszköztáradban<gray>, és az lesz"
+        - "<yellow>Jobb katt: <gray>válasszon a plugin"
+    rules:
+      name: "<gold>A változat szabályai"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Azokra a blokkokra futnak, amiket ez a"
+        - "<gray>változat rakott le, és amikor kisorsolódik."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    add-step:
+      name: "<green>Új lépés"
+      lore:
+        - "<gray>Feltölt egy régiót a többi lépés után."
+
+  roll:
+    variants-weighted: "újratöltésenként <count> változat, súly szerint sorsolva"
+    variants-weighted-range: "újratöltésenként <min>-<max> változat, súly szerint sorsolva"
+    variants-each: "minden változat, amelyiknek bejön a százaléka (a súlya)"
+    variants-all: "az összes változat, egymás után"
+    variants-cycle: "minden újratöltésnél a soron következő változat"
+    steps-weighted: "újratöltésenként <count> lépés, esély szerint sorsolva"
+    steps-weighted-range: "újratöltésenként <min>-<max> lépés, esély szerint sorsolva"
+    steps-all: "minden lépés, a saját esélyével"
+    steps-cycle: "minden újratöltésnél a soron következő lépés"
+    drops-each: "minden tárgynak saját esélye van"
+    drops-weighted: "blokkonként <count> tárgy, az esélyük a súlyuk"
+    drops-weighted-range: "blokkonként <min>-<max> tárgy, az esélyük a súlyuk"
+
+  odds:
+    weight: "<gray>súly: <yellow><weight><gray>, az esetek <yellow><percent>%<gray>-ában"
+    chance: "<gray>az esetek <yellow><percent>%<gray>-ában"
+    always: "<yellow>mindig"
+    in-turn: "<yellow>sorban<gray>, egymás után"
+    unused: "<prefix> <gray>Ennél a sorsolási módnál a szám nem számít. Válts weighted vagy each módra, ha használni szeretnéd."
+    explain-weight: "Minél nagyobb a súly, annál gyakrabban jön ki."
+    explain-chance: "Külön sorsolódik, a 100 azt jelenti: mindig."
+    this-variant: "Ez a változat"
+    this-step: "Ez a lépés"
+    this-block: "Ez a blokk"
+    this-drop: "Ez a drop"
+    edit:
+      name: "<gold><what>: <odds>"
+      lore:
+        - "<gray><explain>"
+        - ""
+        - "<yellow>Bal katt: <gray>szám beírása"
+        - "<yellow>Shift + bal/jobb katt: <gray>föl / le"
+    fixed:
+      name: "<gold><what>: <odds>"
+      lore:
+        - "<gray>Ennél a sorsolási módnál a szám nem számít."
+        - "<gray>Ha használnád, válts weighted vagy each módra."
+
+  step:
+    title: "<dark_gray><variant> » <number>. lépés"
+    rules:
+      name: "<gold>A lépés szabályai"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Azokra a blokkokra futnak, amiket"
+        - "<gray>ez a lépés rakott le."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    pattern-dropped: "<prefix> <gray>Ez a minta több, mint blokkok és százalékok, ezért üres listával indulsz. <dark_gray>(/mine undo)"
+    pattern:
+      name: "<gold>Minta: <yellow><pattern>"
+      lore:
+        - ""
+        - "<yellow>Katt: <gray>új minta beírása"
+    schematic:
+      name: "<gold>A schematic"
+      lore:
+        - "<gray>Úgy kerül be, ahogy van, nincsenek"
+        - "<gray>külön szerkeszthető blokkjai."
+    block-settings:
+      name: "<gold>A blokkjai dropjai és szabályai"
+      lore:
+        - "<gray>Ennyiféle blokkot rak le: <yellow><count>"
+        - "<gray>Adhatsz nekik dropokat, szabályokat,"
+        - "<gray>több ütést vagy világító körvonalat."
+        - ""
+        - "<yellow>Katt: <gray>beállítás"
+    region:
+      name: "<gold>Régió: <yellow><region>"
+      lore:
+        - "<gray>Ezt tölti fel a lépés."
+        - ""
+        - "<yellow>Katt: <gray>másik választása"
+    fill:
+      name: "<gold>Ezzel tölt: <yellow><content>"
+      lore:
+        - "<gray>Blokkok, egy minta, vagy a"
+        - "<gray>régió schematicja."
+        - ""
+        - "<yellow>Katt: <gray>váltás"
+
+  step-type:
+    title: "<dark_gray>Mivel töltse: <region>"
+    blocks:
+      name: "<gold>Blokkok"
+      lore:
+        - "<gray>Blokkok listája súlyokkal, az"
+        - "<gray>eszköztáradból adhatod hozzá őket."
+    pattern:
+      name: "<gold>Minta"
+      lore:
+        - "<gray>Chaten írod be, például ##logs vagy"
+        - "<gray>50%stone,50%andesite. WorldEdittel"
+        - "<gray>bármi jó, amit a //set is elfogad."
+    schematic:
+      name: "<gold>A schematic"
+      lore:
+        - "<gray>Beilleszti a schematicot, ahogy van."
+        - "<gray>A blokkok vagy a minta csak a formáját töltik ki."
+
+  regions:
+    title: "<dark_gray>Válassz régiót: <mine>"
+    title-edit: "<dark_gray>Régiók: <mine>"
+    region:
+      name: "<aqua><region>"
+      lore:
+        - "<gray><type>, világ: <world>"
+        - ""
+        - "<yellow>Katt: <gray>ezt választom"
+    edit:
+      name: "<aqua><region>"
+      lore:
+        - "<gray><type>, világ: <world>"
+        - "<gray>Használja: <white><used-by>"
+        - ""
+        - "<yellow>Katt: <gray>áthelyezés új kijelölésre"
+        - "<yellow>Shift + bal katt: <gray>kijelölés és körvonal"
+        - "<yellow><key:key.drop>: <gray>törlés (csak ha egy lépés sem használja)"
+    sphere:
+      name: "<aqua><region>"
+      lore:
+        - "<gray>Gömb, világ: <world>, <white><cut>"
+        - "<gray>Használja: <white><used-by>"
+        - ""
+        - "<yellow>Katt: <gray>áthelyezés új kijelölésre"
+        - "<yellow>Shift + bal katt: <gray>kijelölés és körvonal"
+        - "<yellow>Shift + jobb katt: <gray>levág mindent a lábad"
+        - "<gray>alatt (kupola lesz belőle), vagy újra"
+        - "<gray>egész gömböt csinál"
+        - "<yellow><key:key.drop>: <gray>törlés (csak ha egy lépés sem használja)"
+    cut: "levágva, y <from> - <to>"
+    whole: "egész"
+    schematic:
+      name: "<aqua><region>"
+      lore:
+        - "<gray>Schematic: <white><file><gray>, világ: <world>"
+        - "<gray>Elforgatva: <yellow><rotate>°"
+        - "<gray>Használja: <white><used-by>"
+        - ""
+        - "<yellow>Bal katt: <gray>beillesztés oda, ahol állsz"
+        - "<yellow>Jobb katt: <gray>forgatás 90°-kal"
+        - "<yellow>Shift + bal katt: <gray>kijelölés és körvonal"
+        - "<yellow><key:key.drop>: <gray>törlés (csak ha egy lépés sem használja)"
+    add:
+      name: "<green>Új régió"
+      lore:
+        - "<gray>A kijelölt területből vagy a"
+        - "<gray>WorldEdit-vágólapodból."
+        - "<gray>Utána egy új lépésben használhatod."
+    add-pick:
+      name: "<green>Új régió"
+      lore:
+        - "<gray>Új régiót csinál a kijelölésedből"
+        - "<gray>vagy a vágólapodból, és egyből ezt használja."
+    select-new: "<prefix> <gray>Jelöld ki az új régió területét (<aqua><region><gray>, pálca: <gold>/mine wand<gray>), aztán kattints ide: <confirm><gray>. Vagy állj oda, ahová a vágólapodat tennéd, és kattints ide: <clipboard><gray>. <back>"
+    select-redefine: "<prefix> <gray>Jelöld ki az új területét (<aqua><region><gray>, pálca: <gold>/mine wand<gray>), aztán kattints: <confirm> <gray>vagy <back>"
+    select-move: "<prefix> <gray>Állj oda, ahová be kell illeszteni (<aqua><region><gray>), aztán kattints: <confirm> <gray>vagy <back>"
+
+  blocks:
+    title: "<dark_gray><mine>: <variant> » <region>"
+    drops-vanilla: "vanilla"
+    drops-none: "semmi"
+    drops-custom: "egyedi"
+    drops-both: "vanilla + egyedi"
+    has-rules: "vannak szabályai"
+    matched-by: "felismerés: <mode>"
+    vein: "telérek: <size>"
+    hits: "<hits> ütés"
+    hardness: "keménység: <hardness>"
+    xp: "<xp> XP"
+    not-a-block: "<prefix> <red>A blokklistára csak blokk kerülhet."
+    exists: "<prefix> <red>Ez már rajta van a listán: <gold><block>"
+    block:
+      name: "<aqua><block>"
+      lore:
+        - "<gray>Súly: <yellow><weight> <gray>(a blokkok <percent>%-a)"
+        - "<gray>Drop: <white><drops>"
+        - "<dark_gray><extras>"
+        - ""
+        - "<yellow>Bal katt: <gray>egyedi dropok"
+        - "<yellow>Jobb katt: <gray>másik blokk (állapot, NBT)"
+        - "<yellow>Shift + bal/jobb katt: <gray>+1 / -1"
+        - "<yellow>Számbillentyű: <gray>súly beírása"
+        - "<yellow><key:key.swapOffhand>: <gray>szabályok"
+        - "<yellow><key:key.drop>: <gray>törlés"
+    help:
+      name: "<gold>Blokkok hozzáadása"
+      lore:
+        - "<gray>Kattints egy blokkra az eszköztáradban."
+        - "<gray>A többi blokk átlagsúlyával indul."
+        - "<gray>A fejek megtartják a skinjüket, a ládák"
+        - "<gray>a tartalmukat."
+        - "<gray>Jobb kattal átírhatod az állapotát vagy az"
+        - "<gray>NBT-jét, de a /mine set is használható."
+        - ""
+        - "<gray>Összsúly: <yellow><total>"
+    look-at-button:
+      name: "<gold>A blokk, amire nézel"
+      lore:
+        - "<gray>Pontosan úgy veszi fel a blokkot a világból,"
+        - "<gray>ahogy ott van: az állapotával (irány, világít-e)"
+        - "<gray>és az adataival (fej skinje, láda tartalma)."
+        - ""
+        - "<yellow>Kattints<gray>, aztán nézz a blokkra"
+    look-at: "<prefix> <gray>Nézz a blokkra, amit hozzáadnál, és kattints ide: <add><gray>. <back>"
+    look-no-block: "<prefix> <red>Nem nézel blokkra. Menj közelebb (legfeljebb 8 blokk)."
+
+  block-settings:
+    title: "<dark_gray><mine> » Blokkbeállítások"
+    block:
+      name: "<aqua><block>"
+      lore:
+        - "<gray>Drop: <white><drops>"
+        - "<dark_gray><extras>"
+        - ""
+        - "<yellow>Bal katt: <gray>dropok és egyebek"
+        - "<yellow>Jobb katt: <gray>másik blokk (állapot, NBT)"
+        - "<yellow><key:key.swapOffhand>: <gray>szabályok"
+        - "<yellow><key:key.drop>: <gray>törlés"
+    suggested:
+      name: "<gray><block>"
+      lore:
+        - "<gray>Van itt ilyen, de még nincs beállítva."
+        - ""
+        - "<yellow>Katt: <gray>beállítás"
+    help:
+      name: "<gold>Blokkbeállítások"
+      lore:
+        - "<gray>Ezek a blokkok a bányában bárhol megkapják"
+        - "<gray>az itteni dropokat, szabályokat, ütéseket és"
+        - "<gray>körvonalat: mintából, schematicból vagy"
+        - "<gray>szabályból (például setblock) is. Ha a blokk"
+        - "<gray>rajta van annak a lépésnek a listáján, ami"
+        - "<gray>lerakta, akkor az ottani beállítás számít."
+        - ""
+        - "<gray>Új blokkhoz kattints egyre az eszköztáradban."
+
+  drops:
+    title: "<dark_gray>Drop: <block>"
+    replaced: "<red>ezek esnek helyette"
+    kept: "<green>marad, ezek pluszban esnek"
+    match-type: "Csak a típusa számít, az állapota és az NBT nem"
+    match-states: "A típusa és a megadott állapota számít"
+    match-nbt: "A típusa, a megadott állapota és NBT-je számít"
+    no-conditions: "nincs"
+    conditions-title: "<dark_gray>Mikor esik: <item>"
+    saved: "<prefix> <gray>Elmentettem a tárgyaid közé: <aqua>@<name>"
+    table: "<gold>Droptábla: <aqua><table>"
+    drop:
+      name: "<reset><item>"
+      lore:
+        - "<gray>Mennyiség: <yellow><amount>"
+        - "<gray>Esély: <odds>"
+        - "<gray>Szerencse (Fortune): <fortune>"
+        - "<gray>Feltételek: <white><conditions>"
+        - "<gray>Szabályok, ha kiesik: <yellow><rules>"
+        - "<gray>Egyéb: <white><extras>"
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+        - "<yellow><key:key.swapOffhand>: <gray>szabályok (hang vagy felirat egy ritka drophoz)"
+        - "<yellow><key:key.drop>: <gray>törlés"
+    roll:
+      name: "<gold>Tárgyak sorsolása: <yellow><mode>"
+      lore:
+        - "<gray><description>"
+        - ""
+        - "<yellow>Bal/jobb katt: <gray>váltás"
+        - "<yellow>Shift + bal/jobb katt: <gray>több / kevesebb (weighted)"
+    vanilla:
+      name: "<gold>Vanilla drop: <state>"
+      lore:
+        - "<gray>Kiessen-e az is, ami amúgy esne"
+        - "<gray>a blokkból."
+        - ""
+        - "<yellow>Katt: <gray>átkapcsolás"
+    hardness:
+      name: "<gold>Keménység: <yellow><hardness>"
+      lore:
+        - "<gray>Mennyi ideig tart egy ütés: 1 a normál,"
+        - "<gray>2 kétszer annyi, 0.5 a fele."
+        - ""
+        - "<yellow>Katt: <gray>beírás"
+        - "<yellow>Jobb katt: <gray>vissza normálra"
+    vein:
+      name: "<gold>Telérméret: <yellow><size>"
+      lore:
+        - "<gray>Ennyi ilyen blokk van egy kupacban, mint"
+        - "<gray>az igazi érceknél. A bányában ettől még"
+        - "<gray>annyi lesz belőle, amennyit a súlya mond."
+        - ""
+        - "<yellow>Katt: <gray>beírás, például 8 vagy 6-14"
+        - "<yellow>Jobb katt: <gray>inkább szétszórva"
+    vein-none: "nincs (szétszórva)"
+    hits:
+      name: "<gold>Ütések: <yellow><hits>"
+      lore:
+        - "<gray>Ennyiszer kell kiütni, mire tényleg kitörik."
+        - "<gray>Az utolsó előtti ütésekre az „Ütéskor”"
+        - "<gray>szabályai futnak le."
+        - ""
+        - "<yellow>Katt: <gray>beírás"
+        - "<yellow>Jobb katt: <gray>vissza 1-re"
+    xp:
+      name: "<gold>XP: <yellow><xp>"
+      lore:
+        - "<gray>Mennyi XP jár érte: vanilla, egy szám"
+        - "<gray>(5), egy tartomány (2-6), vagy 0,"
+        - "<gray>ha semennyi."
+        - ""
+        - "<yellow>Katt: <gray>beírás"
+        - "<yellow>Jobb katt: <gray>a bánya beállítása szerint"
+    xp-from-mine: "<xp> (a bánya beállítása)"
+    match-by:
+      name: "<gold>Felismerés: <yellow><mode>"
+      lore:
+        - "<gray><description>"
+        - ""
+        - "<gray>Melyik kiütött blokk számít ennek a dropoknál,"
+        - "<gray>a szabályoknál és a hátralévő blokkoknál."
+        - ""
+        - "<yellow>Bal/jobb katt: <gray>váltás"
+    add:
+      name: "<green>Új drop"
+      lore:
+        - "<gray>Vagy kattints egy tárgyra az eszköztáradban:"
+        - "<gray>annyi esik majd, amennyi a stackben van. Ha"
+        - "<gray>neve, leírása vagy varázslata is van, a"
+        - "<gray>mentett tárgyaid közé is bekerül."
+        - ""
+        - "<yellow>Katt: <gray>tárgy beírása"
+    mine-title: "<dark_gray>Minden blokk dropjai: <mine>"
+    rules:
+      name: "<gold>A blokk szabályai"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Akkor futnak, ha kiütik vagy megütik."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    mine-help:
+      name: "<gold>Minden blokk dropjai"
+      lore:
+        - "<gray>Ezek a bánya minden blokkjából eshetnek,"
+        - "<gray>a blokkok saját dropjain felül."
+        - "<gray>Újhoz kattints egy tárgyra az eszköztáradban."
+    glow:
+      name: "<gold>Körvonal: <yellow><glow>"
+      lore:
+        - "<gray>Falon át is látszó, világító körvonal,"
+        - "<gray>hogy könnyű legyen megtalálni."
+        - "<gray>Ennyiről látszik: <yellow><range>"
+        - "<gray>Csak a bányában: <in-mine>"
+        - ""
+        - "<yellow>Bal katt: <gray>szín beírása"
+        - "<yellow>Jobb katt: <gray>kikapcsolás"
+        - "<yellow>Shift + bal katt: <gray>távolság beírása"
+        - "<yellow>Shift + jobb katt: <gray>csak a bányában látsszon-e"
+    glow-first: "<prefix> <red>Előbb adj színt a körvonalnak."
+
+  drop:
+    title: "<dark_gray>Drop: <item>"
+    item:
+      name: "<gold>Tárgy: <yellow><item>"
+      lore:
+        - "<gray>Csak a tárgyat cseréli, az esélye, a"
+        - "<gray>mennyisége, a szabályai és az effektjei maradnak."
+        - ""
+        - "<yellow>Katt: <gray>tárgy beírása"
+        - "<yellow>Vagy kattints egy tárgyra az eszköztáradban"
+    item-table:
+      name: "<gold>Droptábla: <yellow><item>"
+      lore:
+        - "<gray>A drop-tables.yml táblájából sorsol."
+    amount:
+      name: "<gold>Mennyiség: <yellow><amount>"
+      lore:
+        - "<gray>Hány esik egyszerre: egy szám (2)"
+        - "<gray>vagy egy tartomány (1-3)."
+        - ""
+        - "<yellow>Katt: <gray>beírás"
+    fortune:
+      name: "<gold>Szerencse (Fortune): <state>"
+      lore:
+        - "<gray>Essen-e belőle több a varázslattal."
+        - ""
+        - "<yellow>Katt: <gray>átkapcsolás"
+    conditions:
+      name: "<gold>Feltételek: <yellow><count>"
+      lore:
+        - "<white><conditions>"
+        - "<gray>Csak akkor esik, ha mind teljesül,"
+        - "<gray>például egy jog vagy egy szint."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    rules:
+      name: "<gold>A drop szabályai"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Akkor futnak, ha kiesik: például hang"
+        - "<gray>vagy felirat egy ritka drophoz."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    delete:
+      name: "<red>Drop törlése"
+      lore:
+        - "<yellow>Katt: <gray>törlés <dark_gray>(/mine undo)"
+    pity-weighted: "<prefix> <red>A garantált drop csak akkor működik, ha a tárgyak külön-külön sorsolódnak, súlyozottnál nem."
+    owner:
+      name: "<gold>Csak a bányászé: <yellow><owner>"
+      lore:
+        - "<gray>Meddig veheti fel csak az a játékos,"
+        - "<gray>aki kibányászta."
+        - ""
+        - "<yellow>Bal katt: <gray>idő beírása"
+        - "<yellow>Jobb katt: <gray>kikapcsolás"
+    pity:
+      name: "<gold>Garantált drop: <yellow><pity>"
+      lore:
+        - "<gray>Véd a balszerencse ellen: legkésőbb"
+        - "<gray>ennyiedik próbálkozásra biztosan kiesik."
+        - ""
+        - "<yellow>Bal katt: <gray>próbálkozások beírása"
+        - "<yellow>Jobb katt: <gray>kikapcsolás"
+    table:
+      name: "<gold>Droptábla"
+      lore:
+        - "<gray>A tulajdonost és az effekteket a tábla"
+        - "<gray>tárgyainál add meg."
+    glow:
+      name: "<gold>Körvonal: <yellow><glow>"
+      lore:
+        - "<gray>Világító körvonal a tárgyon, amíg"
+        - "<gray>a földön van."
+        - ""
+        - "<yellow>Bal katt: <gray>szín beírása"
+        - "<yellow>Jobb katt: <gray>kikapcsolás"
+    beam:
+      name: "<gold>Fénysugár: <yellow><beam>"
+      lore:
+        - "<gray>Fénysugár a tárgy fölött, amíg"
+        - "<gray>a földön van."
+        - ""
+        - "<yellow>Bal katt: <gray>szín beírása"
+        - "<yellow>Jobb katt: <gray>kikapcsolás"
+    beam-style:
+      name: "<gold>A fénysugár stílusa: <yellow><style>"
+      lore:
+        - "<gray>A fényoszlop messziről is látszik."
+        - ""
+        - "<yellow>Katt: <gray>váltás"
+    show-name:
+      name: "<gold>Felirat fölötte: <yellow><name>"
+      lore:
+        - "<gray>Lebegő szöveg a tárgy fölött, amíg"
+        - "<gray>a földön van."
+        - ""
+        - "<yellow>Bal katt: <gray>beírás"
+        - "<yellow>Jobb katt: <gray>kikapcsolás"
+
+  rules:
+    title: "<dark_gray>Szabályok: <where>"
+    title-list: "<dark_gray><where>: <trigger>"
+    of-step: "<variant> » <number>. lépés"
+    has-match: "ezekre: <match>"
+    has-at: "ekkor: <times>"
+    has-every: "<time> időközönként"
+    has-cooldown: "legfeljebb <time> időközönként"
+    has-final: "végleges"
+    has-else: "különben <count> művelet"
+    break:
+      name: "<gold>Blokk kiütésekor"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Akkor futnak, ha egy játékos kiüt itt egy blokkot."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    hit:
+      name: "<gold>Ütéskor"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Minden ütésre lefutnak az utolsó előtt,"
+        - "<gray>azoknál a blokkoknál, amikre többet kell ütni."
+        - "<dark_gray>Placeholderek: \\<hit.number>, \\<hit.left>, \\<hit.total>"
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    interact:
+      name: "<gold>Rákattintáskor"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Akkor futnak, ha egy játékos bal (elkezd ásni)"
+        - "<gray>vagy jobb gombbal a bánya egy blokkjára kattint."
+        - "<gray>Ha csak az egyik kell: <aqua>?click{c=left}<gray>."
+        - "<dark_gray>Placeholderek: \\<interact.click>, \\<interact.face>"
+    place:
+      name: "<gold>Blokk lerakásakor"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Akkor futnak, ha egy játékos blokkot rak"
+        - "<gray>le a bányában (már ha ez engedélyezett)."
+        - "<dark_gray>Változatnál: amíg az van a bányában."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    enter:
+      name: "<gold>Belépéskor"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Akkor futnak, ha egy játékos besétál"
+        - "<gray>vagy beteleportál a bányába."
+        - "<dark_gray>Változatnál: amíg az van a bányában."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    leave:
+      name: "<gold>Kilépéskor"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Akkor futnak, ha egy játékos kisétál"
+        - "<gray>vagy elteleportál a bányából."
+        - "<dark_gray>Változatnál: amíg az van a bányában."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    kill:
+      name: "<gold>Mob megölésekor"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Akkor futnak, ha egy játékos megöl"
+        - "<gray>egy mobot a bányában."
+        - "<dark_gray>Változatnál: amíg az van a bányában."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    death:
+      name: "<gold>Játékos halálakor"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Akkor futnak, ha egy játékos meghal"
+        - "<gray>a bányában."
+        - "<dark_gray>Változatnál: amíg az van a bányában."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    remaining:
+      name: "<gold>Hátralévő blokkoknál"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Akkor futnak, ha a hátralévő blokkok elérnek"
+        - "<gray>egy százalékot vagy számot: 50%, 100 vagy 0."
+        - "<dark_gray>Változatnál: amíg az van a bányában."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    timer:
+      name: "<gold>Időközönként"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Újra és újra lefutnak, például 30 másodpercenként."
+        - "<dark_gray>Változatnál: amíg az van a bányában."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    reset:
+      name: "<gold>Újratöltéskor"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Olyan újratöltés után futnak, ami ezt rakta le."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    reset-mine:
+      name: "<gold>Újratöltéskor"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Minden újratöltés után lefutnak."
+        - "<dark_gray>Ha itt nincs szabály, a config.yml"
+        - "<dark_gray>mine-defaults részében lévők futnak."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    warning:
+      name: "<gold>Újratöltés előtt"
+      lore:
+        - "<gray><count> szabály"
+        - "<gray>Megadott idővel az időzített újratöltés előtt futnak."
+        - "<dark_gray>Ha itt nincs szabály, a config.yml"
+        - "<dark_gray>mine-defaults részében lévők futnak."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    rule:
+      name: "<gold><number>. szabály"
+      lore:
+        - "<gray>Ezt csinálja: <white><actions>"
+        - "<gray>Csak ha: <white><conditions>"
+        - "<dark_gray><extras>"
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+        - "<yellow>Shift + bal/jobb katt: <gray>följebb / lejjebb"
+        - "<yellow><key:key.drop>: <gray>törlés"
+    add:
+      name: "<green>Új szabály"
+      lore:
+        - "<gray>Egy művelettel indul, amit a chatbe írsz be."
+    help:
+      name: "<gold>Hogyan működnek a szabályok"
+      lore:
+        - "<gray>Fentről lefelé futnak le."
+        - "<gray>Mindegyik akkor csinál valamit, ha az"
+        - "<gray>összes feltétele teljesül. Ha egy végleges"
+        - "<gray>szabály lefutott, az utána jövők már nem."
+
+  rule:
+    title: "<dark_gray><where>: <trigger>, <number>. szabály"
+    title-actions: "<dark_gray><trigger>, <number>. szabály: műveletek"
+    title-conditions: "<dark_gray><trigger>, <number>. szabály: feltételek"
+    title-else: "<dark_gray><trigger>, <number>. szabály: különben"
+    match-any: "bármelyik blokk"
+    no-cooldown: "nincs"
+    last-action: "<prefix> <red>Egy szabálynak kell legalább egy művelet. Inkább az egész szabályt töröld."
+    delete:
+      name: "<red>Szabály törlése"
+      lore: ["<gray>Visszavonható: /mine undo"]
+    actions:
+      name: "<gold>Műveletek: <yellow><count>"
+      lore:
+        - "<white><actions>"
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    conditions:
+      name: "<gold>Feltételek: <yellow><count>"
+      lore:
+        - "<white><conditions>"
+        - "<gray>Csak akkor fut le, ha mind teljesül."
+        - "<gray>Összeköthetők: <white>|| <gray>(vagy) és <white>&& <gray>(és)."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    else:
+      name: "<gold>Különben: <yellow><count>"
+      lore:
+        - "<white><actions>"
+        - "<gray>Ez fut le helyette, ha a feltételek"
+        - "<gray>(vagy a várakozási idő) megállítják."
+        - ""
+        - "<yellow>Katt: <gray>szerkesztés"
+    match:
+      name: "<gold>Melyik blokkokra: <yellow><match>"
+      lore:
+        - "<gray>Csak azokra, amikre illik ez a maszk."
+        - ""
+        - "<yellow>Bal katt: <gray>maszk beírása"
+        - "<yellow>Jobb katt: <gray>bármelyik blokk"
+    at:
+      name: "<gold>Ekkor fut le: <yellow><times>"
+      lore:
+        - "<gray>Ennyivel az újratöltés előtt."
+        - ""
+        - "<yellow>Katt: <gray>idők beírása"
+    at-remaining:
+      name: "<gold>Ekkor fut le: <yellow><amounts>"
+      lore:
+        - "<gray>Amikor a hátralévő blokkok elérik ezt a"
+        - "<gray>százalékot vagy számot. 0-nál üres a bánya."
+        - ""
+        - "<yellow>Katt: <gray>beírás"
+    every:
+      name: "<gold>Ennyi időnként: <yellow><time>"
+      lore:
+        - "<gray>Milyen gyakran fut le a szabály."
+        - ""
+        - "<yellow>Katt: <gray>idő beírása"
+    cooldown:
+      name: "<gold>Várakozási idő: <yellow><time>"
+      lore:
+        - "<gray>Miután lefutott, ennyit vár, mielőtt"
+        - "<gray>ugyanannál a játékosnál újra lefutna."
+        - ""
+        - "<yellow>Bal katt: <gray>idő beírása"
+        - "<yellow>Jobb katt: <gray>ne várjon"
+    final:
+      name: "<gold>Végleges: <state>"
+      lore:
+        - "<gray>Ha ez a szabály lefut, az utána"
+        - "<gray>jövők már nem."
+        - ""
+        - "<yellow>Katt: <gray>átkapcsolás"
+    distance:
+      name: "<gold>Távolság: <yellow><distance>"
+      lore:
+        - "<gray>A szabály nemcsak a bánya belsejét figyeli,"
+        - "<gray>hanem ennyi blokkot körülötte (vagy a"
+        - "<gray>régiói körül) is."
+        - ""
+        - "<yellow>Bal katt: <gray>távolság beírása"
+        - "<yellow>Jobb katt: <gray>csak belül"
+    regions:
+      name: "<gold>Régiók: <yellow><regions>"
+      lore:
+        - "<gray>Csak a bánya ezen régióira vonatkozik."
+        - ""
+        - "<yellow>Bal katt: <gray>régió hozzáadása vagy kivétele"
+        - "<yellow>Jobb katt: <gray>az egész bánya"
+    all-regions: "az egész bánya"
+    inside: "csak belül"
+
+  lines:
+    current: "<gray>Most: <white><line> <dark_gray>(kattints, és beírom a chatbe)"
+    line:
+      name: "<gold><number>. <white><line>"
+      lore:
+        - "<yellow>Bal katt: <gray>átírás"
+        - "<yellow>Shift + bal/jobb katt: <gray>följebb / lejjebb"
+        - "<yellow><key:key.drop>: <gray>törlés"
+    add-action:
+      name: "<green>Új művelet"
+      lore:
+        - "<gray>A többi után fut le."
+    add-condition:
+      name: "<green>Új feltétel"
+      lore:
+        - "<gray>Ennek is teljesülnie kell."
+
+  confirm:
+    title: "<dark_gray>Biztos vagy benne?"
+    delete:
+      name: "<green><bold>Igen, mehet"
+      lore: ["<red>Törli ezt: <mine> <gray>(/mine undo visszahozza)"]
+
+custom:
+  example: "<gold>Egy saját szöveg, a bányafájlokban így használhatod: \\<lang:custom.example>"

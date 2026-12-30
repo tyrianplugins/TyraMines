@@ -42,7 +42,7 @@ import java.util.stream.Stream;
 public final class Lang {
 
     /** Languages bundled with the plugin ({@code lang/<code>.yml} in the jar). */
-    public static final List<String> BUNDLED = List.of("en");
+    public static final List<String> BUNDLED = List.of("en", "hu");
 
     private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacySection();
     private static Lang instance;
