@@ -24,6 +24,7 @@ import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import org.opentest4j.TestAbortedException;
 
+import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.time.Duration;
 
@@ -88,6 +89,7 @@ class PlayingTest {
         long now = System.currentTimeMillis();
         assertTrue(plugin.getResetScheduler().nextReset(mine, now).isPresent());
         run(admin, "pause gold");
+        admin.disconnect(); // ticks look at the open menus of online players in a way that isn't simulated
         assertTrue(mine.definition().reset().paused());
         assertTrue(plugin.getResetScheduler().nextReset(mine, now).isEmpty());
         mine.state().skipReset(1); // long overdue
@@ -135,8 +137,10 @@ class PlayingTest {
         assertNotNull(player.getOpenInventory().getTopInventory().getItem(0));
         assertNull(player.getOpenInventory().getTopInventory().getItem(1), "not the vip mine");
         assertThrows(CommandSyntaxException.class, () -> run(player, "warp vip"));
-        player.simulateInventoryClick(player.getOpenInventory(), ClickType.LEFT, 0);
-        server.getScheduler().performTicks(2);
+        // What the click listener calls; the listener itself isn't simulated
+        Method click = Menu.class.getDeclaredMethod("click", int.class, ClickType.class);
+        click.setAccessible(true);
+        click.invoke(menu(player), 0, ClickType.LEFT);
         assertEquals(13, player.getLocation().getY());
         assertEquals(2, player.getLocation().getX(), 0.51);
     }
