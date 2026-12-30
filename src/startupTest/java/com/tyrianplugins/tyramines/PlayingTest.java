@@ -52,6 +52,13 @@ class PlayingTest {
         MockBukkit.unmock();
     }
 
+    /** On a real server, a player always has an inventory view open: their own. */
+    private PlayerMock join() {
+        PlayerMock player = server.addPlayer();
+        player.openInventory(player.getInventory());
+        return player;
+    }
+
     private void run(PlayerMock player, String command) throws CommandSyntaxException {
         commands.execute(command, (CommandSourceStack) Proxy.newProxyInstance(getClass().getClassLoader(),
                 new Class<?>[]{CommandSourceStack.class}, (proxy, method, args) -> switch (method.getName()) {
@@ -67,7 +74,7 @@ class PlayingTest {
 
     @Test
     void pausedMinesDontResetByThemselves() throws Exception {
-        PlayerMock admin = server.addPlayer();
+        PlayerMock admin = join();
         admin.setOp(true);
         long now = System.currentTimeMillis();
         assertTrue(plugin.getResetScheduler().nextReset(mine, now).isPresent());
@@ -86,7 +93,7 @@ class PlayingTest {
 
     @Test
     void adminMenus() throws Exception {
-        PlayerMock admin = server.addPlayer();
+        PlayerMock admin = join();
         admin.setOp(true);
         assertEquals(6, plugin.getTimerChoices().size());
         new MineListMenu(plugin, admin).open();
@@ -108,7 +115,7 @@ class PlayingTest {
 
     @Test
     void playersOnlySeeTheirMines() throws Exception {
-        PlayerMock player = server.addPlayer();
+        PlayerMock player = join();
         assertThrows(CommandSyntaxException.class, () -> run(player, "warp"));
         plugin.getMineRegistry().create(Presets.load(plugin).get("iron").toMine("vip",
                 new RegionDefinition.Cuboid("world", new RegionDefinition.Vec3(20, 10, 0),

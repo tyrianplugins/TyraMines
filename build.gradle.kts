@@ -128,7 +128,10 @@ tasks {
         testClassesDirs = startupTest.output.classesDirs
         classpath = startupTest.runtimeClasspath
         useJUnitPlatform()
-        testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
+        testLogging {
+            events("passed", "skipped", "failed") // the simulation skips tests that need something it lacks
+            exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        }
     }
 
     check {
