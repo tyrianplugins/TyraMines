@@ -46,7 +46,7 @@ public class ListCommand extends SubCommand {
                 entry = Message.LIST_ENTRY_BROKEN.component(sender, name)
                         .hoverEvent(HoverEvent.showText(
                                 Message.LIST_BROKEN_HOVER.component(sender, name)))
-                        .clickEvent(ClickEvent.runCommand("/mine reload " + name));
+                        .clickEvent(ClickEvent.runCommand("/tmines reload " + name));
             } else {
                 List<String> problems = plugin.getResetter().problems(mine);
                 entry = (problems.isEmpty()
@@ -57,12 +57,12 @@ public class ListCommand extends SubCommand {
                                 Lang.get().parseName(mine.definition().displayName(), sender), problems.size()))
                         .hoverEvent(HoverEvent.showText(
                                 Message.LIST_ENTRY_HOVER.component(sender, name)))
-                        .clickEvent(ClickEvent.runCommand("/mine info " + name));
+                        .clickEvent(ClickEvent.runCommand("/tmines info " + name));
             }
             entries.add(entry);
         }
         ChatLayout.paged(sender, Message.LIST_HEADER.component(sender, entries.size()),
-                entries, page, PER_PAGE, "/mine list");
+                entries, page, PER_PAGE, "/tmines list");
         return Command.SINGLE_SUCCESS;
     }
 }

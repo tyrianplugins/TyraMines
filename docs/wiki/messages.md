@@ -6,7 +6,7 @@ All texts are in `plugins/TyraMines/lang/`, one file per language. English (`en.
 players see (the `mine:` messages and the `time:` format), then errors, commands and the menus.
 
 Edit them freely: your changes are kept. When TyraMines updates, new texts are added, and texts you never changed
-get the improved defaults. The previous file is kept as `<lang>.yml.old`. `/mine reload` loads your changes.
+get the improved defaults. The previous file is kept as `<lang>.yml.old`. `/tmines reload` loads your changes.
 
 Set the language in `config.yml`:
 

@@ -28,8 +28,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * {@code /mine help [page|command]}: the commands a player can use, a page per topic, each with a short description.
- * A command typed without its arguments (and {@code /mine help <command>}) shows how to use that command.
+ * {@code /tmines help [page|command]}: the commands a player can use, a page per topic, each with a short description.
+ * A command typed without its arguments (and {@code /tmines help <command>}) shows how to use that command.
  */
 public class HelpCommand extends SubCommand {
 
@@ -87,7 +87,7 @@ public class HelpCommand extends SubCommand {
         }));
     }
 
-    /** {@code /mine}: the first page, or who made it and which version without permission. */
+    /** {@code /tmines}: the first page, or who made it and which version without permission. */
     public void show(CommandSender sender) {
         show(sender, 1);
     }
@@ -113,13 +113,13 @@ public class HelpCommand extends SubCommand {
                     .append(Message.HELP_ENTRY_HOVER.component(sender));
             sender.sendMessage(Message.HELP_ENTRY.component(sender, command.getName(), description)
                     .hoverEvent(HoverEvent.showText(hover))
-                    .clickEvent(ClickEvent.suggestCommand("/mine " + command.getName() + " ")));
+                    .clickEvent(ClickEvent.suggestCommand("/tmines " + command.getName() + " ")));
         }
         sender.sendMessage(Component.empty());
         sender.sendMessage(ChatLayout.divider(Message.HELP_FOOTER.component(sender,
-                ChatLayout.arrow(sender, Message.HELP_PREVIOUS, index, "/mine help"),
+                ChatLayout.arrow(sender, Message.HELP_PREVIOUS, index, "/tmines help"),
                 index + 1, pages.size(),
-                ChatLayout.arrow(sender, Message.HELP_NEXT, index + 1 < pages.size() ? index + 2 : 0, "/mine help"))));
+                ChatLayout.arrow(sender, Message.HELP_NEXT, index + 1 < pages.size() ? index + 2 : 0, "/tmines help"))));
     }
 
     /** The plugin's name in the middle of a line, with the version on hover, and an empty line. */
@@ -179,18 +179,18 @@ public class HelpCommand extends SubCommand {
 
     /**
      * The command's usage text, one line per way to type it ({@code |} between them, like
-     * {@code /mine region add <mine> <name> | remove <mine:region>}), in colors: {@code <required>} and
+     * {@code /tmines region add <mine> <name> | remove <mine:region>}), in colors: {@code <required>} and
      * {@code [optional]}.
      */
     private static List<Component> usageLines(CommandSender sender, SubCommand command) {
         if (command.getUsage() == null)
-            return List.of(Component.text("/mine " + command.getName(), LITERAL));
+            return List.of(Component.text("/tmines " + command.getName(), LITERAL));
         String usage = PlainTextComponentSerializer.plainText().serialize(command.getUsage().component(sender));
         List<Component> lines = new ArrayList<>();
         for (String way : usage.split(" \\| ")) {
             way = way.trim();
             if (!way.startsWith("/"))
-                way = "/mine " + command.getName() + " " + way;
+                way = "/tmines " + command.getName() + " " + way;
             lines.add(colored(way));
         }
         return lines;

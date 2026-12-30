@@ -29,7 +29,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * {@code /mine info [mine]}: a mine's regions, variants, reset conditions, state and any problems. Without a
+ * {@code /tmines info [mine]}: a mine's regions, variants, reset conditions, state and any problems. Without a
  * mine, the one the player is in.
  */
 public class InfoCommand extends SubCommand {
@@ -70,7 +70,7 @@ public class InfoCommand extends SubCommand {
                             Lang.get().parseName(mine.definition().displayName(), player),
                             Math.round(mine.state().remainingPercent()))
                     .hoverEvent(HoverEvent.showText(Message.LIST_ENTRY_HOVER.component(player, mine.name())))
-                    .clickEvent(ClickEvent.runCommand("/mine info " + mine.name())));
+                    .clickEvent(ClickEvent.runCommand("/tmines info " + mine.name())));
         }
         ChatLayout.footer(player);
     }
@@ -100,7 +100,7 @@ public class InfoCommand extends SubCommand {
                 .append(here.contains(name) ? Message.INFO_REGION_HERE.component(sender) : Component.empty())
                 .hoverEvent(HoverEvent.showText(
                         Message.INFO_REGION_HOVER.component(sender, name)))
-                .clickEvent(ClickEvent.runCommand("/mine tp " + mine.name() + ":" + name))));
+                .clickEvent(ClickEvent.runCommand("/tmines tp " + mine.name() + ":" + name))));
         definition.variants().forEach((name, variant) -> {
             Message.INFO_VARIANT.send(sender, name, SetCommand.format(variant.weight()), variant.stepsRoll());
             for (Step step : variant.steps())

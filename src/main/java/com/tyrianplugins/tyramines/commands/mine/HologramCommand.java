@@ -28,7 +28,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * {@code /mine hologram add <mine> [preset] | edit|move|remove <mine> [number] | text <mine> <lines> |
+ * {@code /tmines hologram add <mine> [preset] | edit|move|remove <mine> [number] | text <mine> <lines> |
  * preset <mine> <preset|none>}: floating text at a mine, at the player's eye height. Everything but {@code add}
  * changes hologram {@code number} of the mine or the one nearest to the player (within {@value #NEAR} blocks);
  * {@code edit} opens its menu, or the mine's holograms menu if none is near.

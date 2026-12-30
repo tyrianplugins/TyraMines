@@ -10,7 +10,7 @@ import com.tyrianplugins.tyramines.gui.MineListMenu;
 import com.tyrianplugins.tyramines.gui.MineMenu;
 import com.tyrianplugins.tyramines.lang.Message;
 
-/** {@code /mine gui [mine]}: the menu the player was in last (else the mine list), or one mine's menu. */
+/** {@code /tmines gui [mine]}: the menu the player was in last (else the mine list), or one mine's menu. */
 public class GuiCommand extends SubCommand {
 
     public GuiCommand(TyraMines plugin) {

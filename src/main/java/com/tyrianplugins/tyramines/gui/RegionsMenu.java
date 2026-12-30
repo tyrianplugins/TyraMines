@@ -24,9 +24,9 @@ import java.util.function.Consumer;
 
 /**
  * A mine's regions. Adding one or moving one to a new place uses your WorldEdit selection: the menu closes and chat
- * offers [Confirm], which runs {@code /mine region add} or {@code /mine redefine} once you've selected the area (a new
+ * offers [Confirm], which runs {@code /tmines region add} or {@code /tmines redefine} once you've selected the area (a new
  * region can also be your clipboard, [Use clipboard]). Q
- * removes a region no step uses ({@code /mine region remove}).
+ * removes a region no step uses ({@code /tmines region remove}).
  */
 public final class RegionsMenu extends PagedMenu<String> {
 

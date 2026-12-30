@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A ready-made mine for {@code /mine quick}, from {@code presets.yml}.
+ * A ready-made mine for {@code /tmines quick}, from {@code presets.yml}.
  *
  * @param blocks what the mine is filled with
  * @param reset  when it resets

@@ -2,6 +2,11 @@
 
 TyraMines starts from CataMines 3.4.2 by CatalysmRL.
 
+## 1.2.0
+
+**Changed**
+- The command is now `/tyramines`, or short `/tmines`. `/mine` and `/mines` are gone, `/cm` still works. Texts you didn't change in the language files are updated by themselves.
+
 ## 1.1.0
 
 **New**

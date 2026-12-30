@@ -60,7 +60,7 @@ public interface TyraMinesApi {
     Optional<String> variable(String name, @Nullable String mine, @Nullable UUID player);
 
     /**
-     * Sets a variable (see {@link #variable}), like {@code /mine var set}.
+     * Sets a variable (see {@link #variable}), like {@code /tmines var set}.
      *
      * @param value   the new value, null to remove it
      * @param lasting how long the value lasts (it's removed after), null for always

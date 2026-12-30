@@ -12,7 +12,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 /**
- * {@code /mine redefine <mine[:region]>}: sets a region to the player's WorldEdit selection. Without a region, the
+ * {@code /tmines redefine <mine[:region]>}: sets a region to the player's WorldEdit selection. Without a region, the
  * mine's first region. Schematic regions move their origin to the player's position instead.
  */
 public class RedefineCommand extends SubCommand {

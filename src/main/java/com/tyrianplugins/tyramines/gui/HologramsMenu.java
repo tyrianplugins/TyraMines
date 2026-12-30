@@ -21,7 +21,7 @@ import java.util.stream.IntStream;
 
 /**
  * A mine's holograms: left click opens a hologram (its look, lines, facing, animations), right click goes there, Q
- * removes it, the button adds one where the player stands ({@code /mine hologram add}). Needs {@code tyramines.hologram}.
+ * removes it, the button adds one where the player stands ({@code /tmines hologram add}). Needs {@code tyramines.hologram}.
  */
 public final class HologramsMenu extends PagedMenu<Integer> {
 
@@ -33,8 +33,8 @@ public final class HologramsMenu extends PagedMenu<Integer> {
     }
 
     /**
-     * Opens a mine's holograms ({@code /mine hologram edit}), or one of them ({@code index} 0 and up), with the mine's
-     * menus behind it like {@code /mine gui}.
+     * Opens a mine's holograms ({@code /tmines hologram edit}), or one of them ({@code index} 0 and up), with the mine's
+     * menus behind it like {@code /tmines gui}.
      */
     public static void open(TyraMines plugin, Player player, String mine, int index) {
         Menu list = new MineListMenu(plugin, player);

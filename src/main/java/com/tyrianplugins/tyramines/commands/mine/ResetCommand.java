@@ -12,7 +12,7 @@ import com.tyrianplugins.tyramines.blocks.CompiledMine;
 
 import java.util.concurrent.CompletionException;
 
-/** {@code /mine reset <mine[:variant]>}: with a variant, fills that one instead of the one rolled. */
+/** {@code /tmines reset <mine[:variant]>}: with a variant, fills that one instead of the one rolled. */
 public class ResetCommand extends SubCommand {
 
     public ResetCommand(TyraMines plugin) {

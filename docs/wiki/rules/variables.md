@@ -23,16 +23,16 @@ Player variables belong to the action's target (in `if:`, the player who caused 
 
 ### From commands
 
-`/mine var` changes variables from the console, so other plugins, a store or a scheduled command can too. After the
+`/tmines var` changes variables from the console, so other plugins, a store or a scheduled command can too. After the
 variable come the mine and/or player it belongs to:
 
 | Command | |
 |---|---|
-| `/mine var set <variable> <value> [for <time>] [mine] [player]` | Sets it, for a while if you add `for 30m` (`1h`, `1d12h`, ...). After that it's gone, as if it was never set. Without `for`, it stays. |
-| `/mine var add <variable> <amount> [mine] [player]` | Adds to it (negative to subtract). |
-| `/mine var delete <variable> [mine] [player]` | Removes it. |
-| `/mine var get <variable> [mine] [player]` | Shows it, and how long it has left. |
-| `/mine var clear <variable> [mine]` | Removes it everywhere: for every mine and every player, or for every player of one mine. Good to start a new season. |
+| `/tmines var set <variable> <value> [for <time>] [mine] [player]` | Sets it, for a while if you add `for 30m` (`1h`, `1d12h`, ...). After that it's gone, as if it was never set. Without `for`, it stays. |
+| `/tmines var add <variable> <amount> [mine] [player]` | Adds to it (negative to subtract). |
+| `/tmines var delete <variable> [mine] [player]` | Removes it. |
+| `/tmines var get <variable> [mine] [player]` | Shows it, and how long it has left. |
+| `/tmines var clear <variable> [mine]` | Removes it everywhere: for every mine and every player, or for every player of one mine. Good to start a new season. |
 
 ```
 cm var set global.booster 1 for 1h

@@ -1,7 +1,7 @@
 # Mine files
 
 Every mine is a file in `plugins/TyraMines/mines/<name>.yml`. The menus and commands write these files for you, but
-you can also edit them by hand and load the changes with `/mine reload <mine>`.
+you can also edit them by hand and load the changes with `/tmines reload <mine>`.
 
 !!! note
     When TyraMines saves a mine, it writes the file anew: comments and YAML anchors in hand-written files are lost.
@@ -92,9 +92,9 @@ also has a `world`.
 | `convex` | `points: [[x, y, z], ...]` |
 | `schematic` | `file` (in `plugins/TyraMines/schematics/`), `origin`, optional `rotate: 0/90/180/270` |
 
-Add regions with `/mine region add <mine> <name> [clipboard|schematic]` (your selection, or a
-[schematic](#schematics)), move one to your selection with `/mine redefine <mine:region>`, remove one with
-`/mine region remove <mine:region>` and rename one with `/mine region rename <mine:region> <new-name>`. The **Regions**
+Add regions with `/tmines region add <mine> <name> [clipboard|schematic]` (your selection, or a
+[schematic](#schematics)), move one to your selection with `/tmines redefine <mine:region>`, remove one with
+`/tmines region remove <mine:region>` and rename one with `/tmines region rename <mine:region> <new-name>`. The **Regions**
 menu adds and removes them too.
 
 ### Domes and bowls
@@ -104,12 +104,12 @@ it.
 
 1. Select a sphere with WorldEdit: `//sel sphere`, left click the middle (on the ground), right click a block as far
    out as the dome should go.
-2. Create the mine (`/mine create dome`) or add the region to one.
-3. Stand on the ground and run `/mine region cut dome below here`. Or shift right click the region in the **Regions**
+2. Create the mine (`/tmines create dome`) or add the region to one.
+3. Stand on the ground and run `/tmines region cut dome below here`. Or shift right click the region in the **Regions**
    menu.
 
 `below` keeps that height and up, `above` that height and down (for a bowl, `above here` keeps the block you stand on
-and below). Instead of `here`, give a height: `/mine region cut dome below 64`. In the mine file it's `min-y` and
+and below). Instead of `here`, give a height: `/tmines region cut dome below 64`. In the mine file it's `min-y` and
 `max-y`:
 
 ```yaml
@@ -117,7 +117,7 @@ regions:
   dome: { type: ellipsoid, world: world, center: [0, 64, 0], radius: [10, 10, 10], min-y: 64 }
 ```
 
-The cut stays when you move the sphere with `/mine redefine`. `/mine region cut dome none` makes it whole again.
+The cut stays when you move the sphere with `/tmines redefine`. `/tmines region cut dome none` makes it whole again.
 
 ### Schematics
 
@@ -128,8 +128,8 @@ non-air blocks) instead, so a statue can refill with ores.
 The easiest way to make one is your WorldEdit clipboard:
 
 1. Copy the build with `//copy`. Where you stand while copying matters, like for `//paste`.
-2. Stand where it should go (the same spot to keep it where it is) and run `/mine create <mine> clipboard`, or
-   `/mine region add <mine> <name> clipboard` for an extra region. In the **Regions** menu, **New region** has a
+2. Stand where it should go (the same spot to keep it where it is) and run `/tmines create <mine> clipboard`, or
+   `/tmines region add <mine> <name> clipboard` for an extra region. In the **Regions** menu, **New region** has a
    **[Use clipboard]** button.
 
 The clipboard is saved as `plugins/TyraMines/schematics/<name>.schem` and placed where `//paste` would put it. If
@@ -137,7 +137,7 @@ you turned it with `//rotate`, the region keeps that turn.
 
 Instead of `clipboard`, you can name a schematic file: one in `plugins/TyraMines/schematics/`, or one saved with
 WorldEdit's `//schem save` (it's copied over). Tab completion lists them. Turn a schematic region in steps of 90
-degrees with right click in the **Regions** menu, and move it to where you stand with `/mine redefine <mine:region>`.
+degrees with right click in the **Regions** menu, and move it to where you stand with `/tmines redefine <mine:region>`.
 
 ## Variants
 
@@ -150,8 +150,8 @@ degrees with right click in the **Regions** menu, and move it to where you stand
 | `on-...` | none | [Rules](rules/index.md) for this variant. |
 
 In the menus (**Blocks**), click a variant to open its steps, right click it to rename it. With commands:
-`/mine variant add <mine> <name>` adds one (`/mine variant add gold jackpot normal` copies the variant `normal`), then
-`/mine set gold:jackpot diamond_block` fills it. `remove`, `rename` and `weight` work the same way.
+`/tmines variant add <mine> <name>` adds one (`/tmines variant add gold jackpot normal` copies the variant `normal`), then
+`/tmines set gold:jackpot diamond_block` fills it. `remove`, `rename` and `weight` work the same way.
 
 ## Steps
 
@@ -165,7 +165,7 @@ In the menus (**Blocks**), click a variant to open its steps, right click it to 
 | `regenerate`, `regenerate-block`, `regenerate-placeholder` | the mine's | Mined blocks grow back, for this step only. See [Blocks that grow back](#blocks-that-grow-back). |
 | `on-...` | none | [Rules](rules/index.md) for this step. |
 
-Set a step's pattern with `/mine pattern <mine[:variant[:region]]> <pattern>`. Patterns that a block list can do as
+Set a step's pattern with `/tmines pattern <mine[:variant[:region]]> <pattern>`. Patterns that a block list can do as
 well become one, so you can give their blocks drops, rules, hits and experience in the menus:
 
 - `65%stone,35%andesite`: those blocks, with those weights
@@ -199,12 +199,12 @@ reset:
   remaining: 25%          # or a number of blocks, like 100
 ```
 
-Whichever comes first resets the mine. Without either, the mine only resets by command (`/mine reset`).
+Whichever comes first resets the mine. Without either, the mine only resets by command (`/tmines reset`).
 
 `remaining` resets the mine once that many blocks or fewer are left: a percent of the mine (`25%`) or a number of
 blocks (`100`). `remaining: 0` resets it as soon as the last block is mined.
 
-Set them with `/mine timer <mine> <time|off>` and `/mine remaining <mine> <amount|off>`, or in the **Reset conditions**
+Set them with `/tmines timer <mine> <time|off>` and `/tmines remaining <mine> <amount|off>`, or in the **Reset conditions**
 menu.
 
 The blocks left are counted on each reset and go down with every block a player breaks. Blocks players placed
@@ -263,7 +263,7 @@ click it to set the placeholder.
 ## Holograms
 
 Floating text at a mine that shows when it resets next, how much is left, the top miners, or anything else. Stand
-where the text should be and run `/mine hologram add <mine>` (or `/mine hologram add <mine> <preset>`, see
+where the text should be and run `/tmines hologram add <mine>` (or `/tmines hologram add <mine> <preset>`, see
 [presets](#presets-and-defaults)); it appears at your eye height, facing whoever looks at
 it. A mine can have several.
 
@@ -278,12 +278,12 @@ Resets in 4m 12s
 To give the hologram nearest to you its own text, separate the lines with `|`:
 
 ```
-/mine hologram text gold <gold><bold>Gold mine|<gray>Next reset: <green><mine.next-reset>|<gray><mine.players> mining
+/tmines hologram text gold <gold><bold>Gold mine|<gray>Next reset: <green><mine.next-reset>|<gray><mine.players> mining
 ```
 
-`/mine hologram text gold default` goes back to the preset's or the language file's lines, `/mine hologram move gold` moves the
-hologram nearest to you to your eye height, `/mine hologram remove gold` removes it. Add a number to pick one from
-the list instead (`/mine hologram remove gold 2`). Any [placeholder](rules/placeholders.md) of the mine works, `<var...>` and PlaceholderAPI
+`/tmines hologram text gold default` goes back to the preset's or the language file's lines, `/tmines hologram move gold` moves the
+hologram nearest to you to your eye height, `/tmines hologram remove gold` removes it. Add a number to pick one from
+the list instead (`/tmines hologram remove gold 2`). Any [placeholder](rules/placeholders.md) of the mine works, `<var...>` and PlaceholderAPI
 too. `<mine.next-reset>` shows `-` for mines without a timer. The countdown changes on the same tick as the boss bar.
 
 ### In the menu
@@ -292,7 +292,7 @@ Sneak + right click a hologram to open its menu. Only players who can change it 
 `tyramines.hologram`, or `tyramines.hologram.<mine>` for one mine) can click it; for everyone else holograms stay
 something to look at and never get in the way of mining.
 
-`/mine hologram edit <mine> [number]` opens it too: the hologram with that number (1 is the first one in the list),
+`/tmines hologram edit <mine> [number]` opens it too: the hologram with that number (1 is the first one in the list),
 or without a number the one nearest to you, or the list of the mine's holograms. In the mine's menu it's the
 **Holograms** button under **Settings**. Click one to change it:
 
@@ -355,7 +355,7 @@ On the hologram:
 | `view-range` | How far away it can be seen, in blocks (default 64). |
 | `spacing` | Extra room between lines, in blocks. |
 
-Items and blocks are lines too: `{ item: diamond_pickaxe }` (any item, also `"@name"` from `/mine item save`) or
+Items and blocks are lines too: `{ item: diamond_pickaxe }` (any item, also `"@name"` from `/tmines item save`) or
 `{ block: diamond_ore }`. Three words show the mine's icons instead, so one preset fits every mine:
 
 - `{ item: icon }`: the mine's icon from the menus (its main block, unless you gave it another icon)
@@ -398,7 +398,7 @@ holograms:
 - `now` and `next` together must both match: `show: { now: main, next: jackpot }`.
 
 In the menu it's the **Shown** button at the top: click each variant until it says what you want, right click the
-button to always show it again. A hidden hologram can still be changed with `/mine hologram edit`. Renaming or deleting
+button to always show it again. A hidden hologram can still be changed with `/tmines hologram edit`. Renaming or deleting
 a variant changes its holograms too.
 
 ### Presets and defaults
@@ -420,14 +420,14 @@ holograms start with (`defaults`) and named looks to pick from (`presets`). Thes
 Give a new hologram a preset right away:
 
 ```
-/mine hologram add gold title
+/tmines hologram add gold title
 ```
 
-or later with `/mine hologram preset gold title` (`none` to take it off) or the **Preset** button in its menu.
+or later with `/tmines hologram preset gold title` (`none` to take it off) or the **Preset** button in its menu.
 
 A hologram shows what it sets itself first, then what its preset sets, then the default of `holograms.yml`. Lines go
 as a whole: a hologram with its own lines shows only those, else its preset's, else the default's, else the
-language file's. Changing one setting in a preset changes every hologram using it after `/mine reload`.
+language file's. Changing one setting in a preset changes every hologram using it after `/tmines reload`.
 
 Presets take every setting from the tables above except the position, `preset`, `show` and `hide`. Make your own by copying one
 in `holograms.yml` and giving it a new name (lowercase letters, digits, `-` and `_`):
@@ -448,21 +448,21 @@ presets:
 
 Servers often have many mines that only differ in their blocks. Build one, then copy it:
 
-- `/mine copy gold iron`: a new mine `iron` with everything of `gold` (blocks, variants, rules, settings, timer,
+- `/tmines copy gold iron`: a new mine `iron` with everything of `gold` (blocks, variants, rules, settings, timer,
   holograms) at your selection. Its first region becomes the selection; other regions and holograms move
   along.
-- `/mine copy gold iron here`: the whole mine moves so the middle of its floor is where you stand. For mines whose first
+- `/tmines copy gold iron here`: the whole mine moves so the middle of its floor is where you stand. For mines whose first
   region is a schematic, and when the new place has no selection yet.
 
-The copy is filled right away. Then change its blocks with `/mine set iron ...` or in the menus.
+The copy is filled right away. Then change its blocks with `/tmines set iron ...` or in the menus.
 
 ## Mining stats
 
 TyraMines counts the blocks every player mines, in total and per mine (not in creative mode). Counts are kept in
 `data/stats.yml` and follow a mine when it's renamed.
 
-- `/mine stats [player]`: your or a player's blocks, per mine.
-- `/mine top [mine]`: the 10 players who mined the most, everywhere or in one mine.
+- `/tmines stats [player]`: your or a player's blocks, per mine.
+- `/tmines top [mine]`: the 10 players who mined the most, everywhere or in one mine.
 - [Placeholders](integrations.md#placeholderapi) for scoreboards and leaderboard holograms, like
   `%tyramines_top_1_name%` and `%tyramines_top_1_blocks%`, and `<stats.blocks>` in [rules](rules/placeholders.md), for
   rewards like "every 1000 blocks".

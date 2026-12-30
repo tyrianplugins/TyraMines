@@ -12,7 +12,7 @@ public final class AdminPermission {
 
     /** Editing rules in the GUI; {@code tyramines-admin.rules.<mine>} for one mine. */
     public static final String RULES = "tyramines-admin.rules";
-    /** Blocks and patterns with NBT in {@code /mine set}, {@code /mine pattern} and the GUI. */
+    /** Blocks and patterns with NBT in {@code /tmines set}, {@code /tmines pattern} and the GUI. */
     public static final String NBT = "tyramines-admin.nbt";
 
     private AdminPermission() {

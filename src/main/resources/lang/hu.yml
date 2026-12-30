@@ -23,8 +23,8 @@ mine:
   full-inventory: "<red>Tele van az eszköztárad!"
   # A hotbar fölött, ha valaki hibás bányában ásna vagy építene; a második annak szól, aki újra is olvashatja
   suspended: "<red>Ez a bánya most zárva van."
-  suspended-admin: "<red>Gond van ezzel a bányával: <mine>. <white>/mine reload <mine>"
-  # A saját szöveg nélküli hologramok (/mine hologram). Használható: <mine.display-name>, <mine.next-reset>,
+  suspended-admin: "<red>Gond van ezzel a bányával: <mine>. <white>/tmines reload <mine>"
+  # A saját szöveg nélküli hologramok (/tmines hologram). Használható: <mine.display-name>, <mine.next-reset>,
   # <mine.remaining-percent>, <mine.remaining>, <mine.total>, <mine.players>, <var...> és PlaceholderAPI.
   hologram:
     - "<mine.display-name>"
@@ -63,7 +63,7 @@ error:
   no-nbt-permission: "<prefix> <red>NBT-s blokkokhoz ({...}) a tyramines-admin.nbt jog kell."
   mine-not-found: "<prefix> <red>Nincs ilyen bánya."
   invalid-target: "<prefix> <red>Ezzel nem tudok mit kezdeni: <gold><target>"
-  no-mines: "<prefix> <gray>Még nincs egy bánya sem. Kérj pálcát (<aqua>/mine wand<gray>), jelölj ki egy területet, aztán írd be: <aqua>/mine quick \\<bánya>"
+  no-mines: "<prefix> <gray>Még nincs egy bánya sem. Kérj pálcát (<aqua>/tmines wand<gray>), jelölj ki egy területet, aztán írd be: <aqua>/tmines quick \\<bánya>"
   no-pending-confirmation: "<prefix> <gray>Nincs mit megerősíteni."
   command-failed: "<prefix> <red>Valami félrement (<gold><target><red>). Nézd meg a konzolt."
 
@@ -71,18 +71,18 @@ command:
   help:
     header: "<bold><gradient:#55ffff:#55ff55>TyraMines</gradient></bold>"
     version-hover: "<gray>Verzió: <green><version>"
-    entry: "<aqua>/mine <white><command> <dark_gray>▸ <gray><italic><description>"
+    entry: "<aqua>/tmines <white><command> <dark_gray>▸ <gray><italic><description>"
     entry-hover: "<dark_gray>Kattints, és beírom a chatbe"
     footer: "<previous> <gray><page>/<pages> <next>"
     previous: "«"
     next: "»"
     page-hover: "<gray><page>. oldal"
     no-access: "<gray>Verzió: <green><version>"
-    unknown-command: "<prefix> <red>Nincs ilyen parancs: <gold><command><red>. Segítség: <aqua>/mine help"
+    unknown-command: "<prefix> <red>Nincs ilyen parancs: <gold><command><red>. Segítség: <aqua>/tmines help"
     command-description: "<gray><italic><description>"
     description: "Felsorolja a parancsokat, vagy megmutatja, hogyan kell használni az egyiket."
     summary: "A parancsok listája"
-    usage: "/mine help [oldal|parancs]"
+    usage: "/tmines help [oldal|parancs]"
 
   pages:
     footer: "<previous> <gray><page>. oldal, összesen <pages> <next>"
@@ -96,7 +96,7 @@ command:
     broken-hover: "<gray>Kattints, hogy újra megpróbáljam betölteni: <aqua><mine>"
     description: "Felsorolja a bányákat: mennyi maradt belőlük, és melyik nem működik."
     summary: "Az összes bánya"
-    usage: "/mine list [oldal]"
+    usage: "/tmines list [oldal]"
 
   stats:
     header: "<prefix> <aqua><player> <gray>eddig <green><blocks> <gray>blokkot bányászott ki:"
@@ -105,7 +105,7 @@ command:
     unknown-player: "<prefix> <red>Nem járt még itt ilyen nevű játékos: <player>"
     description: "Megmutatja, hány blokkot bányászott ki egy játékos, összesen és bányánként."
     summary: "Egy játékos kibányászott blokkjai"
-    usage: "/mine stats [játékos]"
+    usage: "/tmines stats [játékos]"
 
   top:
     header: "<bold><gradient:#55ffff:#55ff55>A legjobb bányászok</gradient></bold>"
@@ -114,7 +114,7 @@ command:
     empty: "<prefix> <gray>Itt még senki sem bányászott."
     description: "Felsorolja, kik bányászták a legtöbb blokkot, összesen vagy egy adott bányában."
     summary: "Ki bányászott a legtöbbet"
-    usage: "/mine top [bánya]"
+    usage: "/tmines top [bánya]"
 
   version:
     header: "<bold><gradient:#55ffff:#55ff55>TyraMines</gradient></bold> <gray>verziók"
@@ -122,7 +122,7 @@ command:
     copy: "<aqua><u><hover:show_text:'<gray>Kimásolja ezeket a sorokat, hogy beilleszthesd a hibajelentésbe'>Másolás</hover></u>"
     description: "Kiírja a TyraMines, a szerver, a WorldEdit és a Java verzióját. Hibajelentéshez jól jön."
     summary: "Verziók hibajelentéshez"
-    usage: "/mine version"
+    usage: "/tmines version"
 
   reload:
     success: "<prefix> <green>Kész, <aqua><count> <green>bányát olvastam be, mindegyik rendben van."
@@ -141,7 +141,7 @@ command:
     mine-not-found: "<prefix> <red>Nincs ilyen bányafájl: <gold><mine>.yml"
     description: "Újra beolvassa az összes bányafájlt, vagy csak egyet."
     summary: "Fájlok újraolvasása"
-    usage: "/mine reload [bánya]"
+    usage: "/tmines reload [bánya]"
 
   var:
     set: "<prefix> <aqua><variable> <gray>új értéke: <aqua><value>"
@@ -161,50 +161,50 @@ command:
     not-a-number: "<prefix> <gold><variable> <red>értéke nem szám, hanem ez: <gold><value>"
     description: "Beállít, módosít, töröl vagy megmutat egy változót."
     summary: "Változók kezelése"
-    usage: "/mine var set \\<változó> \\<érték> [for \\<idő>] [bánya] [játékos] | add \\<változó> \\<mennyiség> [bánya] [játékos] | delete|get \\<változó> [bánya] [játékos] | clear \\<változó> [bánya]"
+    usage: "/tmines var set \\<változó> \\<érték> [for \\<idő>] [bánya] [játékos] | add \\<változó> \\<mennyiség> [bánya] [játékos] | delete|get \\<változó> [bánya] [játékos] | clear \\<változó> [bánya]"
 
   item:
     list-header: "<bold><gradient:#55ffff:#55ff55>Tárgyak</gradient></bold> <dark_gray>(<gray><count><dark_gray>)"
     list-entry: "<aqua>@<name> <dark_gray>▸ <gray><item>"
-    list-empty: "<prefix> <gray>Még nincs mentett tárgyad. Vegyél a kezedbe egyet, és írd be: <aqua>/mine item save \\<név>"
+    list-empty: "<prefix> <gray>Még nincs mentett tárgyad. Vegyél a kezedbe egyet, és írd be: <aqua>/tmines item save \\<név>"
     saved: "<prefix> <green>Elmentettem a kezedben lévő tárgyat: <aqua>@<name><green>. A bányákban így hivatkozhatsz rá: <gray>item: \"@<name>\""
     replaced: "<prefix> <green>Mostantól a kezedben lévő tárgy ez: <aqua>@<name><green>. Ahol használod, ott is lecseréltem."
     deleted: "<prefix> <gray>Törölve: <aqua>@<name><gray>. Ha valamelyik bánya még használja, a következő újraolvasáskor hibát fog jelezni."
     given: "<prefix> <aqua><player> <gray>kapott <aqua><amount> <gray>darabot ebből: <aqua>@<name>"
-    not-found: "<prefix> <red>Nincs ilyen mentett tárgy: <gold>@<name><red>. A listát itt találod: /mine item list"
+    not-found: "<prefix> <red>Nincs ilyen mentett tárgy: <gold>@<name><red>. A listát itt találod: /tmines item list"
     invalid-name: "<prefix> <red>Ez a név nem jó: <gold><name><red>. Csak a-z, 0-9, - és _ lehet benne."
     empty-hand: "<prefix> <red>Vedd a kezedbe azt a tárgyat, amit el akarsz menteni."
     description: "Tárgyakat ment el, ad oda és listáz, dropokhoz és jutalmakhoz."
     summary: "Mentett tárgyak dropokhoz"
-    usage: "/mine item save \\<név> | give \\<név> [játékosok] [mennyiség] | list [oldal] | delete \\<név>"
+    usage: "/tmines item save \\<név> | give \\<név> [játékosok] [mennyiség] | list [oldal] | delete \\<név>"
 
   confirm:
     header: "<prefix> <red>⚠ Ez <gold><count> <red>bányát érint!"
-    footer: "<prefix> <gray>Ha biztos vagy benne: <gold><click:run_command:'/mine confirm'>/mine confirm</click>"
+    footer: "<prefix> <gray>Ha biztos vagy benne: <gold><click:run_command:'/tmines confirm'>/tmines confirm</click>"
     description: "Megerősíti, amit az előbb kértél."
     summary: "Művelet megerősítése"
-    usage: "/mine confirm"
+    usage: "/tmines confirm"
 
   undo:
     empty: "<prefix> <gray>Nincs mit visszavonni."
     success: "<prefix> <green>Visszavonva: <gray><change> <dark_gray>(<aqua><count> <gray>bánya<dark_gray>)"
     description: "Visszavonja az utolsó módosításodat."
     summary: "Az utolsó módosítás visszavonása"
-    usage: "/mine undo"
+    usage: "/tmines undo"
 
   redo:
     empty: "<prefix> <gray>Nincs mit újra végrehajtani."
     success: "<prefix> <green>Újra végrehajtva: <gray><change> <dark_gray>(<aqua><count> <gray>bánya<dark_gray>)"
     description: "Újra végrehajtja, amit legutóbb visszavontál."
     summary: "A visszavont módosítás újra"
-    usage: "/mine redo"
+    usage: "/tmines redo"
 
   wand:
     name: "<green>Bányakijelölő pálca"
     lore:
       - "<yellow>Bal katt <gray>egy blokkra: az egyik sarok"
       - "<yellow>Jobb katt <gray>egy blokkra: a másik sarok"
-    given: "<prefix> <gray>Kattints a pálcával <yellow>bal gombbal <gray>az egyik sarokra, <yellow>jobb gombbal <gray>a másikra, aztán írd be: <gold>/mine quick \\<bánya>"
+    given: "<prefix> <gray>Kattints a pálcával <yellow>bal gombbal <gray>az egyik sarokra, <yellow>jobb gombbal <gray>a másikra, aztán írd be: <gold>/tmines quick \\<bánya>"
     no-room: "<prefix> <red>Tele van az eszköztárad, nem fér bele a pálca."
     first: "<prefix> <gray>Első sarok: <aqua><corner><gray>. Most <yellow>jobb gombbal <gray>jelöld ki a másikat."
     second: "<prefix> <gray>Második sarok: <aqua><corner><gray>. Most <yellow>bal gombbal <gray>jelöld ki a másikat."
@@ -212,19 +212,19 @@ command:
     cleared: "<prefix> <gray>Kijelölés törölve."
     description: "Ad egy pálcát a terület kijelöléséhez: bal katt az egyik sarok, jobb katt a másik. A first és a second oda teszi a sarkot, ahol állsz."
     summary: "Kijelölőpálca"
-    usage: "/mine wand [first|second|clear]"
+    usage: "/tmines wand [first|second|clear]"
 
   quick:
-    success: "<prefix> <green>Kész a bányád: <mine>! <gray>(sablon: <aqua><preset><gray>) Itt szabhatod át: <gold>/mine gui <mine><gray>. Ha mégsem kell: <gold>/mine undo"
+    success: "<prefix> <green>Kész a bányád: <mine>! <gray>(sablon: <aqua><preset><gray>) Itt szabhatod át: <gold>/tmines gui <mine><gray>. Ha mégsem kell: <gold>/tmines undo"
     unknown-preset: "<prefix> <red>Nincs ilyen sablon: <gold><preset><red>. Ezek közül választhatsz: <gold><presets>"
     presets-broken: "<prefix> <red>Ez a sablon most nem használható, javítsd ki a presets.yml-t: <gold><problems>"
     description: "Kész bányát csinál a kijelölt területből: feltölti, magától újratöltődik, és a WorldGuard is engedi benne a bányászást."
     summary: "Kész bánya egy paranccsal"
-    usage: "/mine quick \\<bánya> [sablon]"
+    usage: "/tmines quick \\<bánya> [sablon]"
 
   create:
     mine-exists: "<prefix> <red>Már van ilyen nevű bánya: <gold><mine>"
-    incomplete-region: "<prefix> <red>Előbb jelölj ki egy területet. <click:run_command:'/mine wand'><hover:show_text:'<gray>Kijelölőpálca kérése'><gold><u>Kérek pálcát</u></hover></click>"
+    incomplete-region: "<prefix> <red>Előbb jelölj ki egy területet. <click:run_command:'/tmines wand'><hover:show_text:'<gray>Kijelölőpálca kérése'><gold><u>Kérek pálcát</u></hover></click>"
     schematic-needs-worldedit: "<prefix> <red>Schematicot és vágólapot csak akkor használhatsz, ha fent van a WorldEdit."
     unsupported-selection: "<prefix> <red>Ilyen alakú kijelölésből nem lehet bánya. Ezek jók: cuboid, poly2d, ellipsoid, sphere, cylinder vagy convex."
     invalid-name: "<prefix> <red>Ez a név nem jó. Csak ékezet nélküli betű, szám, - és _ lehet benne."
@@ -234,16 +234,16 @@ command:
     clipboard-transform: "<prefix> <red>A vágólapod tükrözve van, vagy nem 90 fokonként forgattad el. Másold ki újra."
     clipboard-save-failed: "<prefix> <red>Nem sikerült schematicként elmenteni a vágólapodat. A részletek a konzolban vannak."
     clipboard-saved: "<prefix> <gray>A vágólapodat ide mentettem: <aqua>schematics/<file><gray>. Oda kerül, ahová a <gold>//paste <gray>is tenné."
-    success: "<prefix> <gray>Létrejött a bánya: <aqua><mine><gray>. Így adhatsz hozzá blokkokat: <gold>/mine set <mine> \\<blokk> \\<súly>"
+    success: "<prefix> <gray>Létrejött a bánya: <aqua><mine><gray>. Így adhatsz hozzá blokkokat: <gold>/tmines set <mine> \\<blokk> \\<súly>"
     description: "Bányát hoz létre a kijelölésedből, a vágólapodból vagy egy schematicból."
     summary: "Új bánya"
-    usage: "/mine create \\<bánya> [clipboard|schematic]"
+    usage: "/tmines create \\<bánya> [clipboard|schematic]"
 
   delete:
-    success: "<prefix> <gray>Bánya törölve: <aqua><mine> <dark_gray>(/mine undo)"
+    success: "<prefix> <gray>Bánya törölve: <aqua><mine> <dark_gray>(/tmines undo)"
     description: "Töröl egy bányát."
     summary: "Bánya törlése"
-    usage: "/mine delete \\<bánya>"
+    usage: "/tmines delete \\<bánya>"
 
   rename:
     success: "<prefix> <gray>Bánya átnevezve: <aqua><mine> <gray>→ <green><new-name>"
@@ -251,13 +251,13 @@ command:
     variant-exists: "<prefix> <red>Már van ilyen nevű változat: <gold><variant>"
     description: "Átnevez egy bányát vagy az egyik változatát."
     summary: "Bánya vagy változat átnevezése"
-    usage: "/mine rename \\<bánya[:változat]> \\<új-név>"
+    usage: "/tmines rename \\<bánya[:változat]> \\<új-név>"
 
   displayname:
     success: "<prefix> <aqua><mine> <gray>mostantól ezen a néven látszik: <reset><display-name>"
     description: "Beállítja, milyen néven látszódjon a bánya."
     summary: "A bánya megjelenő neve"
-    usage: "/mine displayname \\<bánya> \\<megjelenő név>"
+    usage: "/tmines displayname \\<bánya> \\<megjelenő név>"
 
   info:
     header: "<display-name> <dark_gray>(<gray><mine><dark_gray>)"
@@ -265,7 +265,7 @@ command:
     region-hover: "<gray>Kattints a teleporthoz: <aqua><region>"
     region-here: " <green>◀ itt állsz"
     here-header: "<bold><gradient:#55ffff:#55ff55>Bányák itt</gradient></bold>"
-    not-in-mine: "<prefix> <gray>Nem bányában állsz. Írd be: <aqua>/mine info \\<bánya><gray>, vagy nézd meg az összeset: <aqua>/mine list"
+    not-in-mine: "<prefix> <gray>Nem bányában állsz. Írd be: <aqua>/tmines info \\<bánya><gray>, vagy nézd meg az összeset: <aqua>/tmines list"
     variant: "<gray>Változat: <aqua><variant> <gray>(súly: <weight>, lépések: <steps>)"
     step: "<dark_gray>  - <gray>feltöltés: <aqua><region><gray>, ezzel: <content>"
     reset: "<gray>Újratöltődik: <conditions>"
@@ -286,7 +286,7 @@ command:
       schematic: "schematic"
     description: "Megmutatja egy bánya régióit, változatait és állapotát. Ha nem írsz nevet, azét, amelyikben állsz."
     summary: "Egy bánya részletei"
-    usage: "/mine info [bánya]"
+    usage: "/tmines info [bánya]"
 
   reset:
     success: "<prefix> <gray>Újratöltve: <aqua><mine>"
@@ -295,16 +295,16 @@ command:
     failed: "<prefix> <gold><mine> <red>nem tölthető újra: <gray><reason>"
     description: "Újratölt egy bányát. Ha változatot is megadsz, most azzal tölti fel, a már kisorsolt pedig a következő körben jön."
     summary: "Bánya újratöltése"
-    usage: "/mine reset \\<bánya[:változat]>"
+    usage: "/tmines reset \\<bánya[:változat]>"
 
   set:
     invalid-block: "<prefix> <red>Nincs ilyen blokk: <gray><block>"
-    pattern-step: "<prefix> <red>Itt minta van beállítva (<target>), ezzel módosíthatod: <gold>/mine pattern"
+    pattern-step: "<prefix> <red>Itt minta van beállítva (<target>), ezzel módosíthatod: <gold>/tmines pattern"
     no-step: "<prefix> <red>Nincs ilyen lépés: <gold><target>"
     success: "<prefix> <gray>Beállítva (<gold><target><gray>): <aqua><block><gray>, súlya <green><weight><gray>. Az összsúly: <green><total>"
     description: "Blokkot ad egy bányához, vagy átírja a súlyát."
     summary: "Blokk hozzáadása vagy súlya"
-    usage: "/mine set \\<bánya[:változat[:régió]]> \\<blokk> [súly]"
+    usage: "/tmines set \\<bánya[:változat[:régió]]> \\<blokk> [súly]"
 
   unset:
     not-found: "<prefix> <red>Nincs benne ilyen blokk (<gold><target><red>): <gold><block>"
@@ -313,7 +313,7 @@ command:
     empty: "<prefix> <red>Nincs mit kivenni, itt nincsenek blokkok: <gold><target>"
     description: "Kivesz egy blokkot a bányából, bárhol is szerepel benne, a * pedig mindet. Ha változatot vagy régiót is írsz, csak ott keresi."
     summary: "Blokk kivétele"
-    usage: "/mine unset \\<bánya[:változat[:régió]]> \\<blokk|*>"
+    usage: "/tmines unset \\<bánya[:változat[:régió]]> \\<blokk|*>"
 
   region:
     added: "<prefix> <gray>Új régió (<aqua><mine><gray>): <aqua><region> <gray>(<type>). Egy új lépésben használhatod."
@@ -324,14 +324,14 @@ command:
     in-use: "<prefix> <red>Ezt a régiót még használják: <gold><region><red>. Itt: <gray><variants>"
     cut: "<prefix> <gray>Levágva (<aqua><mine><gray>): <aqua><region> <gray>mostantól y <aqua><from> <gray>és <aqua><to> <gray>között van."
     uncut: "<prefix> <gray>Megint egész gömb (<aqua><mine><gray>): <aqua><region>"
-    cut-not-sphere: "<prefix> <red>Csak gömb alakú régiót lehet elvágni. <gray>Más alaknál jelöld ki a kívánt magasságot, és használd a /mine redefine parancsot."
+    cut-not-sphere: "<prefix> <red>Csak gömb alakú régiót lehet elvágni. <gray>Más alaknál jelöld ki a kívánt magasságot, és használd a /tmines redefine parancsot."
     cut-everything: "<prefix> <red>Így semmi sem maradna belőle: <gold><region><red>. Most y <from> és <to> között van."
     description: "Régiót ad hozzá, töröl, átnevez vagy elvág."
     summary: "A bánya régióinak szerkesztése"
-    usage: "/mine region add \\<bánya> \\<név> [clipboard|schematic] | remove \\<bánya:régió> | rename \\<bánya:régió> \\<új-név> | cut \\<bánya:régió> below|above \\<y|here> | cut \\<bánya:régió> none"
+    usage: "/tmines region add \\<bánya> \\<név> [clipboard|schematic] | remove \\<bánya:régió> | rename \\<bánya:régió> \\<új-név> | cut \\<bánya:régió> below|above \\<y|here> | cut \\<bánya:régió> none"
 
   variant:
-    added: "<prefix> <gray>Új változat (<aqua><mine><gray>): <aqua><variant><gray>. Így tölthetsz bele blokkokat: <aqua>/mine set <mine>:<variant> \\<blokk>"
+    added: "<prefix> <gray>Új változat (<aqua><mine><gray>): <aqua><variant><gray>. Így tölthetsz bele blokkokat: <aqua>/tmines set <mine>:<variant> \\<blokk>"
     copied: "<prefix> <gray>Új változat (<aqua><mine><gray>): <aqua><variant><gray>, ennek a másolata: <aqua><copy-of>"
     not-found: "<prefix> <red>Nincs ilyen változata (<gold><mine><red>): <gold><variant>"
     last: "<prefix> <red>Ez a bánya utolsó változata, nem törölheted: <gold><mine>"
@@ -339,7 +339,7 @@ command:
     weight: "<prefix> <gold><target> <gray>új súlya: <aqua><weight>"
     description: "Változatot ad hozzá, töröl, átnevez, vagy átírja a súlyát."
     summary: "A bánya változatainak szerkesztése"
-    usage: "/mine variant add \\<bánya> \\<név> [minek-a-másolata] | remove \\<bánya:változat> | rename \\<bánya:változat> \\<új-név> | weight \\<bánya[:változat]> \\<súly>"
+    usage: "/tmines variant add \\<bánya> \\<név> [minek-a-másolata] | remove \\<bánya:változat> | rename \\<bánya:változat> \\<új-név> | weight \\<bánya[:változat]> \\<súly>"
 
   pattern:
     success: "<prefix> <gold><target> <gray>mostantól ezzel töltődik: <aqua><pattern>"
@@ -347,24 +347,24 @@ command:
     invalid: "<prefix> <red>Ez a minta nem jó: <gold><pattern><red>. <gray><reason>"
     description: "Blokklista helyett mintát ad meg egy lépésnek, mint a WorldEditben."
     summary: "Feltöltés mintával"
-    usage: "/mine pattern \\<bánya[:változat[:régió]]> \\<minta>"
+    usage: "/tmines pattern \\<bánya[:változat[:régió]]> \\<minta>"
 
   redefine:
     success: "<prefix> <aqua><region> <gray>mostantól az a terület, amit kijelöltél."
     description: "Áthelyez egy régiót arra a területre, amit kijelöltél."
     summary: "Régió áthelyezése"
-    usage: "/mine redefine \\<bánya[:régió]>"
+    usage: "/tmines redefine \\<bánya[:régió]>"
 
   copy:
     success: "<prefix> <gray>Lemásolva: <aqua><mine> <gray>→ <aqua><copy><gray>. Már töltöm is fel."
     failed: "<prefix> <red>Nem másolható: <gold><mine><red>. <gray><reason>"
-    schematic: "<prefix> <red>Ennek a bányának az első régiója schematic: <gold><mine><red>. Állj oda, ahová szeretnéd, és írd be: <gold>/mine copy <mine> \\<név> here"
+    schematic: "<prefix> <red>Ennek a bányának az első régiója schematic: <gold><mine><red>. Állj oda, ahová szeretnéd, és írd be: <gold>/tmines copy <mine> \\<név> here"
     description: "Lemásol egy bányát a kijelölt területre, vagy oda, ahol állsz."
     summary: "Bánya másolása"
-    usage: "/mine copy \\<bánya> \\<új-név> [here]"
+    usage: "/tmines copy \\<bánya> \\<új-név> [here]"
 
   hologram:
-    added: "<prefix> <gray>Kirakva egy hologram: <aqua><mine><gray>. Itt szerkesztheted: <aqua>/mine hologram edit <mine>"
+    added: "<prefix> <gray>Kirakva egy hologram: <aqua><mine><gray>. Itt szerkesztheted: <aqua>/tmines hologram edit <mine>"
     removed: "<prefix> <gray>Hologram törölve: <aqua><mine>"
     moved: "<prefix> <gray>A hologram szemmagasságba került hozzád: <aqua><mine>"
     none-near: "<prefix> <red>Ennek a bányának nincs hologramja <distance> blokkon belül: <gold><mine>"
@@ -377,7 +377,7 @@ command:
     click-hint: "<gray>Guggolva jobb katt: hologram szerkesztése"
     description: "Lebegő szöveget rak ki a következő újratöltés idejével és a hátralévő blokkokkal."
     summary: "Lebegő szöveg a bányánál"
-    usage: "/mine hologram add \\<bánya> [sablon] | edit|move|remove \\<bánya> [sorszám] | preset \\<bánya> \\<sablon|none> | text \\<bánya> \\<1. sor>|\\<2. sor>|... | text \\<bánya> default"
+    usage: "/tmines hologram add \\<bánya> [sablon] | edit|move|remove \\<bánya> [sorszám] | preset \\<bánya> \\<sablon|none> | text \\<bánya> \\<1. sor>|\\<2. sor>|... | text \\<bánya> default"
 
   select:
     success: "<prefix> <gray>Kijelölve (<aqua><mine><gray>): <aqua><region>"
@@ -386,7 +386,7 @@ command:
     failed: "<prefix> <red>Nem jelölhető ki: <gold><mine><red>. <gray><reason>"
     description: "Kijelöli egy bánya régióját, hogy átszabhasd vagy köré építhess."
     summary: "Régió kijelölése"
-    usage: "/mine select \\<bánya[:régió]>"
+    usage: "/tmines select \\<bánya[:régió]>"
 
   show:
     shown: "<prefix> <gray>Látod a körvonalát <aqua><seconds> <gray>másodpercig: <aqua><target><gray>. Ha még egyszer beírod, eltűnik."
@@ -394,7 +394,7 @@ command:
     failed: "<prefix> <red>Nem tudom megmutatni: <gold><mine><red>. <gray><reason>"
     description: "Részecskékkel kirajzolja egy bánya régióinak körvonalát."
     summary: "A bánya körvonala"
-    usage: "/mine show \\<bánya[:régió]>"
+    usage: "/tmines show \\<bánya[:régió]>"
 
   timer:
     invalid-time: "<prefix> <red>Ezt nem tudom időnek venni: <gold><time><red>. Így írd: 30s, 10m vagy 1h30m."
@@ -402,7 +402,7 @@ command:
     disabled: "<prefix> <aqua><mine> <gray>már nem töltődik újra időzítve."
     description: "Beállítja, milyen gyakran töltődjön újra a bánya."
     summary: "Időzített újratöltés"
-    usage: "/mine timer \\<bánya> \\<idő, pl. 7m30s|off>"
+    usage: "/tmines timer \\<bánya> \\<idő, pl. 7m30s|off>"
 
   remaining:
     success: "<prefix> <aqua><mine> <gray>mostantól akkor töltődik újra, ha legfeljebb <green><amount> <gray>blokk maradt benne."
@@ -410,7 +410,7 @@ command:
     disabled: "<prefix> <aqua><mine> <gray>már nem töltődik újra a hátralévő blokkok alapján."
     description: "Újratölti a bányát, ha már kevés blokk van benne (százalék vagy darabszám, a 0 a teljesen kibányászott)."
     summary: "Újratöltés, ha már fogytán van"
-    usage: "/mine remaining \\<bánya> \\<25%|100|off>"
+    usage: "/tmines remaining \\<bánya> \\<25%|100|off>"
 
   worldguard:
     created: "<prefix> <gray>Kész a WorldGuard-régió (<aqua><mine><gray>): <aqua><regions><gray>. Mostantól bányászhatnak benne a játékosok. A /rg flag paranccsal állíthatod."
@@ -421,7 +421,7 @@ command:
     not-installed: "<prefix> <red>Nincs fent a WorldGuard."
     description: "WorldGuard-régiót csinál a bányának, hogy a játékosok bányászhassanak benne."
     summary: "WorldGuard-régió a bányának"
-    usage: "/mine worldguard \\<bánya> [remove]"
+    usage: "/tmines worldguard \\<bánya> [remove]"
 
   teleport:
     success: "<prefix> <gray>Megérkeztél ide: <aqua><mine>"
@@ -429,12 +429,12 @@ command:
     failed: "<prefix> <red>Ide nem tudlak elvinni: <gold><mine><red>. <gray><reason>"
     description: "Téged vagy másokat a bánya (vagy az egyik régiója) tetejére teleportál."
     summary: "Teleport a bányához"
-    usage: "/mine teleport \\<bánya[:régió]> [játékosok]"
+    usage: "/tmines teleport \\<bánya[:régió]> [játékosok]"
 
   gui:
     description: "Megnyitja a bányák menüjét, ott, ahol legutóbb abbahagytad."
     summary: "A bányák menüje"
-    usage: "/mine gui [bánya]"
+    usage: "/tmines gui [bánya]"
 
 gui:
   back:
@@ -524,7 +524,7 @@ gui:
     invalid-times: "<prefix> <red>Ezek nem időpontok: <gold><input><red>. Így írd: 60s, 20s, 5s."
     variant-name: "<prefix> <gray>Mi legyen az új változat neve? Csak ékezet nélküli betű, szám, - és _ lehet benne."
     variant-rename: "<prefix> <gray>Mi legyen az új neve ennek: <aqua><variant><gray>? Csak ékezet nélküli betű, szám, - és _ lehet benne."
-    block: "<prefix> <gray>Mire cseréljem ezt: <aqua><block><gray>? Úgy írd, mint a /mine set parancsnál, például <aqua>redstone_ore[lit=true]<gray>. A súlya, a dropjai és a szabályai maradnak."
+    block: "<prefix> <gray>Mire cseréljem ezt: <aqua><block><gray>? Úgy írd, mint a /tmines set parancsnál, például <aqua>redstone_ore[lit=true]<gray>. A súlya, a dropjai és a szabályai maradnak."
     break-denied: "<prefix> <gray>Mit írjak ki annak, aki itt nem bányászhat? Színek is mehetnek, például <aqua>&c<gray>. Ha semmit: <aqua>none<gray>."
     region-name: "<prefix> <gray>Mi legyen az új régió neve? Csak ékezet nélküli betű, szám, - és _ lehet benne."
     amount: "<prefix> <gray>Hány darab essen belőle? Például <aqua>2 <gray>vagy <aqua>1-3<gray>."
@@ -596,14 +596,14 @@ gui:
         - "<dark_gray><mine>"
         - ""
         - "<red>Szünetel, <problems> hiba van benne"
-        - "<gray>Lásd: /mine info <mine> vagy /mine reload"
+        - "<gray>Lásd: /tmines info <mine> vagy /tmines reload"
         - ""
         - "<yellow>Katt: <gray>megnyitás"
     mine-broken:
       name: "<red>✖ <mine>.yml"
       lore:
         - "<red>Hibás a fájl, ezért nem töltődött be."
-        - "<gray>Lásd: /mine reload <mine>"
+        - "<gray>Lásd: /tmines reload <mine>"
 
     mine-add:
       name: "<green>Új bánya"
@@ -713,7 +713,7 @@ gui:
       lore: ["<gray>A bánya tetejére visz"]
     delete:
       name: "<dark_red><bold>Törlés: <mine>"
-      lore: ["<gray>Visszavonható: /mine undo"]
+      lore: ["<gray>Visszavonható: /tmines undo"]
     running:
       name: "<green>A bánya működik"
       lore:
@@ -724,7 +724,7 @@ gui:
       lore:
         - "<red><problems> hiba van a bánya fájljában."
         - "<gray>Amíg nem javítod ki, nem töltődik újra,"
-        - "<gray>és ásni sem lehet benne: /mine info <mine>"
+        - "<gray>és ásni sem lehet benne: /tmines info <mine>"
 
   reset-conditions:
     title: "<dark_gray>Újratöltés: <mine>"
@@ -1224,7 +1224,7 @@ gui:
       name: "<red>Hologram törlése"
       lore:
         - "<yellow>Shift + katt: <gray>törlés"
-        - "<dark_gray>(/mine undo visszahozza)"
+        - "<dark_gray>(/tmines undo visszahozza)"
     help:
       name: "<aqua>Hologramok"
       lore:
@@ -1304,7 +1304,7 @@ gui:
   variants:
     title: "<dark_gray>Változatok: <mine>"
     exists: "<prefix> <red>Már van ilyen nevű változata a bányának: <gold><variant>"
-    last: "<prefix> <gray>Egy változat mindig kell a bányának, ezért az utolsónak csak a lépéseit töröltem. <dark_gray>(/mine undo)"
+    last: "<prefix> <gray>Egy változat mindig kell a bányának, ezért az utolsónak csak a lépéseit töröltem. <dark_gray>(/tmines undo)"
     variant:
       name: "<aqua><variant>"
       lore:
@@ -1426,7 +1426,7 @@ gui:
         - "<gray>ez a lépés rakott le."
         - ""
         - "<yellow>Katt: <gray>szerkesztés"
-    pattern-dropped: "<prefix> <gray>Ez a minta több, mint blokkok és százalékok, ezért üres listával indulsz. <dark_gray>(/mine undo)"
+    pattern-dropped: "<prefix> <gray>Ez a minta több, mint blokkok és százalékok, ezért üres listával indulsz. <dark_gray>(/tmines undo)"
     pattern:
       name: "<gold>Minta: <yellow><pattern>"
       lore:
@@ -1532,8 +1532,8 @@ gui:
       lore:
         - "<gray>Új régiót csinál a kijelölésedből"
         - "<gray>vagy a vágólapodból, és egyből ezt használja."
-    select-new: "<prefix> <gray>Jelöld ki az új régió területét (<aqua><region><gray>, pálca: <gold>/mine wand<gray>), aztán kattints ide: <confirm><gray>. Vagy állj oda, ahová a vágólapodat tennéd, és kattints ide: <clipboard><gray>. <back>"
-    select-redefine: "<prefix> <gray>Jelöld ki az új területét (<aqua><region><gray>, pálca: <gold>/mine wand<gray>), aztán kattints: <confirm> <gray>vagy <back>"
+    select-new: "<prefix> <gray>Jelöld ki az új régió területét (<aqua><region><gray>, pálca: <gold>/tmines wand<gray>), aztán kattints ide: <confirm><gray>. Vagy állj oda, ahová a vágólapodat tennéd, és kattints ide: <clipboard><gray>. <back>"
+    select-redefine: "<prefix> <gray>Jelöld ki az új területét (<aqua><region><gray>, pálca: <gold>/tmines wand<gray>), aztán kattints: <confirm> <gray>vagy <back>"
     select-move: "<prefix> <gray>Állj oda, ahová be kell illeszteni (<aqua><region><gray>), aztán kattints: <confirm> <gray>vagy <back>"
 
   blocks:
@@ -1571,7 +1571,7 @@ gui:
         - "<gray>A fejek megtartják a skinjüket, a ládák"
         - "<gray>a tartalmukat."
         - "<gray>Jobb kattal átírhatod az állapotát vagy az"
-        - "<gray>NBT-jét, de a /mine set is használható."
+        - "<gray>NBT-jét, de a /tmines set is használható."
         - ""
         - "<gray>Összsúly: <yellow><total>"
     look-at-button:
@@ -1782,7 +1782,7 @@ gui:
     delete:
       name: "<red>Drop törlése"
       lore:
-        - "<yellow>Katt: <gray>törlés <dark_gray>(/mine undo)"
+        - "<yellow>Katt: <gray>törlés <dark_gray>(/tmines undo)"
     pity-weighted: "<prefix> <red>A garantált drop csak akkor működik, ha a tárgyak külön-külön sorsolódnak, súlyozottnál nem."
     owner:
       name: "<gold>Csak a bányászé: <yellow><owner>"
@@ -1989,7 +1989,7 @@ gui:
     last-action: "<prefix> <red>Egy szabálynak kell legalább egy művelet. Inkább az egész szabályt töröld."
     delete:
       name: "<red>Szabály törlése"
-      lore: ["<gray>Visszavonható: /mine undo"]
+      lore: ["<gray>Visszavonható: /tmines undo"]
     actions:
       name: "<gold>Műveletek: <yellow><count>"
       lore:
@@ -2093,7 +2093,7 @@ gui:
     title: "<dark_gray>Biztos vagy benne?"
     delete:
       name: "<green><bold>Igen, mehet"
-      lore: ["<red>Törli ezt: <mine> <gray>(/mine undo visszahozza)"]
+      lore: ["<red>Törli ezt: <mine> <gray>(/tmines undo visszahozza)"]
 
 custom:
   example: "<gold>Egy saját szöveg, a bányafájlokban így használhatod: \\<lang:custom.example>"

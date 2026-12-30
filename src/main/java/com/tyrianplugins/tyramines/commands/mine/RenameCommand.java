@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.logging.Level;
 
 /**
- * {@code /mine rename <mine> <new-name>} renames a mine, {@code /mine rename <mine:variant> <new-name>} one of its
+ * {@code /tmines rename <mine> <new-name>} renames a mine, {@code /tmines rename <mine:variant> <new-name>} one of its
  * variants. The current name is suggested, so a typo is quick to fix.
  */
 public class RenameCommand extends SubCommand {

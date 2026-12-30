@@ -9,7 +9,7 @@ import com.tyrianplugins.tyramines.api.ResetCause;
 import org.bukkit.event.Event;
 import org.jetbrains.annotations.Nullable;
 
-/** {@code reset mine "diamonds"}: resets mines like {@code /mine reset}, with the reset cause {@code plugin}. */
+/** {@code reset mine "diamonds"}: resets mines like {@code /tmines reset}, with the reset cause {@code plugin}. */
 public final class EffResetMine extends Effect {
 
     private Expression<String> mines;

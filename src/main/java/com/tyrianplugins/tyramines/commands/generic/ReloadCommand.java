@@ -27,7 +27,7 @@ import java.util.logging.Level;
 import java.util.stream.Stream;
 
 /**
- * {@code /mine reload [mine]}: re-reads every mine file, or one, e.g. after editing them by hand. Reports every mine
+ * {@code /tmines reload [mine]}: re-reads every mine file, or one, e.g. after editing them by hand. Reports every mine
  * that can't be used, with its problems.
  */
 public class ReloadCommand extends SubCommand {

@@ -75,9 +75,9 @@ api.setVariable("player.booster", null, player.getUniqueId(), "0.5", Duration.of
 | `mine(name)` | A mine by name (an `Optional`). |
 | `mineAt(location)` | The mine whose regions contain the location. |
 | `variable(name, mine, player)` | A variable's value. The name has its scope: `global.x`, `mine.x`, `player.x` or `mine.player.x`; give the mine and/or player its scope needs (else `null`). |
-| `setVariable(name, mine, player, value, lasting)` | Sets a variable, like `/mine var set`. `value` `null` removes it, `lasting` `null` keeps it forever. |
+| `setVariable(name, mine, player, value, lasting)` | Sets a variable, like `/tmines var set`. `value` `null` removes it, `lasting` `null` keeps it forever. |
 
-A `TyraMine` is a live view of a mine: every call reads the mine as it is now, also after edits and `/mine reload`.
+A `TyraMine` is a live view of a mine: every call reads the mine as it is now, also after edits and `/tmines reload`.
 If the mine is deleted or renamed, its methods throw `IllegalStateException` (check `exists()`).
 
 | Method | What it does |

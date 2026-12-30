@@ -7,7 +7,7 @@ TyraMines works without it. With [WorldEdit](https://modrinth.com/plugin/worlded
 
 | | Without | With WorldEdit |
 |---|---|---|
-| Selecting | `/mine wand`: boxes | Also WorldEdit's selections: spheres, cylinders, polygons. The one you made last counts |
+| Selecting | `/tmines wand`: boxes | Also WorldEdit's selections: spheres, cylinders, polygons. The one you made last counts |
 | Patterns and `match` | Blocks, percents, `##tags` | Everything `//set` and `//mask` take |
 | Blocks with extra data | No | Loot chests, player heads with skins, signs |
 | Schematics, clipboard | No | Yes |
@@ -95,7 +95,7 @@ If WorldGuard protects your world, players can't mine a new mine until a region 
 that region yourself: once the mine is ready, run
 
 ```
-/mine worldguard <mine>
+/tmines worldguard <mine>
 ```
 
 It creates a WorldGuard region in the shape of the mine, named `tyramines_<mine>_<region>` (one per mine region),
@@ -114,7 +114,7 @@ its own, so a mine you're still building stays protected until you run the comma
 
 Once a mine has its region, the region follows the mine: it changes shape when you redefine or add a region, is
 renamed with the mine and removed when the mine is deleted. Its flags stay as you set them.
-`/mine worldguard <mine> remove` removes it. `/mine worldguard *` does every mine at once.
+`/tmines worldguard <mine> remove` removes it. `/tmines worldguard *` does every mine at once.
 
 !!! note "Round mines"
     WorldGuard regions are boxes or flat polygons. A cylinder, sphere or schematic mine gets the box around it, so

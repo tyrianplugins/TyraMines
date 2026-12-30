@@ -21,11 +21,11 @@ import com.tyrianplugins.tyramines.commands.mine.*;
 import java.util.List;
 
 /**
- * The {@code /tyramines} (alias {@code /mine}) root command. Register new subcommands in the list below.
+ * The {@code /tyramines} (alias {@code /tmines}) root command. Register new subcommands in the list below.
  */
 public final class TyraCommand {
 
-    private static final List<String> ALIASES = List.of("mine", "mines", "cm");
+    private static final List<String> ALIASES = List.of("tmines", "cm");
 
     private final HelpCommand help;
     private final List<SubCommand> subCommands;

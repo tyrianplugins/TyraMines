@@ -158,7 +158,7 @@ public final class ResetScheduler {
         } else if (previous < left.getAsLong()) {
             return true; // the timer was made longer
         }
-        // Just reset (e.g. /mine reset mid-countdown): the countdown shows 0 for a second, but no warning time passed
+        // Just reset (e.g. /tmines reset mid-countdown): the countdown shows 0 for a second, but no warning time passed
         if (now - mine.state().lastReset() < 1000)
             return true;
         CompiledMine compiled = compiled(mine);

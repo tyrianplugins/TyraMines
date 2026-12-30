@@ -1,5 +1,5 @@
-# How mine holograms look (/mine hologram). Every setting is explained on the wiki page "Mines", section "Holograms".
-# /mine reload reads this file again.
+# How mine holograms look (/tmines hologram). Every setting is explained on the wiki page "Mines", section "Holograms".
+# /tmines reload reads this file again.
 
 # The look every hologram starts with. A hologram's own settings and its preset's go over these.
 defaults:
@@ -14,7 +14,7 @@ defaults:
   # brightness: 15               # 0 to 15, or leave it out for the light of the world around it
   # view-range: 64               # blocks
 
-# Looks to pick for a hologram, like "/mine hologram add <mine> title" or the Preset button in its menu. Every setting
+# Looks to pick for a hologram, like "/tmines hologram add <mine> title" or the Preset button in its menu. Every setting
 # of defaults can be used, also per line (text lines: size, outline, colors... item and block lines: size, spin,
 # glow). Make your own: copy one, give it a name (lowercase letters, digits, - and _).
 presets:

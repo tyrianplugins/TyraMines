@@ -15,8 +15,8 @@ import com.tyrianplugins.tyramines.worldedit.WorldEditSupport;
 import org.bukkit.entity.Player;
 
 /**
- * {@code /mine select <mine[:region]>}: makes a region the player's selection (without a region, the mine's
- * first), to change it and {@code /mine redefine} it, or to build around it.
+ * {@code /tmines select <mine[:region]>}: makes a region the player's selection (without a region, the mine's
+ * first), to change it and {@code /tmines redefine} it, or to build around it.
  */
 public class SelectCommand extends SubCommand {
 

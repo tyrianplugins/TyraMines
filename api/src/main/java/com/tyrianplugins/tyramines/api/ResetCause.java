@@ -6,7 +6,7 @@ public enum ResetCause {
     TIMER,
     /** The blocks left reached {@code reset.remaining}. */
     REMAINING,
-    /** {@code /mine reset}, also from the menu. */
+    /** {@code /tmines reset}, also from the menu. */
     COMMAND,
     /** Another plugin, through {@link TyraMine#reset()}. */
     PLUGIN,

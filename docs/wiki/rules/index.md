@@ -12,7 +12,7 @@ That's a **rule** under a **trigger** (`on-break`): when a player breaks a block
 message.
 
 !!! tip "Menus"
-    Rules can also be written in the menus: open a mine in `/mine gui` and click **Rules**. Editing rules needs the
+    Rules can also be written in the menus: open a mine in `/tmines gui` and click **Rules**. Editing rules needs the
     permission `tyramines-admin.rules`, because rules can run console commands.
 
 ## Triggers
@@ -154,7 +154,7 @@ Values with spaces, commas, semicolons or braces go in quotes: `m="Hello, world"
     `!`, `@`, `&` or `*`, or sits in a `[ ... ]` list.
 
 Mistakes (an unknown action, a typo in an argument) are reported when the mine loads, in the console and in
-`/mine info <mine>`, with the line they're in. A mine with problems doesn't reset and can't be mined until they're fixed.
+`/tmines info <mine>`, with the line they're in. A mine with problems doesn't reset and can't be mined until they're fixed.
 
 ## Which rules run on a break
 

@@ -26,8 +26,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 /**
- * {@code /mine variant add <mine> <name> [copy-of]}: a new variant, empty (one block list on the first region, ready for
- * {@code /mine set <mine:name> <block>}) or a copy of another one. {@code remove}, {@code rename} and {@code weight}
+ * {@code /tmines variant add <mine> <name> [copy-of]}: a new variant, empty (one block list on the first region, ready for
+ * {@code /tmines set <mine:name> <block>}) or a copy of another one. {@code remove}, {@code rename} and {@code weight}
  * take {@code <mine:variant>}.
  */
 public class VariantCommand extends SubCommand {

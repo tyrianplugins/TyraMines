@@ -9,7 +9,7 @@ Your mines are converted automatically. Replace the old jar with the new one and
 ## What happens
 
 When the mines load, every mine file of CataMines 2 is converted to the new format. The original goes to
-`plugins/TyraMines/mines/v2-backup/`. A CataMines 2 mine file added to `mines/` later is converted by `/mine reload`.
+`plugins/TyraMines/mines/v2-backup/`. A CataMines 2 mine file added to `mines/` later is converted by `/tmines reload`.
 
 A mine name with characters that aren't allowed anymore (like spaces) gets `_` instead: `Gold Mine` becomes
 `Gold_Mine`.
@@ -36,7 +36,7 @@ start.
 
 ## What doesn't
 
-- The mine's own teleport location: `/mine teleport` goes to the top of the mine.
+- The mine's own teleport location: `/tmines teleport` goes to the top of the mine.
 - The old `config.yml`, `default_properties.yml` and language files, prefix included. They're moved to
   `plugins/TyraMines/v2-backup/` and a new `config.yml` is made. Set the language and defaults in the new
   [config.yml](settings.md#configyml), and the prefix and texts in the new [language files](messages.md).
@@ -61,7 +61,7 @@ Some permissions changed with their commands. Give your groups the new ones:
 
 | CataMines 2 | CataMines 3 |
 |---|---|
-| `tyramines.setdelay`, `tyramines.resetmode`, `tyramines.start`, `tyramines.stop` | `tyramines.timer` and `tyramines.remaining` (`/mine timer <mine> off` stops a mine's timer) |
+| `tyramines.setdelay`, `tyramines.resetmode`, `tyramines.start`, `tyramines.stop` | `tyramines.timer` and `tyramines.remaining` (`/tmines timer <mine> off` stops a mine's timer) |
 | `tyramines.resetpercentage` | `tyramines.remaining` |
 | `tyramines.flag`, `tyramines.setteleport` | `tyramines.settings` (in the menus, with `tyramines.gui`) |
 | `tyramines.break` (mine without the Efficiency level) | `tyramines-admin.bypass` |
@@ -72,5 +72,5 @@ All other permissions (`create`, `delete`, `set`, `reset`, `teleport`, ...) are 
 
 ## After converting
 
-- Check `/mine list`: mines with problems are marked, and `/mine info <mine>` lists them.
-- Look at a mine in `/mine gui` to see the new options: variants, rules, drops, block health.
+- Check `/tmines list`: mines with problems are marked, and `/tmines info <mine>` lists them.
+- Look at a mine in `/tmines gui` to see the new options: variants, rules, drops, block health.

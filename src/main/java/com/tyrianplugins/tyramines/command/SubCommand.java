@@ -34,7 +34,7 @@ import java.util.logging.Level;
 import java.util.stream.Stream;
 
 /**
- * A {@code /mine <name>} subcommand. Subclasses describe their arguments once in {@link #build}; Brigadier
+ * A {@code /tmines <name>} subcommand. Subclasses describe their arguments once in {@link #build}; Brigadier
  * derives parsing, validation and tab completion from that tree.
  * <p>
  * Permission: {@code tyramines.<name>} for every mine, or {@code tyramines.<name>.<mine>} for a single mine.

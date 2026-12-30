@@ -34,7 +34,7 @@ import java.util.TreeSet;
 import java.util.logging.Level;
 
 /**
- * The {@code [schematic]} argument of {@code /mine create} and {@code /mine region add}: {@code clipboard} (the player's
+ * The {@code [schematic]} argument of {@code /tmines create} and {@code /tmines region add}: {@code clipboard} (the player's
  * WorldEdit clipboard, saved into {@code plugins/TyraMines/schematics/}), a file in that folder, or a file in
  * WorldEdit's own schematics folder (copied over). It's placed where {@code //paste} would put it.
  * <p>

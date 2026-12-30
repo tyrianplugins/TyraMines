@@ -38,7 +38,7 @@ on-break:
 - Parameter values are filled in by the caller: `finder=<trigger.name>` passes the name of the player who broke the
   block, even when the rule is called for others.
 - `if:`, `do:` and `cooldown:` work like in mines; `match:` and `at:` don't. Rules can call other rules.
-- Unknown rules and parameters are reported when the mines load. `/mine reload` reloads `rules.yml`.
+- Unknown rules and parameters are reported when the mines load. `/tmines reload` reloads `rules.yml`.
 
 ## Random rules
 
@@ -79,7 +79,7 @@ on-break:
 
 - Lines after a delay see the mine as it is then: `<mine.remaining>` has changed, and `@playersNearMine` finds whoever
   is near by then. The block placeholders keep the broken block.
-- What's waiting is dropped if the player leaves, the mine is deleted or `/mine reload` runs.
+- What's waiting is dropped if the player leaves, the mine is deleted or `/tmines reload` runs.
 - In a `do:` list, a delay holds back the lines after it in that list.
 - Written as a line of its own under a trigger, like in MythicMobs, a delay holds back the rules after it in that list:
 

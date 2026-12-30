@@ -603,7 +603,7 @@ public final class BuiltInComponents {
                             && ItemHooks.matches(inventory.getItemInOffHand(), input);
                     return main || off;
                 }
-                // Library items are cached by the library itself and may change with /mine item save
+                // Library items are cached by the library itself and may change with /tmines item save
                 ItemStack wanted = input.trim().startsWith(ItemLibrary.PREFIX) ? parseItem(input)
                         : itemCache.computeIfAbsent(input, BuiltInComponents::parseItem);
                 if (wanted == null)

@@ -32,9 +32,9 @@ import java.util.Map;
 import java.util.logging.Level;
 
 /**
- * {@code /mine quick <mine> [preset]}: a finished mine from the player's selection in one step. Blocks and
+ * {@code /tmines quick <mine> [preset]}: a finished mine from the player's selection in one step. Blocks and
  * reset conditions come from {@code presets.yml}, players may mine it (WorldGuard, if installed), and it is filled
- * right away. One {@code /mine undo} takes the mine back.
+ * right away. One {@code /tmines undo} takes the mine back.
  */
 public class QuickCommand extends SubCommand {
 
@@ -116,7 +116,7 @@ public class QuickCommand extends SubCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    /** Lets players mine there, like {@code /mine worldguard <mine>}; only for those who may run that themselves. */
+    /** Lets players mine there, like {@code /tmines worldguard <mine>}; only for those who may run that themselves. */
     private void openInWorldGuard(Player player, Mine mine) {
         if (plugin.getMineRegions() == null || !player.hasPermission("tyramines.worldguard")
                 && !player.hasPermission("tyramines.worldguard." + mine.name()))

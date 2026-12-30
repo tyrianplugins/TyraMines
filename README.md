@@ -6,11 +6,11 @@ Mines that reset by themselves, for Paper servers. One jar, no other plugins nee
 
 ## Make a mine
 
-1. `/mine wand`, then left click one corner and right click the other.
-2. `/mine quick gold`
+1. `/tmines wand`, then left click one corner and right click the other.
+2. `/tmines quick gold`
 
 That's it: the mine is filled, resets by itself, and players can mine it even in a WorldGuard region. Pick other blocks
-with a preset, like `/mine quick gold diamond`, change anything in `/mine gui`, or take it back with `/mine undo`.
+with a preset, like `/tmines quick gold diamond`, change anything in `/tmines gui`, or take it back with `/tmines undo`.
 
 The presets `starter`, `iron`, `gold`, `diamond` and `nether` are in `plugins/TyraMines/presets.yml`. Adding your own
 takes four lines and no reload:
@@ -26,20 +26,20 @@ emerald:
 
 | Command | What it does |
 |---|---|
-| `/mine wand` | Gives you the selection wand |
-| `/mine quick <mine> [preset]` | Makes a finished mine from your selection |
-| `/mine gui` | Every mine and setting in menus |
-| `/mine set <mine> <block> [weight]` | Adds a block, or changes how common it is |
-| `/mine unset <mine> <block>` | Removes a block |
-| `/mine timer <mine> <10m\|off>` | Resets this often |
-| `/mine remaining <mine> <20%\|off>` | Resets when this much is left |
-| `/mine reset <mine>` | Resets now |
-| `/mine teleport <mine>` | Takes you there |
-| `/mine list`, `/mine delete <mine>` | Lists or deletes mines |
-| `/mine undo` | Takes back your last change |
+| `/tmines wand` | Gives you the selection wand |
+| `/tmines quick <mine> [preset]` | Makes a finished mine from your selection |
+| `/tmines gui` | Every mine and setting in menus |
+| `/tmines set <mine> <block> [weight]` | Adds a block, or changes how common it is |
+| `/tmines unset <mine> <block>` | Removes a block |
+| `/tmines timer <mine> <10m\|off>` | Resets this often |
+| `/tmines remaining <mine> <20%\|off>` | Resets when this much is left |
+| `/tmines reset <mine>` | Resets now |
+| `/tmines teleport <mine>` | Takes you there |
+| `/tmines list`, `/tmines delete <mine>` | Lists or deletes mines |
+| `/tmines undo` | Takes back your last change |
 
-`/mine help 2` and later pages have the rest: several regions, variants, holograms, rules, custom drops. The
-[docs](docs/wiki/index.md) explain them. `/tyramines`, `/mines` and `/cm` work too.
+`/tmines help 2` and later pages have the rest: several regions, variants, holograms, rules, custom drops. The
+[docs](docs/wiki/index.md) explain them. `/tyramines` works too, and so does `/cm` from CataMines.
 
 Commands need the permission `tyramines.<command>`, like `tyramines.quick`. Operators have all of them.
 
@@ -58,7 +58,7 @@ Stop the server, back up `plugins/CataMines`, replace the CataMines jar with thi
 your mines, settings and data; `%catamines_...%` placeholders keep working. You need to change:
 
 - permissions: `catamines.` is now `tyramines.`
-- WorldGuard regions made with `/cm worldguard`: run `/mine worldguard *` and delete the old `catamines_...` regions
+- WorldGuard regions made with `/cm worldguard`: run `/tmines worldguard *` and delete the old `catamines_...` regions
 - plugins using the CataMines API: the package is now `com.tyrianplugins.tyramines.api`
 
 ## Releasing a version

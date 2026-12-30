@@ -541,7 +541,7 @@ public final class TyraMines extends JavaPlugin {
         }
     }
 
-    /** Puts the glow on every mine again, after {@code /mine reload}. */
+    /** Puts the glow on every mine again, after {@code /tmines reload}. */
     public void refreshAllGlow() {
         if (glowingBlocks == null)
             return;

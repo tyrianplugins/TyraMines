@@ -25,7 +25,7 @@ import org.bukkit.command.CommandSender;
 import java.util.List;
 
 /**
- * {@code /mine pattern <mine[:variant[:region]]> <pattern>}: fills steps with a WorldEdit pattern (anything
+ * {@code /tmines pattern <mine[:variant[:region]]> <pattern>}: fills steps with a WorldEdit pattern (anything
  * {@code //set} takes) instead of a block list. Without a region it changes the variant's first step with blocks or
  * a pattern. A named region that no step of the variant fills yet gets a new step.
  */

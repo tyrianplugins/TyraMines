@@ -1,4 +1,4 @@
-# Ready-made mines for /mine quick <mine> [preset]. The first one is used when you don't name one.
+# Ready-made mines for /tmines quick <mine> [preset]. The first one is used when you don't name one.
 # Changes work right away, no reload needed.
 #
 # blocks:    how common each block is, compared to the others

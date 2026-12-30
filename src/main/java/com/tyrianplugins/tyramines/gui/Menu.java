@@ -106,7 +106,7 @@ public abstract class Menu implements InventoryHolder {
             LAST.put(player.getUniqueId(), this);
     }
 
-    /** Whether {@code /mine gui} may bring this menu back later. Off for menus like confirmations. */
+    /** Whether {@code /tmines gui} may bring this menu back later. Off for menus like confirmations. */
     protected boolean remembered() {
         return true;
     }
@@ -248,7 +248,7 @@ public abstract class Menu implements InventoryHolder {
     }
 
     /**
-     * Changes a mine without a command: checks the permission, saves the mine, records undo ({@code /mine undo}) and
+     * Changes a mine without a command: checks the permission, saves the mine, records undo ({@code /tmines undo}) and
      * redraws this menu.
      *
      * @param what for the undo history, like "warnings"
@@ -275,7 +275,7 @@ public abstract class Menu implements InventoryHolder {
             return false;
         }
         UndoManager.record(player, Map.of(mine, before),
-                "/mine gui: " + mine + " " + what);
+                "/tmines gui: " + mine + " " + what);
         refresh();
         return true;
     }

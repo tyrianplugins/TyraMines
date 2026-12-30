@@ -1,7 +1,7 @@
 # Examples
 
 Setups to copy into a mine file. Put them at the top level of the mine (next to `regions:`), or on a variant, step
-or block where noted. After editing a file, run `/mine reload <mine>`.
+or block where noted. After editing a file, run `/tmines reload <mine>`.
 
 ## Money for every block
 
@@ -82,7 +82,7 @@ variants:
           - message{m="<gold>Special Beacon <gray>is about to reset in 1 minute! Come quick for extra rewards"} @server
 ```
 
-To force it for a test or an event: `/mine reset mymine:special-beacon`. In other rules, `?nextvariant{v=special-beacon}`
+To force it for a test or an event: `/tmines reset mymine:special-beacon`. In other rules, `?nextvariant{v=special-beacon}`
 checks what comes next, and `<mine.next-variant>` shows it.
 
 ## Prison ranks
@@ -196,7 +196,7 @@ on-break:
 ## Explosive pickaxes
 
 Pickaxes that sometimes blow up the blocks around the one mined, bigger with a better pickaxe. Save the pickaxes in
-the [item library](../drops.md#item-library) (`/mine item save explosive_pickaxe_2`), then in `config.yml`, so it works in
+the [item library](../drops.md#item-library) (`/tmines item save explosive_pickaxe_2`), then in `config.yml`, so it works in
 every mine:
 
 ```yaml
@@ -344,7 +344,7 @@ Items for a player who just died drop where they died. Effects and experience do
 ## Deadly cold
 
 Players near the mine slowly freeze, get slower and slower until they can't move, and freeze to death. Only
-players carrying a special item (saved with `/mine item save fire_core`) stay warm:
+players carrying a special item (saved with `/tmines item save fire_core`) stay warm:
 
 ```yaml
 on-timer:

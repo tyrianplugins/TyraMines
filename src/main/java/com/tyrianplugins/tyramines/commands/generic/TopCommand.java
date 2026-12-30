@@ -16,7 +16,7 @@ import org.bukkit.command.CommandSender;
 
 import java.util.List;
 
-/** {@code /mine top [mine]}: the players who mined the most blocks, everywhere or in one mine. */
+/** {@code /tmines top [mine]}: the players who mined the most blocks, everywhere or in one mine. */
 public class TopCommand extends SubCommand {
 
     private static final int SIZE = 10;

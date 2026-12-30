@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.logging.Level;
 
-/** {@code /mine delete <mine>}: deletes the mine file (undoable with {@code /mine undo}). */
+/** {@code /tmines delete <mine>}: deletes the mine file (undoable with {@code /tmines undo}). */
 public class DeleteCommand extends SubCommand {
 
     public DeleteCommand(TyraMines plugin) {

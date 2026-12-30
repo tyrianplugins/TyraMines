@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.tyrianplugins"
-version = "1.1.0"
+version = "1.2.0"
 description = "Mines management plugin"
 
 // Supported range follows FastAsyncWorldEdit: 2.16.3 supports Minecraft 1.21 - 26.3.
@@ -48,7 +48,7 @@ dependencies {
     compileOnly("com.sk89q.worldedit:worldedit-core:$worldEditVersion")
     compileOnly("com.sk89q.worldedit:worldedit-bukkit:$worldEditVersion") { isTransitive = false }
 
-    // Optional: creates WorldGuard regions for mines (/mine worldguard)
+    // Optional: creates WorldGuard regions for mines (/tmines worldguard)
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.17") { isTransitive = false }
     compileOnly("com.sk89q.worldguard:worldguard-core:7.0.17") { isTransitive = false }
 

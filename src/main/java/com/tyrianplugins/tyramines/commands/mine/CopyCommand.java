@@ -35,7 +35,7 @@ import java.util.concurrent.CompletionException;
 import java.util.logging.Level;
 
 /**
- * {@code /mine copy <mine> <new-name> [here]}: a new mine with everything of another one (blocks, variants, rules,
+ * {@code /tmines copy <mine> <new-name> [here]}: a new mine with everything of another one (blocks, variants, rules,
  * settings, reset conditions, holograms) at a new place:
  * <ul>
  *   <li>without {@code here}: its first region becomes the player's selection, other regions and

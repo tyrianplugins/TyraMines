@@ -9,7 +9,7 @@ hide:
 # TyraMines
 
 **Mines that refill themselves**, on a timer, when they're mined out or by command. You decide what fills them, what
-they drop and what happens when players mine them. Set it all up in the menus (`/mine gui`), and undo any change.
+they drop and what happens when players mine them. Set it all up in the menus (`/tmines gui`), and undo any change.
 
 [Set up your first mine](getting-started.md)
 [Download](download.md)

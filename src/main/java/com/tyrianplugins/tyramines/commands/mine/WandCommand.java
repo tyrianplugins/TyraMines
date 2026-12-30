@@ -12,7 +12,7 @@ import io.papermc.paper.command.brigadier.Commands;
 import org.bukkit.entity.Player;
 
 /**
- * {@code /mine wand}: gives the selection wand. {@code first} and {@code second} set a corner where the player stands,
+ * {@code /tmines wand}: gives the selection wand. {@code first} and {@code second} set a corner where the player stands,
  * for places that can't be clicked; {@code clear} forgets the selection.
  */
 public class WandCommand extends SubCommand {

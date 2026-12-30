@@ -15,8 +15,8 @@ import com.tyrianplugins.tyramines.worldguard.MineRegions;
 import java.util.List;
 
 /**
- * {@code /mine worldguard <mine>} creates WorldGuard regions for the mine (flags from config.yml) so players can mine
- * it, or updates their shape; {@code /mine worldguard <mine> remove} removes them.
+ * {@code /tmines worldguard <mine>} creates WorldGuard regions for the mine (flags from config.yml) so players can mine
+ * it, or updates their shape; {@code /tmines worldguard <mine> remove} removes them.
  */
 public class WorldGuardCommand extends SubCommand {
 

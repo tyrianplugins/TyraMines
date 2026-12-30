@@ -9,9 +9,9 @@ blocks:
   - { block: diamond_ore, weight: 5 }
 ```
 
-Add blocks with `/mine set <mine> <block> [weight]`, or in a block list menu by clicking a block in your inventory. A
+Add blocks with `/tmines set <mine> <block> [weight]`, or in a block list menu by clicking a block in your inventory. A
 block added in the menu is as common as the blocks already there, so clicking three blocks gives each a third.
-Remove them with `/mine unset <mine> <block>` (from every variant and step it's in; `*` removes all of them), or with `Q` in the menu. To change a block in the menu (another state,
+Remove them with `/tmines unset <mine> <block>` (from every variant and step it's in; `*` removes all of them), or with `Q` in the menu. To change a block in the menu (another state,
 NBT), right click it and type the new one: its weight, drops, rules and the rest stay.
 
 The menu has two ways to add blocks with their states and NBT, no typing needed:
@@ -26,8 +26,8 @@ If the list already has a block of the same type, the new one gets `match-by: st
 can tell them apart (see [below](#match-by)). Blocks with NBT need `tyramines-admin.nbt` either way.
 
 !!! tip "Which step?"
-    `/mine set gold stone 50` changes the first block list of the mine's first variant. For others, name the variant
-    and region: `/mine set gold:jackpot:center diamond_block 100`.
+    `/tmines set gold stone 50` changes the first block list of the mine's first variant. For others, name the variant
+    and region: `/tmines set gold:jackpot:center diamond_block 100`.
 
 ## Block entries
 
@@ -278,7 +278,7 @@ Blocks of ItemsAdder, Oraxen, Nexo and MMOItems can be written by their id:
 ```
 
 The mine places the block, the plugin gives it its texture, hardness and drops, and rules and drops of the entry work
-like for any other block. Tab completion in `/mine set` lists these blocks, and in the block list menu you can click the
+like for any other block. Tab completion in `/tmines set` lists these blocks, and in the block list menu you can click the
 block's item in your inventory or look at a placed one to add it. Like their items, the mine waits until the plugin
 has loaded its blocks.
 

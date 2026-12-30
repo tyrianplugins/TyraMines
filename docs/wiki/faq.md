@@ -9,8 +9,8 @@ available for Spigot on [SpigotMC](https://www.spigotmc.org/resources/96457).
 
 A mine with problems in its file (a typo in a rule, a block that doesn't exist, a missing region) doesn't reset, and
 players can't mine or build in it until they're fixed, so nobody gets the wrong drops. Creative mode and players with
-`tyramines-admin.bypass` still can. `/mine info <mine>` lists the problems with where they are. Fix the file and run
-`/mine reload <mine>`.
+`tyramines-admin.bypass` still can. `/tmines info <mine>` lists the problems with where they are. Fix the file and run
+`/tmines reload <mine>`.
 
 ## Resets lag my server
 
@@ -20,9 +20,9 @@ big mines.
 
 ## My mine doesn't reset by itself
 
-It needs a timer or an amount of blocks left: `/mine timer <mine> 10m`, `/mine remaining <mine> 20%`, or
-`/mine remaining <mine> 0` to reset once it's fully mined. The **Reset conditions** menu sets them too. A suspended
-mine (see above) doesn't reset either. `/mine info <mine>` shows both.
+It needs a timer or an amount of blocks left: `/tmines timer <mine> 10m`, `/tmines remaining <mine> 20%`, or
+`/tmines remaining <mine> 0` to reset once it's fully mined. The **Reset conditions** menu sets them too. A suspended
+mine (see above) doesn't reset either. `/tmines info <mine>` shows both.
 
 ## Players get stuck in the mine after a reset
 
@@ -36,7 +36,7 @@ To let placed blocks count like mine blocks, set `track-placed-blocks: false` in
 
 ## My rule doesn't do anything
 
-- Check `/mine info <mine>` for problems.
+- Check `/tmines info <mine>` for problems.
 - `on-reset`, `on-warning` and `on-timer` have no player, so `@trigger` reaches nobody with a message. Use
   `@playersNearMine`.
 - Rules on a variant only run while it's the mine's current variant.
@@ -45,7 +45,7 @@ To let placed blocks count like mine blocks, set `track-placed-blocks: false` in
 
 ## Can I edit mine files by hand?
 
-Yes. Run `/mine reload <mine>` afterwards. Mistakes are listed with their place in the file. When TyraMines saves the
+Yes. Run `/tmines reload <mine>` afterwards. Mistakes are listed with their place in the file. When TyraMines saves the
 mine (after a change in the menus or by command), the file is written anew and comments are lost.
 
 ## Can a builder manage only one mine?
@@ -55,10 +55,10 @@ Yes. Give the per-mine permissions, like `tyramines.set.gold`, `tyramines.reset.
 
 ## How do I undo a mistake?
 
-`/mine undo`. It works for changes from commands and the menus, including deleting a mine.
+`/tmines undo`. It works for changes from commands and the menus, including deleting a mine.
 
 ## I found a bug
 
-Report it on [GitHub](https://github.com/tyrianplugins/TyraMines/issues). Run `/mine version`, click the last line to
+Report it on [GitHub](https://github.com/tyrianplugins/TyraMines/issues). Run `/tmines version`, click the last line to
 copy the versions, and paste them into the report, with what you did and what happened (and errors from the console,
 if any).

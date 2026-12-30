@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * {@code /mine show <mine[:region]>}: outlines a mine's regions (or one region) with particles for a minute, only for
+ * {@code /tmines show <mine[:region]>}: outlines a mine's regions (or one region) with particles for a minute, only for
  * the player, each region in its own color. The same command again hides it.
  */
 public class ShowCommand extends SubCommand {

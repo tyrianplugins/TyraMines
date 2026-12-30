@@ -28,7 +28,7 @@ import java.util.function.UnaryOperator;
 /**
  * A mine's settings (v2's flags menu): message switches, their times and who gets them, where players go on a reset and
  * where drops go. Switches glint when on. Left click changes, right click goes back to the default from
- * {@code config.yml}. Needs {@code tyramines.settings}; changes can be undone with {@code /mine undo}.
+ * {@code config.yml}. Needs {@code tyramines.settings}; changes can be undone with {@code /tmines undo}.
  */
 public final class MineSettingsMenu extends Menu {
 

@@ -16,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.stream.Stream;
 
 /**
- * {@code /mine remaining <mine> <amount|off>}: the mine resets once this many blocks or fewer are left, as a percent
+ * {@code /tmines remaining <mine> <amount|off>}: the mine resets once this many blocks or fewer are left, as a percent
  * ({@code 25%}) or a number of blocks ({@code 100}, {@code 0} = fully mined).
  */
 public class RemainingCommand extends SubCommand {

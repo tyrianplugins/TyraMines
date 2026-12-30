@@ -19,7 +19,7 @@ import org.bukkit.entity.Player;
 
 import java.util.List;
 
-/** {@code /mine teleport <mine[:region]> [players]}: to the top center of the mine, or of one of its regions. */
+/** {@code /tmines teleport <mine[:region]> [players]}: to the top center of the mine, or of one of its regions. */
 public class TeleportCommand extends SubCommand {
 
     public TeleportCommand(TyraMines plugin) {

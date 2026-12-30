@@ -7,34 +7,34 @@ result right away.
 
 ## 1. A mine that resets by itself
 
-Pick a spot in the open and select an area of about 10x10x10 blocks with the wand (`/mine wand`). Then:
+Pick a spot in the open and select an area of about 10x10x10 blocks with the wand (`/tmines wand`). Then:
 
 ```
-/mine create tour
-/mine set tour stone 70
-/mine set tour iron_ore 25
-/mine set tour diamond_ore 5
-/mine reset tour
-/mine timer tour 2m
-/mine remaining tour 20%
+/tmines create tour
+/tmines set tour stone 70
+/tmines set tour iron_ore 25
+/tmines set tour diamond_ore 5
+/tmines reset tour
+/tmines timer tour 2m
+/tmines remaining tour 20%
 ```
 
 The mine fills right away, resets every 2 minutes, and also as soon as only 20% of its blocks are left. Stand in it
 while it resets: you're moved on top of it.
 
-To see the timer, open `/mine gui tour`, then **Settings**, and click **Countdown** until it says `boss bar`.
+To see the timer, open `/tmines gui tour`, then **Settings**, and click **Countdown** until it says `boss bar`.
 
 ## 2. A jackpot now and then
 
 A mine can have several **variants**, and each reset picks one. Add a rare one made of gold and diamond blocks:
 
 ```
-/mine variant add tour jackpot
-/mine set tour:jackpot gold_block 60
-/mine set tour:jackpot diamond_block 40
-/mine variant weight tour:main 9
-/mine variant weight tour:jackpot 1
-/mine reset tour:jackpot
+/tmines variant add tour jackpot
+/tmines set tour:jackpot gold_block 60
+/tmines set tour:jackpot diamond_block 40
+/tmines variant weight tour:main 9
+/tmines variant weight tour:jackpot 1
+/tmines reset tour:jackpot
 ```
 
 The weights mean 9 out of 10 resets are the normal mine and 1 in 10 is the jackpot. The last command fills the
@@ -45,23 +45,23 @@ jackpot right now so you can see it. More in [Variants](mines.md#variants).
 Stand next to the mine and run:
 
 ```
-/mine hologram add tour block
+/tmines hologram add tour block
 ```
 
 That's the `block` preset: the mine's name, a spinning block and the time until the next reset. Now make the block
 show which variant comes next:
 
-1. `/mine hologram edit tour` opens the hologram's menu. Click **Lines**.
+1. `/tmines hologram edit tour` opens the hologram's menu. Click **Lines**.
 2. Click the spinning block's line, then shift click the item in its menu and type `next-variant`.
 
-Run `/mine reset tour` a few times. When the jackpot is next, the hologram shows its gold block. Every hologram
+Run `/tmines reset tour` a few times. When the jackpot is next, the hologram shows its gold block. Every hologram
 setting is in that menu. See [Holograms](mines.md#holograms) for the other presets.
 
 ## 4. A tougher, glowing block
 
 Make the diamond ore take 5 hits and glow through walls:
 
-1. `/mine gui tour`, then **Blocks**, and open the `main` variant's block list.
+1. `/tmines gui tour`, then **Blocks**, and open the `main` variant's block list.
 2. Click **diamond_ore**. In its settings:
     - **Hits:** set it to `5`.
     - **Glow:** type a color, like `aqua`.
@@ -88,10 +88,10 @@ one layer at a time, and lifts anyone standing in it.
 
 ## Cleaning up
 
-Every change can be undone with `/mine undo`. To remove everything from this tour:
+Every change can be undone with `/tmines undo`. To remove everything from this tour:
 
 ```
-/mine delete tour
+/tmines delete tour
 ```
 
 ## Where to go next

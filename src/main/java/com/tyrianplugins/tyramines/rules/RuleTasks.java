@@ -9,7 +9,7 @@ import java.util.Set;
 
 /**
  * Rule lines waiting for a {@code delay} or the next {@code repeat}. They're dropped when the mine is deleted, the
- * trigger player leaves or {@code /mine reload} runs (so a rule that keeps calling itself can be stopped).
+ * trigger player leaves or {@code /tmines reload} runs (so a rule that keeps calling itself can be stopped).
  */
 public final class RuleTasks {
 
@@ -30,7 +30,7 @@ public final class RuleTasks {
             if (!warnedFull) {
                 warnedFull = true;
                 plugin.getLogger().warning("More than " + MAX_WAITING + " rule delays are waiting (a rule calling "
-                        + "itself with a delay?): new ones are skipped until /mine reload");
+                        + "itself with a delay?): new ones are skipped until /tmines reload");
             }
             return;
         }

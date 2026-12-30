@@ -21,7 +21,7 @@ import java.util.Optional;
 /**
  * A mine's variants with their weights. Click opens one; shift-click changes its weight, Q deletes it. The emerald
  * adds an empty variant and opens it. Edits need {@code tyramines.set}, deleting
- * {@code tyramines.unset}; all can be undone with {@code /mine undo}.
+ * {@code tyramines.unset}; all can be undone with {@code /tmines undo}.
  */
 public final class VariantListMenu extends PagedMenu<String> {
 

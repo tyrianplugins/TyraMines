@@ -24,8 +24,8 @@ mine:
   full-inventory: "<red>Your inventory is full!"
   # The action bar when someone mines or builds in a mine with problems; the second one for players who can reload it
   suspended: "<red>This mine is closed right now."
-  suspended-admin: "<red>Mine <mine> has problems: <white>/mine reload <mine>"
-  # Holograms without their own text (/mine hologram). Placeholders: <mine.display-name>, <mine.next-reset>,
+  suspended-admin: "<red>Mine <mine> has problems: <white>/tmines reload <mine>"
+  # Holograms without their own text (/tmines hologram). Placeholders: <mine.display-name>, <mine.next-reset>,
   # <mine.remaining-percent>, <mine.remaining>, <mine.total>, <mine.players>, <var...> and PlaceholderAPI.
   hologram:
     - "<mine.display-name>"
@@ -64,7 +64,7 @@ error:
   no-nbt-permission: "<prefix> <red>Blocks with NBT ({...}) need the permission tyramines-admin.nbt."
   mine-not-found: "<prefix> <red>That mine doesn't exist."
   invalid-target: "<prefix> <gold><target> <red>isn't a valid target."
-  no-mines: "<prefix> <gray>There are no mines yet. Get the wand with <aqua>/mine wand<gray>, select an area, then type <aqua>/mine quick \\<mine><gray>."
+  no-mines: "<prefix> <gray>There are no mines yet. Get the wand with <aqua>/tmines wand<gray>, select an area, then type <aqua>/tmines quick \\<mine><gray>."
   no-pending-confirmation: "<prefix> <gray>You have nothing to confirm."
   command-failed: "<prefix> <red>Something went wrong for <gold><target><red>. Check the console."
 
@@ -72,18 +72,18 @@ command:
   help:
     header: "<bold><gradient:#55ffff:#55ff55>TyraMines</gradient></bold>"
     version-hover: "<gray>Version <green><version>"
-    entry: "<aqua>/mine <white><command> <dark_gray>▸ <gray><italic><description>"
+    entry: "<aqua>/tmines <white><command> <dark_gray>▸ <gray><italic><description>"
     entry-hover: "<dark_gray>Click to type it"
     footer: "<previous> <gray><page>/<pages> <next>"
     previous: "«"
     next: "»"
     page-hover: "<gray>Page <page>"
     no-access: "<gray>Running version <green><version><gray>."
-    unknown-command: "<prefix> <gold><command> <red>isn't a command. See <aqua>/mine help<red>."
+    unknown-command: "<prefix> <gold><command> <red>isn't a command. See <aqua>/tmines help<red>."
     command-description: "<gray><italic><description>"
     description: "Lists the commands, or shows how to use one."
     summary: "Lists the commands"
-    usage: "/mine help [page|command]"
+    usage: "/tmines help [page|command]"
 
   pages:
     footer: "<previous> <gray>Page <page> of <pages> <next>"
@@ -97,7 +97,7 @@ command:
     broken-hover: "<gray>Click to load <aqua><mine> <gray>again"
     description: "Lists all mines, how much is left of them, and which can't run."
     summary: "Lists all mines"
-    usage: "/mine list [page]"
+    usage: "/tmines list [page]"
 
   stats:
     header: "<prefix> <aqua><player> <gray>mined <green><blocks> <gray>blocks:"
@@ -106,7 +106,7 @@ command:
     unknown-player: "<prefix> <red>No player called <player> has played here."
     description: "Shows how many blocks a player mined, in total and per mine."
     summary: "A player's mined blocks"
-    usage: "/mine stats [player]"
+    usage: "/tmines stats [player]"
 
   top:
     header: "<bold><gradient:#55ffff:#55ff55>Top miners</gradient></bold>"
@@ -115,7 +115,7 @@ command:
     empty: "<prefix> <gray>Nobody has mined here yet."
     description: "Lists the players who mined the most blocks, everywhere or in one mine."
     summary: "Who mined the most"
-    usage: "/mine top [mine]"
+    usage: "/tmines top [mine]"
 
   version:
     header: "<bold><gradient:#55ffff:#55ff55>TyraMines</gradient></bold> <gray>versions"
@@ -123,7 +123,7 @@ command:
     copy: "<aqua><u><hover:show_text:'<gray>Copies these lines, to paste them into a bug report'>Click to copy</hover></u>"
     description: "Shows the versions of TyraMines, the server, WorldEdit and Java, for bug reports."
     summary: "Versions for bug reports"
-    usage: "/mine version"
+    usage: "/tmines version"
 
   reload:
     success: "<prefix> <green>Reloaded <aqua><count> <green><count:mine:mines> without problems."
@@ -142,7 +142,7 @@ command:
     mine-not-found: "<prefix> <red>There's no mine file <gold><mine>.yml<red>."
     description: "Reloads all mine files, or one mine."
     summary: "Reloads mine files"
-    usage: "/mine reload [mine]"
+    usage: "/tmines reload [mine]"
 
   var:
     set: "<prefix> <aqua><variable> <gray>is now <aqua><value><gray>."
@@ -162,50 +162,50 @@ command:
     not-a-number: "<prefix> <gold><variable> <red>is <gold><value><red>, not a number."
     description: "Sets, changes, removes or shows a variable."
     summary: "Changes variables"
-    usage: "/mine var set \\<variable> \\<value> [for \\<time>] [mine] [player] | add \\<variable> \\<amount> [mine] [player] | delete|get \\<variable> [mine] [player] | clear \\<variable> [mine]"
+    usage: "/tmines var set \\<variable> \\<value> [for \\<time>] [mine] [player] | add \\<variable> \\<amount> [mine] [player] | delete|get \\<variable> [mine] [player] | clear \\<variable> [mine]"
 
   item:
     list-header: "<bold><gradient:#55ffff:#55ff55>Items</gradient></bold> <dark_gray>(<gray><count><dark_gray>)"
     list-entry: "<aqua>@<name> <dark_gray>▸ <gray><item>"
-    list-empty: "<prefix> <gray>No saved items yet. Hold one and use <aqua>/mine item save \\<name><gray>."
+    list-empty: "<prefix> <gray>No saved items yet. Hold one and use <aqua>/tmines item save \\<name><gray>."
     saved: "<prefix> <green>Saved the item in your hand as <aqua>@<name><green>. Use it in mines as <gray>item: \"@<name>\"<green>."
     replaced: "<prefix> <green>Replaced <aqua>@<name> <green>with the item in your hand. Mines using it are updated."
     deleted: "<prefix> <gray>Deleted <aqua>@<name><gray>. Mines still using it will show a problem on reload."
     given: "<prefix> <gray>Gave <aqua><amount>x @<name> <gray>to <aqua><player><gray>."
-    not-found: "<prefix> <red>There's no saved item <gold>@<name><red>. See /mine item list."
+    not-found: "<prefix> <red>There's no saved item <gold>@<name><red>. See /tmines item list."
     invalid-name: "<prefix> <gold><name> <red>isn't a valid name. Use a-z, 0-9, - and _."
     empty-hand: "<prefix> <red>Hold the item you want to save."
     description: "Saves, gives and lists library items for drops and rewards."
     summary: "Saved items for drops"
-    usage: "/mine item save \\<name> | give \\<name> [players] [amount] | list [page] | delete \\<name>"
+    usage: "/tmines item save \\<name> | give \\<name> [players] [amount] | list [page] | delete \\<name>"
 
   confirm:
     header: "<prefix> <red>⚠ This will affect <gold><count> <red><count:mine:mines>!"
-    footer: "<prefix> <gold><click:run_command:'/mine confirm'>/mine confirm</click> <gray>to proceed."
+    footer: "<prefix> <gold><click:run_command:'/tmines confirm'>/tmines confirm</click> <gray>to proceed."
     description: "Confirms a pending action."
     summary: "Confirms an action"
-    usage: "/mine confirm"
+    usage: "/tmines confirm"
 
   undo:
     empty: "<prefix> <gray>You have nothing to undo."
     success: "<prefix> <green>Undid <gray><change> <dark_gray>(<aqua><count> <gray><count:mine:mines><dark_gray>)"
     description: "Undoes your last change."
     summary: "Undoes your last change"
-    usage: "/mine undo"
+    usage: "/tmines undo"
 
   redo:
     empty: "<prefix> <gray>You have nothing to redo."
     success: "<prefix> <green>Redid <gray><change> <dark_gray>(<aqua><count> <gray><count:mine:mines><dark_gray>)"
     description: "Redoes your last undone change."
     summary: "Redoes an undone change"
-    usage: "/mine redo"
+    usage: "/tmines redo"
 
   wand:
     name: "<green>Mine wand"
     lore:
       - "<yellow>Left click <gray>a block for one corner"
       - "<yellow>Right click <gray>a block for the other"
-    given: "<prefix> <gray>With the wand, <yellow>left click <gray>one corner and <yellow>right click <gray>the other. Then type <gold>/mine quick \\<mine><gray>."
+    given: "<prefix> <gray>With the wand, <yellow>left click <gray>one corner and <yellow>right click <gray>the other. Then type <gold>/tmines quick \\<mine><gray>."
     no-room: "<prefix> <red>Your inventory is full, so there's no room for the wand."
     first: "<prefix> <gray>First corner: <aqua><corner><gray>. Now <yellow>right click <gray>the other one."
     second: "<prefix> <gray>Second corner: <aqua><corner><gray>. Now <yellow>left click <gray>the other one."
@@ -213,19 +213,19 @@ command:
     cleared: "<prefix> <gray>Selection cleared."
     description: "Gives you the wand to select an area: left click one corner, right click the other. first and second set a corner where you stand."
     summary: "Gives you the selection wand"
-    usage: "/mine wand [first|second|clear]"
+    usage: "/tmines wand [first|second|clear]"
 
   quick:
-    success: "<prefix> <green><mine> is ready! <gray>(preset <aqua><preset><gray>) Change it with <gold>/mine gui <mine><gray>, or take it back with <gold>/mine undo<gray>."
+    success: "<prefix> <green><mine> is ready! <gray>(preset <aqua><preset><gray>) Change it with <gold>/tmines gui <mine><gray>, or take it back with <gold>/tmines undo<gray>."
     unknown-preset: "<prefix> <red>There is no preset <gold><preset><red>. Presets: <gold><presets>"
     presets-broken: "<prefix> <red>Can't use that preset, fix presets.yml: <gold><problems>"
     description: "Makes a finished mine from the area you selected: filled, resetting by itself and open in WorldGuard."
     summary: "Makes a finished mine"
-    usage: "/mine quick \\<mine> [preset]"
+    usage: "/tmines quick \\<mine> [preset]"
 
   create:
     mine-exists: "<prefix> <red>Mine <gold><mine> <red>already exists."
-    incomplete-region: "<prefix> <red>Select an area first. <click:run_command:'/mine wand'><hover:show_text:'<gray>Get the selection wand'><gold><u>Get the wand</u></hover></click>"
+    incomplete-region: "<prefix> <red>Select an area first. <click:run_command:'/tmines wand'><hover:show_text:'<gray>Get the selection wand'><gold><u>Get the wand</u></hover></click>"
     schematic-needs-worldedit: "<prefix> <red>Schematics and clipboards work only with WorldEdit installed."
     unsupported-selection: "<prefix> <red>This kind of selection isn't supported. Use cuboid, poly2d, ellipsoid, sphere, cylinder or convex."
     invalid-name: "<prefix> <red>Invalid name. Use letters, numbers, - and _."
@@ -235,16 +235,16 @@ command:
     clipboard-transform: "<prefix> <red>Your clipboard is flipped or turned by an angle that isn't a multiple of 90. Copy it again."
     clipboard-save-failed: "<prefix> <red>Couldn't save your clipboard as a schematic. The console has details."
     clipboard-saved: "<prefix> <gray>Saved your clipboard as <aqua>schematics/<file><gray>, placed where <gold>//paste <gray>would put it."
-    success: "<prefix> <gray>Mine <aqua><mine> <gray>created. Add blocks with <gold>/mine set <mine> \\<block> \\<weight><gray>."
+    success: "<prefix> <gray>Mine <aqua><mine> <gray>created. Add blocks with <gold>/tmines set <mine> \\<block> \\<weight><gray>."
     description: "Creates a mine from your selection, your clipboard or a schematic."
     summary: "Creates a mine"
-    usage: "/mine create \\<mine> [clipboard|schematic]"
+    usage: "/tmines create \\<mine> [clipboard|schematic]"
 
   delete:
-    success: "<prefix> <gray>Mine <aqua><mine> <gray>has been deleted. <dark_gray>(/mine undo)"
+    success: "<prefix> <gray>Mine <aqua><mine> <gray>has been deleted. <dark_gray>(/tmines undo)"
     description: "Deletes a mine."
     summary: "Deletes a mine"
-    usage: "/mine delete \\<mine>"
+    usage: "/tmines delete \\<mine>"
 
   rename:
     success: "<prefix> <gray>Mine <aqua><mine> <gray>has been renamed to <green><new-name><gray>."
@@ -252,13 +252,13 @@ command:
     variant-exists: "<prefix> <red>There is already a variant <gold><variant><red>."
     description: "Renames a mine or one of its variants."
     summary: "Renames a mine or variant"
-    usage: "/mine rename \\<mine[:variant]> \\<new-name>"
+    usage: "/tmines rename \\<mine[:variant]> \\<new-name>"
 
   displayname:
     success: "<prefix> <gray>Display name of <aqua><mine> <gray>set to <reset><display-name><gray>."
     description: "Sets the display name of a mine."
     summary: "Sets the display name"
-    usage: "/mine displayname \\<mine> \\<display name>"
+    usage: "/tmines displayname \\<mine> \\<display name>"
 
   info:
     header: "<display-name> <dark_gray>(<gray><mine><dark_gray>)"
@@ -266,7 +266,7 @@ command:
     region-hover: "<gray>Click to teleport to <aqua><region>"
     region-here: " <green>◀ you're here"
     here-header: "<bold><gradient:#55ffff:#55ff55>Mines here</gradient></bold>"
-    not-in-mine: "<prefix> <gray>You're not in a mine. Use <aqua>/mine info \\<mine><gray>, or <aqua>/mine list <gray>to see all mines."
+    not-in-mine: "<prefix> <gray>You're not in a mine. Use <aqua>/tmines info \\<mine><gray>, or <aqua>/tmines list <gray>to see all mines."
     variant: "<gray>Variant <aqua><variant> <gray>(weight <weight>, steps <steps>)"
     step: "<dark_gray>  - <gray>fill <aqua><region><gray>: <content>"
     reset: "<gray>Resets: <conditions>"
@@ -287,7 +287,7 @@ command:
       schematic: "schematic"
     description: "Shows a mine's regions, variants and state. Without a mine, the one you're in."
     summary: "Shows a mine's details"
-    usage: "/mine info [mine]"
+    usage: "/tmines info [mine]"
 
   reset:
     success: "<prefix> <aqua><mine> <gray>has been reset."
@@ -296,16 +296,16 @@ command:
     failed: "<prefix> <gold><mine> <red>can't be reset: <gray><reason>"
     description: "Resets a mine. With a variant it fills that one, and the variant rolled for the next reset still comes after."
     summary: "Resets a mine"
-    usage: "/mine reset \\<mine[:variant]>"
+    usage: "/tmines reset \\<mine[:variant]>"
 
   set:
     invalid-block: "<prefix> <red>Invalid block: <gray><block>"
-    pattern-step: "<prefix> <red><target> uses a pattern, change it with <gold>/mine pattern<red>."
+    pattern-step: "<prefix> <red><target> uses a pattern, change it with <gold>/tmines pattern<red>."
     no-step: "<prefix> <red>No matching step in <gold><target><red>."
     success: "<prefix> <gray>Set <aqua><block> <gray>to weight <green><weight> <gray>in <gold><target><gray>. Total weight: <green><total>"
     description: "Adds a block to a mine or changes its weight."
     summary: "Adds a block or its weight"
-    usage: "/mine set \\<mine[:variant[:region]]> \\<block> [weight]"
+    usage: "/tmines set \\<mine[:variant[:region]]> \\<block> [weight]"
 
   unset:
     not-found: "<prefix> <gold><block> <red>isn't in <gold><target><red>."
@@ -314,7 +314,7 @@ command:
     empty: "<prefix> <gold><target> <red>has no blocks to remove."
     description: "Removes a block from a mine, wherever it is in it, or every block with *. Name a variant or region to only look there."
     summary: "Removes a block"
-    usage: "/mine unset \\<mine[:variant[:region]]> \\<block|*>"
+    usage: "/tmines unset \\<mine[:variant[:region]]> \\<block|*>"
 
   region:
     added: "<prefix> <gray>Added region <aqua><region> <gray>(<type>) to <aqua><mine><gray>. Use it in a new step."
@@ -325,14 +325,14 @@ command:
     in-use: "<prefix> <red>Region <gold><region> <red>is still used by: <gray><variants>"
     cut: "<prefix> <gray>Region <aqua><region> <gray>of <aqua><mine> <gray>now goes from y <aqua><from> <gray>to <aqua><to><gray>."
     uncut: "<prefix> <gray>Region <aqua><region> <gray>of <aqua><mine> <gray>is whole again."
-    cut-not-sphere: "<prefix> <red>Only sphere regions can be cut. <gray>For other shapes, select the height you want and use /mine redefine."
+    cut-not-sphere: "<prefix> <red>Only sphere regions can be cut. <gray>For other shapes, select the height you want and use /tmines redefine."
     cut-everything: "<prefix> <red>That would cut away all of <gold><region><red>: it goes from y <from> to <to>."
     description: "Adds, removes, renames or cuts regions of a mine."
     summary: "Edits a mine's regions"
-    usage: "/mine region add \\<mine> \\<name> [clipboard|schematic] | remove \\<mine:region> | rename \\<mine:region> \\<new-name> | cut \\<mine:region> below|above \\<y|here> | cut \\<mine:region> none"
+    usage: "/tmines region add \\<mine> \\<name> [clipboard|schematic] | remove \\<mine:region> | rename \\<mine:region> \\<new-name> | cut \\<mine:region> below|above \\<y|here> | cut \\<mine:region> none"
 
   variant:
-    added: "<prefix> <gray>Added variant <aqua><variant> <gray>to <aqua><mine><gray>. Fill it with <aqua>/mine set <mine>:<variant> \\<block><gray>."
+    added: "<prefix> <gray>Added variant <aqua><variant> <gray>to <aqua><mine><gray>. Fill it with <aqua>/tmines set <mine>:<variant> \\<block><gray>."
     copied: "<prefix> <gray>Added variant <aqua><variant> <gray>to <aqua><mine><gray>, a copy of <aqua><copy-of><gray>."
     not-found: "<prefix> <gold><mine> <red>has no variant <gold><variant><red>."
     last: "<prefix> <red>The last variant of <gold><mine> <red>can't be removed."
@@ -340,7 +340,7 @@ command:
     weight: "<prefix> <gold><target> <gray>now has the weight <aqua><weight><gray>."
     description: "Adds, removes, renames or weighs the variants of a mine."
     summary: "Edits a mine's variants"
-    usage: "/mine variant add \\<mine> \\<name> [copy-of] | remove \\<mine:variant> | rename \\<mine:variant> \\<new-name> | weight \\<mine[:variant]> \\<weight>"
+    usage: "/tmines variant add \\<mine> \\<name> [copy-of] | remove \\<mine:variant> | rename \\<mine:variant> \\<new-name> | weight \\<mine[:variant]> \\<weight>"
 
   pattern:
     success: "<prefix> <gold><target> <gray>now fills with <aqua><pattern><gray>."
@@ -348,24 +348,24 @@ command:
     invalid: "<prefix> <gold><pattern> <red>isn't a valid pattern: <gray><reason>"
     description: "Fills a step with a WorldEdit pattern instead of blocks."
     summary: "Fills with a pattern"
-    usage: "/mine pattern \\<mine[:variant[:region]]> \\<pattern>"
+    usage: "/tmines pattern \\<mine[:variant[:region]]> \\<pattern>"
 
   redefine:
     success: "<prefix> <gray>Region <aqua><region> <gray>now uses your selection."
     description: "Sets a region to the area you selected."
     summary: "Moves a region"
-    usage: "/mine redefine \\<mine[:region]>"
+    usage: "/tmines redefine \\<mine[:region]>"
 
   copy:
     success: "<prefix> <gray>Copied <aqua><mine> <gray>to <aqua><copy><gray>. It's being filled now."
     failed: "<prefix> <red>Can't copy <gold><mine><red>: <gray><reason>"
-    schematic: "<prefix> <red>The first region of <gold><mine> <red>is a schematic: stand where it should go and use <gold>/mine copy <mine> \\<name> here<red>."
+    schematic: "<prefix> <red>The first region of <gold><mine> <red>is a schematic: stand where it should go and use <gold>/tmines copy <mine> \\<name> here<red>."
     description: "Makes a new mine as a copy of another, at your selection or where you stand."
     summary: "Copies a mine"
-    usage: "/mine copy \\<mine> \\<new-name> [here]"
+    usage: "/tmines copy \\<mine> \\<new-name> [here]"
 
   hologram:
-    added: "<prefix> <gray>Added a hologram to <aqua><mine><gray>. Change it with <aqua>/mine hologram edit <mine><gray>."
+    added: "<prefix> <gray>Added a hologram to <aqua><mine><gray>. Change it with <aqua>/tmines hologram edit <mine><gray>."
     removed: "<prefix> <gray>Removed the hologram of <aqua><mine><gray>."
     moved: "<prefix> <gray>Moved the hologram of <aqua><mine> <gray>to your eye height."
     none-near: "<prefix> <red>No hologram of <gold><mine> <red>within <distance> blocks."
@@ -378,7 +378,7 @@ command:
     click-hint: "<gray>Sneak + right click to change this hologram"
     description: "Adds floating text with a mine's reset time and blocks left."
     summary: "Floating text at a mine"
-    usage: "/mine hologram add \\<mine> [preset] | edit|move|remove \\<mine> [number] | preset \\<mine> \\<preset|none> | text \\<mine> \\<line 1>|\\<line 2>|... | text \\<mine> default"
+    usage: "/tmines hologram add \\<mine> [preset] | edit|move|remove \\<mine> [number] | preset \\<mine> \\<preset|none> | text \\<mine> \\<line 1>|\\<line 2>|... | text \\<mine> default"
 
   select:
     success: "<prefix> <gray>Selected region <aqua><region> <gray>of <aqua><mine><gray>."
@@ -387,7 +387,7 @@ command:
     failed: "<prefix> <red>Can't select <gold><mine><red>: <gray><reason>"
     description: "Selects a mine's region, to change it or build around it."
     summary: "Selects a region"
-    usage: "/mine select \\<mine[:region]>"
+    usage: "/tmines select \\<mine[:region]>"
 
   show:
     shown: "<prefix> <gray>Showing the outline of <aqua><target> <gray>for <aqua><seconds> <gray>seconds. Run it again to hide it."
@@ -395,7 +395,7 @@ command:
     failed: "<prefix> <red>Can't show <gold><mine><red>: <gray><reason>"
     description: "Shows the outline of a mine's regions with particles."
     summary: "Shows a mine's outline"
-    usage: "/mine show \\<mine[:region]>"
+    usage: "/tmines show \\<mine[:region]>"
 
   timer:
     invalid-time: "<prefix> <gold><time> <red>isn't a time. Use e.g. 30s, 10m or 1h30m."
@@ -403,7 +403,7 @@ command:
     disabled: "<prefix> <aqua><mine> <gray>no longer resets on a timer."
     description: "Sets how often a mine resets."
     summary: "Sets the reset timer"
-    usage: "/mine timer \\<mine> \\<time like 7m30s|off>"
+    usage: "/tmines timer \\<mine> \\<time like 7m30s|off>"
 
   remaining:
     success: "<prefix> <aqua><mine> <gray>now resets once <green><amount> <gray>or fewer blocks are left."
@@ -411,7 +411,7 @@ command:
     disabled: "<prefix> <aqua><mine> <gray>no longer resets by blocks left."
     description: "Resets a mine when few blocks are left (a percent or a number, 0 = fully mined)."
     summary: "Resets when nearly mined"
-    usage: "/mine remaining \\<mine> \\<25%|100|off>"
+    usage: "/tmines remaining \\<mine> \\<25%|100|off>"
 
   worldguard:
     created: "<prefix> <gray>Created the WorldGuard region <aqua><regions> <gray>for <aqua><mine><gray>: players can mine it now. Change it with /rg flag."
@@ -422,7 +422,7 @@ command:
     not-installed: "<prefix> <red>WorldGuard isn't installed."
     description: "Creates a WorldGuard region for a mine, so players can mine it."
     summary: "Makes a WorldGuard region"
-    usage: "/mine worldguard \\<mine> [remove]"
+    usage: "/tmines worldguard \\<mine> [remove]"
 
   teleport:
     success: "<prefix> <gray>Teleported to <aqua><mine><gray>."
@@ -430,12 +430,12 @@ command:
     failed: "<prefix> <gold><mine> <red>can't be reached: <gray><reason>"
     description: "Teleports you or other players to the top of a mine, or of one of its regions."
     summary: "Teleports to a mine"
-    usage: "/mine teleport \\<mine[:region]> [players]"
+    usage: "/tmines teleport \\<mine[:region]> [players]"
 
   gui:
     description: "Opens the mine menus, where you left them."
     summary: "Opens the mine menu"
-    usage: "/mine gui [mine]"
+    usage: "/tmines gui [mine]"
 
 gui:
   back:
@@ -525,7 +525,7 @@ gui:
     invalid-times: "<prefix> <gold><input> <red>aren't times. Use e.g. 60s, 20s, 5s."
     variant-name: "<prefix> <gray>The new variant's name? Letters, numbers, - and _ only."
     variant-rename: "<prefix> <gray>The new name of <aqua><variant><gray>? Letters, numbers, - and _ only."
-    block: "<prefix> <gray>What should <aqua><block> <gray>become? Typed like for /mine set, for example <aqua>redstone_ore[lit=true]<gray>. Its weight, drops and rules stay."
+    block: "<prefix> <gray>What should <aqua><block> <gray>become? Typed like for /tmines set, for example <aqua>redstone_ore[lit=true]<gray>. Its weight, drops and rules stay."
     break-denied: "<prefix> <gray>The message for players who can't mine here? Colors like <aqua>&c <gray>work, <aqua>none <gray>sends nothing."
     region-name: "<prefix> <gray>The new region's name? Letters, numbers, - and _ only."
     amount: "<prefix> <gray>How many should drop? For example <aqua>2 <gray>or <aqua>1-3<gray>."
@@ -597,14 +597,14 @@ gui:
         - "<dark_gray><mine>"
         - ""
         - "<red>Suspended: <problems> <problems:problem:problems>"
-        - "<gray>See /mine info <mine> or /mine reload"
+        - "<gray>See /tmines info <mine> or /tmines reload"
         - ""
         - "<yellow>Click <gray>to open"
     mine-broken:
       name: "<red>✖ <mine>.yml"
       lore:
         - "<red>The file has errors and isn't loaded."
-        - "<gray>See /mine reload <mine>"
+        - "<gray>See /tmines reload <mine>"
 
     mine-add:
       name: "<green>New mine"
@@ -713,7 +713,7 @@ gui:
       lore: ["<gray>To the top of the mine"]
     delete:
       name: "<dark_red><bold>Delete <mine>"
-      lore: ["<gray>Can be undone with /mine undo"]
+      lore: ["<gray>Can be undone with /tmines undo"]
     running:
       name: "<green>Mine is running"
       lore:
@@ -724,7 +724,7 @@ gui:
       lore:
         - "<red><problems> <problems:problem:problems> in the mine file."
         - "<gray>It doesn't reset and can't be mined until"
-        - "<gray>they're fixed: see /mine info <mine>"
+        - "<gray>they're fixed: see /tmines info <mine>"
 
   reset-conditions:
     title: "<dark_gray>When <mine> resets"
@@ -1222,7 +1222,7 @@ gui:
       name: "<red>Remove this hologram"
       lore:
         - "<yellow>Shift click <gray>to remove it"
-        - "<dark_gray>(/mine undo brings it back)"
+        - "<dark_gray>(/tmines undo brings it back)"
     help:
       name: "<aqua>Holograms"
       lore:
@@ -1302,7 +1302,7 @@ gui:
   variants:
     title: "<dark_gray>Variants of <mine>"
     exists: "<prefix> <red>The mine already has a variant <gold><variant><red>."
-    last: "<prefix> <gray>A mine needs a variant, so its last one's steps were removed instead. <dark_gray>(/mine undo)"
+    last: "<prefix> <gray>A mine needs a variant, so its last one's steps were removed instead. <dark_gray>(/tmines undo)"
     variant:
       name: "<aqua><variant>"
       lore:
@@ -1423,7 +1423,7 @@ gui:
         - "<gray>Run for blocks this step placed."
         - ""
         - "<yellow>Click <gray>to edit"
-    pattern-dropped: "<prefix> <gray>The pattern isn't just blocks with percents, so the block list starts empty. <dark_gray>(/mine undo)"
+    pattern-dropped: "<prefix> <gray>The pattern isn't just blocks with percents, so the block list starts empty. <dark_gray>(/tmines undo)"
     pattern:
       name: "<gold>Pattern: <yellow><pattern>"
       lore:
@@ -1527,8 +1527,8 @@ gui:
       lore:
         - "<gray>Make a new region from your"
         - "<gray>selection or clipboard and use it."
-    select-new: "<prefix> <gray>Select the area of <aqua><region> <gray>(<gold>/mine wand<gray>), then click <confirm><gray>. Or stand where your clipboard should be pasted and click <clipboard><gray>. <back>"
-    select-redefine: "<prefix> <gray>Select the new area of <aqua><region> <gray>(<gold>/mine wand<gray>), then click <confirm> <gray>or <back><gray>."
+    select-new: "<prefix> <gray>Select the area of <aqua><region> <gray>(<gold>/tmines wand<gray>), then click <confirm><gray>. Or stand where your clipboard should be pasted and click <clipboard><gray>. <back>"
+    select-redefine: "<prefix> <gray>Select the new area of <aqua><region> <gray>(<gold>/tmines wand<gray>), then click <confirm> <gray>or <back><gray>."
     select-move: "<prefix> <gray>Go to where <aqua><region> <gray>should be pasted, then click <confirm> <gray>or <back><gray>."
 
   blocks:
@@ -1566,7 +1566,7 @@ gui:
         - "<gray>blocks already in the list."
         - "<gray>Heads keep their skin, chests their items."
         - "<gray>Right click a block to change its states"
-        - "<gray>or NBT, or add it with /mine set."
+        - "<gray>or NBT, or add it with /tmines set."
         - ""
         - "<gray>Total weight: <yellow><total>"
     look-at-button:
@@ -1777,7 +1777,7 @@ gui:
     delete:
       name: "<red>Remove this drop"
       lore:
-        - "<yellow>Click <gray>to remove it <dark_gray>(/mine undo)"
+        - "<yellow>Click <gray>to remove it <dark_gray>(/tmines undo)"
     pity-weighted: "<prefix> <red>Pity only works when the items roll each on their own, not with a weighted pick."
     owner:
       name: "<gold>Only for the miner: <yellow><owner>"
@@ -1984,7 +1984,7 @@ gui:
     last-action: "<prefix> <red>A rule needs an action. Delete the whole rule instead."
     delete:
       name: "<red>Delete this rule"
-      lore: ["<gray>Can be undone with /mine undo"]
+      lore: ["<gray>Can be undone with /tmines undo"]
     actions:
       name: "<gold>Actions: <yellow><count>"
       lore:
@@ -2088,7 +2088,7 @@ gui:
     title: "<dark_gray>Are you sure?"
     delete:
       name: "<green><bold>Confirm"
-      lore: ["<red>Deletes <mine> <gray>(/mine undo brings it back)"]
+      lore: ["<red>Deletes <mine> <gray>(/tmines undo brings it back)"]
 
 custom:
   example: "<gold>A text of your own, used in mine files as \\<lang:custom.example>"

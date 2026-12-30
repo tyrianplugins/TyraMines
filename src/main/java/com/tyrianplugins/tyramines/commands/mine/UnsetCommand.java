@@ -18,7 +18,7 @@ import java.util.Locale;
 import java.util.TreeSet;
 
 /**
- * {@code /mine unset <mine[:variant[:region]]> <block|*>}: removes a block from block lists, or every block with
+ * {@code /tmines unset <mine[:variant[:region]]> <block|*>}: removes a block from block lists, or every block with
  * {@code *}. Without a variant it looks in every variant, without a region in every step.
  */
 public class UnsetCommand extends SubCommand {

@@ -24,7 +24,7 @@ import java.util.logging.Logger;
 import java.util.regex.Pattern;
 
 /**
- * Named items in {@code items.yml}, saved from a player's hand ({@code /mine item save}) and used anywhere an item is
+ * Named items in {@code items.yml}, saved from a player's hand ({@code /tmines item save}) and used anywhere an item is
  * expected as {@code @name}. Saved items use Paper's item serialization (with the data version, so Minecraft upgrades
  * them on updates); hand-written entries in {@code /give} syntax work too. Main thread only.
  */
@@ -106,7 +106,7 @@ public final class ItemLibrary {
                     problems.add(path + ".item: isn't a valid item (" + e.getMessage() + ")");
                 }
             } else {
-                problems.add(path + ".item: is required (save one with /mine item save " + name + ")");
+                problems.add(path + ".item: is required (save one with /tmines item save " + name + ")");
             }
         }
         problems.forEach(logger::warning);
@@ -156,8 +156,8 @@ public final class ItemLibrary {
             ItemStack item = parsed.get(name);
             if (item == null) {
                 throw new IllegalArgumentException(entries.containsKey(name)
-                        ? "library item '" + name + "' is broken, see /mine reload"
-                        : "no library item '" + name + "'" + (entries.isEmpty() ? " (save one with /mine item save)"
+                        ? "library item '" + name + "' is broken, see /tmines reload"
+                        : "no library item '" + name + "'" + (entries.isEmpty() ? " (save one with /tmines item save)"
                         : " (items: " + String.join(", ", entries.keySet()) + ")"));
             }
             ItemStack copy = item.clone();
@@ -236,7 +236,7 @@ public final class ItemLibrary {
     private void write() throws IOException {
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.options().setHeader(List.of(
-                "Items saved with /mine item save <name>. Use them in mine files as \"@name\", e.g. item: \"@rare_pickaxe\".",
+                "Items saved with /tmines item save <name>. Use them in mine files as \"@name\", e.g. item: \"@rare_pickaxe\".",
                 "To change an item, hold the new version and save it again under the same name."));
         yaml.set("format-version", 1);
         entries.forEach((name, entry) -> yaml.set("items." + name + ".item",

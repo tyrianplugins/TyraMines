@@ -38,7 +38,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * The selection wand ({@code /mine wand}): left click one corner, right click the other. The box shows its outline
+ * The selection wand ({@code /tmines wand}): left click one corner, right click the other. The box shows its outline
  * while the wand is in hand. With WorldEdit its selections work too; whichever the player made last counts.
  */
 public final class Selections implements Listener {

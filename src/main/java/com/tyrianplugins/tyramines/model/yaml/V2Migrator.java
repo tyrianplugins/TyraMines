@@ -97,7 +97,7 @@ public final class V2Migrator {
         if (region == null)
             throw new MineFormatException(name + ".yml", List.of(
                     "this CataMines 2 mine has no region (or one that can't be read), so it can't be converted. Delete the file and create the "
-                            + "mine again with /mine create"));
+                            + "mine again with /tmines create"));
 
         // ---- Composition ----
         Map<String, BlockEntry> blocks = new LinkedHashMap<>();
@@ -119,7 +119,7 @@ public final class V2Migrator {
             }
         }
         if (blocks.isEmpty())
-            notes.add("it had no blocks; add some with /mine set " + name + " <block> <weight>");
+            notes.add("it had no blocks; add some with /tmines set " + name + " <block> <weight>");
         // CataMines 2 told blocks apart by their states: keep that where a block type is in the list more than once
         Map<String, Long> perType = blocks.keySet().stream().collect(Collectors.groupingBy(
                 V2Migrator::typeOf, Collectors.counting()));
@@ -144,7 +144,7 @@ public final class V2Migrator {
             } else if (percentage <= 0) {
                 remaining = BlocksLeft.blocks(0); // "when empty"
             } else {
-                notes.add("its reset percentage " + percentage + "% isn't possible anymore; set one with /mine "
+                notes.add("its reset percentage " + percentage + "% isn't possible anymore; set one with /tmines "
                         + "remaining");
             }
         }
@@ -158,7 +158,7 @@ public final class V2Migrator {
         // ---- Settings ----
         MineSettings settings = settings(mine, percentage, worlds, notes);
         if (mine.get("teleportLocation") instanceof Map<?, ?>)
-            notes.add("its own teleport location wasn't taken over: /mine teleport goes to the top of the mine");
+            notes.add("its own teleport location wasn't taken over: /tmines teleport goes to the top of the mine");
 
         String displayName = mine.get("name") instanceof String s && !s.isBlank() ? s : name;
         MineDefinition definition = new MineDefinition(name, displayName, Map.of(MAIN, region), Map.of(MAIN, variant),
@@ -220,7 +220,7 @@ public final class V2Migrator {
                 }
                 if (type.equals("POLYHEDRAL"))
                     notes.add("its polyhedral region is a convex region now (the smallest shape around all its "
-                            + "corners); check it with /mine show");
+                            + "corners); check it with /tmines show");
                 yield points.size() < 4 ? null : new RegionDefinition.Convex(world, points);
             }
             default -> {

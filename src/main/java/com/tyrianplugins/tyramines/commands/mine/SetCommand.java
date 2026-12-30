@@ -23,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * {@code /mine set <mine[:variant[:region]]> <block> [weight]}: adds a block to a block list, or changes the weight
+ * {@code /tmines set <mine[:variant[:region]]> <block> [weight]}: adds a block to a block list, or changes the weight
  * of a block already in it. Weights are relative: 2 and 1 make the first block twice as common.
  */
 public class SetCommand extends SubCommand {

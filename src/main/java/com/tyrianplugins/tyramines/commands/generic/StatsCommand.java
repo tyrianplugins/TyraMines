@@ -18,7 +18,7 @@ import org.bukkit.entity.Player;
 import java.util.Locale;
 import java.util.Map;
 
-/** {@code /mine stats [player]}: how many blocks a player mined, in total and per mine. */
+/** {@code /tmines stats [player]}: how many blocks a player mined, in total and per mine. */
 public class StatsCommand extends SubCommand {
 
     public StatsCommand(TyraMines plugin) {

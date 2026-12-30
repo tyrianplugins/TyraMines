@@ -16,7 +16,7 @@ import java.util.Optional;
 
 /**
  * When a mine resets: the timer and the blocks left. Left click types a value, right click turns it off,
- * shift click steps it up or down. Runs {@code /mine timer} and {@code /mine remaining}.
+ * shift click steps it up or down. Runs {@code /tmines timer} and {@code /tmines remaining}.
  */
 public final class ResetConditionsMenu extends Menu {
 

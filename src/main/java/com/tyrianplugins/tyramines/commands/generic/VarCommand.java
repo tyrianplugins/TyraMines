@@ -33,12 +33,12 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * {@code /mine var set|add|delete|get|clear <variable> ...}: the variables rules use, for the console, other plugins or a
+ * {@code /tmines var set|add|delete|get|clear <variable> ...}: the variables rules use, for the console, other plugins or a
  * store. Last come the mine and/or player the value belongs to, as its scope needs:
  * <ul>
- *   <li>{@code /mine var set global.booster 1 for 1h}</li>
- *   <li>{@code /mine var set player.booster 0.5 for 30m Steve}</li>
- *   <li>{@code /mine var add mine.player.tokens 5 gold Steve}</li>
+ *   <li>{@code /tmines var set global.booster 1 for 1h}</li>
+ *   <li>{@code /tmines var set player.booster 0.5 for 30m Steve}</li>
+ *   <li>{@code /tmines var add mine.player.tokens 5 gold Steve}</li>
  * </ul>
  * Values are single words (numbers, names), so a value set here can't add arguments to a rule's command.
  */

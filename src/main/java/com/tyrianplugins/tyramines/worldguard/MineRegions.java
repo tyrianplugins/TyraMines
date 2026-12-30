@@ -33,7 +33,7 @@ import java.util.logging.Level;
 
 /**
  * WorldGuard regions for mines, one per mine region, named {@code tyramines_<mine>_<region>}. They're only made on
- * request ({@code /mine worldguard}); once a mine has them, they follow the mine: a changed shape, a rename, a new
+ * request ({@code /tmines worldguard}); once a mine has them, they follow the mine: a changed shape, a rename, a new
  * region and deleting the mine. Their flags, members and priority stay as admins set them.
  * Only use when WorldGuard is installed.
  */
@@ -154,7 +154,7 @@ public final class MineRegions implements MineRegistry.ChangeListener {
             ProtectedRegion shaped = shape(id, region.region());
             ProtectedRegion previous = old.get(oldId);
             if (previous == null)
-                previous = manager.getRegion(id); // made by hand under this name, or by /mine worldguard before
+                previous = manager.getRegion(id); // made by hand under this name, or by /tmines worldguard before
             if (previous != null) {
                 shaped.copyFrom(previous);
                 updated.add(id);

@@ -10,7 +10,7 @@ import com.tyrianplugins.tyramines.command.target.CommandTarget;
 import com.tyrianplugins.tyramines.lang.Message;
 import com.tyrianplugins.tyramines.lang.Lang;
 
-/** {@code /mine displayname <mine> <display name...>} */
+/** {@code /tmines displayname <mine> <display name...>} */
 public class DisplayNameCommand extends SubCommand {
 
     public DisplayNameCommand(TyraMines plugin) {

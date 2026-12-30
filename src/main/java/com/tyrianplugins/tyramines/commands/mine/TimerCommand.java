@@ -22,8 +22,8 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * {@code /mine timer <mine> <time>} with a time like {@code 90}, {@code 30s}, {@code 7m30s} or {@code 1h}
- * (a plain number is seconds), {@code /mine timer <mine> <amount> <unit>}, or {@code /mine timer <mine> off}.
+ * {@code /tmines timer <mine> <time>} with a time like {@code 90}, {@code 30s}, {@code 7m30s} or {@code 1h}
+ * (a plain number is seconds), {@code /tmines timer <mine> <amount> <unit>}, or {@code /tmines timer <mine> off}.
  */
 public class TimerCommand extends SubCommand {
 

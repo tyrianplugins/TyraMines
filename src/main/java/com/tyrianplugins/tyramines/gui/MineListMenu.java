@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/** {@code /mine gui}: every mine, with blocks left and the next reset; broken mine files at the end. */
+/** {@code /tmines gui}: every mine, with blocks left and the next reset; broken mine files at the end. */
 public final class MineListMenu extends PagedMenu<String> {
 
     public MineListMenu(TyraMines plugin, Player player) {
@@ -43,7 +43,7 @@ public final class MineListMenu extends PagedMenu<String> {
             String how = type.isRightClick() ? "create" : "quick";
             if (!hasSelection()) {
                 player.closeInventory();
-                command("wand", "", "wand"); // tells how to select; back here with /mine gui
+                command("wand", "", "wand"); // tells how to select; back here with /tmines gui
                 return;
             }
             askThen(Message.GUI_PROMPT_NEW_MINE, name -> {

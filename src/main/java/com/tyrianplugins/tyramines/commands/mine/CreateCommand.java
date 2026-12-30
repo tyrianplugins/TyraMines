@@ -29,7 +29,7 @@ import java.util.Map;
 import java.util.logging.Level;
 
 /**
- * {@code /mine create <mine> [schematic]}: a new mine with one region ({@code main}, from the player's
+ * {@code /tmines create <mine> [schematic]}: a new mine with one region ({@code main}, from the player's
  * selection or a schematic pasted at their position) and one variant filling it with an empty block list.
  */
 public class CreateCommand extends SubCommand {

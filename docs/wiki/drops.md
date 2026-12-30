@@ -172,7 +172,7 @@ drops:
 ```
 
 `amount: 3` rolls a table three times, and `if:` works on a table too. Tables can use other tables. A change to the
-file needs `/mine reload`. The keys from the example go into every mine with:
+file needs `/tmines reload`. The keys from the example go into every mine with:
 
 ```yaml
 mine-defaults:
@@ -280,7 +280,7 @@ cm var set global.booster 1 for 1h               # double drops for everyone, fo
 cm var set player.booster 0.5 for 30m Steve      # 50% more for Steve, for 30 minutes
 ```
 
-The time keeps running through restarts. `/mine var get global.booster` shows how long is left, and
+The time keeps running through restarts. `/tmines var get global.booster` shows how long is left, and
 `<var.global.booster>` works in messages, so a rule or a scoreboard can show it. Other plugins' boosters work through
 their PlaceholderAPI placeholders, like `drop-multiplier: "%myboosters_multiplier%"`.
 
@@ -289,7 +289,7 @@ The multiplier can be anything from 0 to 100. Fractions are a chance for one mor
 ## Item library
 
 Items with names, lore, enchantments or custom data don't need to be written out. Hold the item and run
-`/mine item save <name>`. It's saved in `plugins/TyraMines/items.yml` and keeps working after Minecraft updates. Use
+`/tmines item save <name>`. It's saved in `plugins/TyraMines/items.yml` and keeps working after Minecraft updates. Use
 it anywhere an item goes as `@name`:
 
 ```yaml
@@ -301,10 +301,10 @@ on-break:
 
 | Command | |
 |---|---|
-| `/mine item save <name>` | Saves the item in your hand (or replaces a saved one). |
-| `/mine item give <name> [player] [amount]` | Gives a saved item. |
-| `/mine item list` | Lists the saved items. |
-| `/mine item delete <name>` | Deletes a saved item. |
+| `/tmines item save <name>` | Saves the item in your hand (or replaces a saved one). |
+| `/tmines item give <name> [player] [amount]` | Gives a saved item. |
+| `/tmines item list` | Lists the saved items. |
+| `/tmines item delete <name>` | Deletes a saved item. |
 
 Items with a name, lore or enchantments that you add to drops in the menus are saved to the library automatically.
-After editing `items.yml` by hand, run `/mine reload`.
+After editing `items.yml` by hand, run `/tmines reload`.

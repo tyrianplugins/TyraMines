@@ -73,7 +73,7 @@ class MineRegistryTest {
         assertEquals(List.of("broken.yml"), List.copyOf(result.failed().keySet()));
         assertTrue(registry.get("good").isPresent());
         assertTrue(registry.get("broken").isEmpty());
-        // Not in use, but its name stays taken so its file can't be overwritten by /mine create
+        // Not in use, but its name stays taken so its file can't be overwritten by /tmines create
         assertTrue(registry.contains("broken"));
         assertEquals(List.of("broken"), List.copyOf(registry.broken().keySet()));
         assertEquals(List.of("broken", "good"), registry.fileNames());

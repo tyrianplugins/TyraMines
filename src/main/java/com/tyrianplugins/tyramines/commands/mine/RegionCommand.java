@@ -22,9 +22,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * {@code /mine region add <mine> <name> [schematic]}: a new region from your selection (or a schematic placed
- * where you stand). {@code /mine region remove <mine:region>}: removes a region no step uses.
- * {@code /mine region cut <mine:region> below|above <y|here>}: cuts a sphere region, like a dome on the ground.
+ * {@code /tmines region add <mine> <name> [schematic]}: a new region from your selection (or a schematic placed
+ * where you stand). {@code /tmines region remove <mine:region>}: removes a region no step uses.
+ * {@code /tmines region cut <mine:region> below|above <y|here>}: cuts a sphere region, like a dome on the ground.
  */
 public class RegionCommand extends SubCommand {
 

@@ -15,7 +15,7 @@ import java.util.concurrent.CompletableFuture;
 
 /**
  * A mine, as other plugins see it. It's a live view by name: every call reads the mine as it is now (after edits,
- * resets and {@code /mine reload}). If the mine is deleted or renamed, its methods throw
+ * resets and {@code /tmines reload}). If the mine is deleted or renamed, its methods throw
  * {@link IllegalStateException}; check {@link #exists()} or get it again with {@link TyraMinesApi#mine(String)}.
  * <p>
  * Call it from the main server thread.

@@ -101,7 +101,7 @@ in an `on-break` rule. Players with the bypass permission are stopped by those t
 
 When TyraMines updates, new settings are added to your `config.yml` with their comments; your own values and
 comments are kept, and the previous file is kept as `config.yml.old`. If you delete `config.yml`, a fresh one is
-made on the next start or `/mine reload`.
+made on the next start or `/tmines reload`.
 
 ```yaml
 language: en                # or auto: each player's own language, when there's a file for it
@@ -109,7 +109,7 @@ reset-ms-per-tick: 10       # only without FastAsyncWorldEdit: how much of each 
 track-placed-blocks: true   # blocks players place give no rewards when broken again
 update-check: true          # tells the console and players with tyramines.updates about new versions
 
-worldguard:                 # what /mine worldguard gives a mine's region, see Integrations
+worldguard:                 # what /tmines worldguard gives a mine's region, see Integrations
   priority: 10
   flags:
     block-break: allow
@@ -129,7 +129,7 @@ mine-defaults:              # settings and rules for every mine
 - Rules per trigger: a mine with its own `on-reset` doesn't get the default one. `on-warning: []` in a mine turns
   the default warnings off for it.
 
-The defaults are never copied into mine files, so changing them changes every mine. `/mine reload` reads them again.
+The defaults are never copied into mine files, so changing them changes every mine. `/tmines reload` reads them again.
 
 **track-placed-blocks:** blocks players place inside a mine give nothing when broken again (no rules, no custom
 drops, no blocks-left count), so nobody can farm rewards by placing and breaking a block. They're forgotten on the

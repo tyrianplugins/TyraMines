@@ -20,7 +20,7 @@ TyraMines creates `plugins/TyraMines/` with:
 | `rules.yml` | Shared rules, see [Rule library](rules/rule-library.md) |
 | `drop-tables.yml` | Shared drop lists, see [Drop tables](drops.md#drop-tables) |
 | `holograms.yml` | How holograms look by default, and presets to pick from, see [Holograms](mines.md#presets-and-defaults) |
-| `presets.yml` | Ready-made mines for `/mine quick` |
+| `presets.yml` | Ready-made mines for `/tmines quick` |
 | `schematics/` | Schematics for mines |
 | `data/` | What TyraMines keeps track of by itself: mined blocks per player (`stats.yml`), tries for drops with `pity` (`pity.yml`), [variables](rules/variables.md) (`variables.yml`) and the state of each mine. Don't edit it |
 
@@ -29,22 +29,22 @@ By default only operators can use TyraMines. To let others build mines, see
 
 ## Your first mine
 
-Select an area with the wand (`/mine wand`) and run `/mine quick gold`. The mine is filled, resets by itself and
-players can mine it. `/mine quick gold diamond` uses another preset of `presets.yml`, where you can add your own.
+Select an area with the wand (`/tmines wand`) and run `/tmines quick gold`. The mine is filled, resets by itself and
+players can mine it. `/tmines quick gold diamond` uses another preset of `presets.yml`, where you can add your own.
 
 To do it step by step instead:
 
-1. **Select the area** with the wand (`/mine wand`): left click one corner, right click the other.
-2. **Create the mine:** `/mine create gold`
-3. **Add blocks** with their weights (how common each is): `/mine set gold stone 70`, `/mine set gold gold_ore 30`
-4. **Fill it:** `/mine reset gold`
-5. **Make it reset by itself:** on a timer with `/mine timer gold 10m`, and/or when it's mostly mined out with
-   `/mine remaining gold 20%` (at 20% of the blocks left; `0` resets once it's fully mined).
+1. **Select the area** with the wand (`/tmines wand`): left click one corner, right click the other.
+2. **Create the mine:** `/tmines create gold`
+3. **Add blocks** with their weights (how common each is): `/tmines set gold stone 70`, `/tmines set gold gold_ore 30`
+4. **Fill it:** `/tmines reset gold`
+5. **Make it reset by itself:** on a timer with `/tmines timer gold 10m`, and/or when it's mostly mined out with
+   `/tmines remaining gold 20%` (at 20% of the blocks left; `0` resets once it's fully mined).
 
 That's a working mine. Players inside it are moved on top of it when it resets.
 
 !!! tip "WorldGuard"
-    If WorldGuard protects your world, players can't mine yet. Once the mine is ready, `/mine worldguard gold` creates
+    If WorldGuard protects your world, players can't mine yet. Once the mine is ready, `/tmines worldguard gold` creates
     a WorldGuard region for it that lets them. See [WorldGuard](integrations.md#worldguard-and-other-protection).
 
 !!! tip "Weights, not percents"
@@ -53,7 +53,7 @@ That's a working mine. Players inside it are moved on top of it when it resets.
 
 ## The same in the menus
 
-Open `/mine gui` and click your mine:
+Open `/tmines gui` and click your mine:
 
 | Button | |
 |---|---|
@@ -82,7 +82,7 @@ Every item lists its clicks at the bottom. The same keys work in all lists:
 | Swap hands (`F`) | The rules of a step, block or drop. |
 | Drop (`Q`) | Delete it. |
 
-Every change in the menus can be undone with `/mine undo`.
+Every change in the menus can be undone with `/tmines undo`.
 
 ## Next steps
 

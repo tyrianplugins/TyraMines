@@ -9,7 +9,7 @@ description: ${description}
 load: POSTWORLD
 softdepend: [ WorldEdit , FastAsyncWorldEdit , PlaceholderAPI , Multiverse-Core , Vault , Skript , WorldGuard , ItemsAdder , Oraxen , Nexo , MMOItems , MythicMobs ]
 
-# Commands are registered with Brigadier in code (/tyramines, aliases /mine, /cmine, /cmines).
+# Commands are registered with Brigadier in code (/tyramines, aliases /tmines, /cm).
 # Every command uses tyramines.<command>. Mine commands also accept tyramines.<command>.<mine>
 # to grant the command for a single mine only.
 
@@ -128,7 +128,7 @@ permissions:
     description: Lets you edit the rules of a mine in the GUI. Rules can run console commands, so only give this to people you would give console access.
     default: op
   tyramines-admin.nbt:
-    description: Lets you use blocks with NBT in /mine set and /mine pattern. NBT can hold commands (command blocks, signs), so only give this to people you would give console access.
+    description: Lets you use blocks with NBT in /tmines set and /tmines pattern. NBT can hold commands (command blocks, signs), so only give this to people you would give console access.
     default: op
   tyramines.unset:
     description: Lets you remove blocks from a mine.

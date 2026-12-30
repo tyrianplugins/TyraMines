@@ -33,7 +33,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 
 /**
- * {@code /mine item save|give|list|delete}: the item library. Saved items are used in mine files as {@code "@name"}.
+ * {@code /tmines item save|give|list|delete}: the item library. Saved items are used in mine files as {@code "@name"}.
  */
 public class ItemCommand extends SubCommand {
 
@@ -83,7 +83,7 @@ public class ItemCommand extends SubCommand {
             String item = library().get(name).display();
             Component entry = Message.ITEM_LIST_ENTRY.component(sender, name,
                     item.length() > 40 ? item.substring(0, 37) + "..." : item)
-                    .clickEvent(ClickEvent.suggestCommand("/mine item give " + name + " "));
+                    .clickEvent(ClickEvent.suggestCommand("/tmines item give " + name + " "));
             try {
                 // Hover: the item itself
                 entry = entry.hoverEvent(library().create(ItemLibrary.PREFIX + name).asHoverEvent());
@@ -92,7 +92,7 @@ public class ItemCommand extends SubCommand {
             entries.add(entry);
         }
         ChatLayout.paged(sender, Message.ITEM_LIST_HEADER.component(sender,
-                entries.size()), entries, page, PER_PAGE, "/mine item list");
+                entries.size()), entries, page, PER_PAGE, "/tmines item list");
         library().problems().forEach(problem -> Message.RELOAD_PROBLEM.send(sender, problem));
         return Command.SINGLE_SUCCESS;
     }
