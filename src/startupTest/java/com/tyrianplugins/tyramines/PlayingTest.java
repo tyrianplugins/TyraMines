@@ -17,9 +17,12 @@ import org.bukkit.event.inventory.ClickType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
+import org.junit.jupiter.api.extension.TestExecutionExceptionHandler;
 import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
+import org.opentest4j.TestAbortedException;
 
 import java.lang.reflect.Proxy;
 import java.time.Duration;
@@ -28,6 +31,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Commands and menus as an operator and as a player, on a simulated server. */
 class PlayingTest {
+
+    /** The simulation skips a test that needs something it lacks. A skipped test proves nothing, so it fails here. */
+    @RegisterExtension
+    static final TestExecutionExceptionHandler NO_SKIPPING = (context, thrown) -> {
+        throw thrown instanceof TestAbortedException ? new AssertionError("Not simulated", thrown) : thrown;
+    };
 
     private ServerMock server;
     private TyraMines plugin;
