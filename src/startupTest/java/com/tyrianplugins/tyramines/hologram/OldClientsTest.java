@@ -1,5 +1,6 @@
 package com.tyrianplugins.tyramines.hologram;
 
+import com.tyrianplugins.tyramines.NoSkipping;
 import com.tyrianplugins.tyramines.hologram.OldHologram.Row;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
@@ -11,6 +12,7 @@ import org.bukkit.plugin.Plugin;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
@@ -22,6 +24,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** What players on 1.8 see. The hologram itself can't be tested here: display entities aren't simulated. */
+@ExtendWith(NoSkipping.class)
 class OldClientsTest {
 
     private ServerMock server;
