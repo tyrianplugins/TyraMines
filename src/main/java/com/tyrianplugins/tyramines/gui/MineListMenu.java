@@ -1,5 +1,13 @@
 package com.tyrianplugins.tyramines.gui;
 
+import java.util.logging.Level;
+import java.io.IOException;
+import com.tyrianplugins.tyramines.utils.Presets;
+import com.tyrianplugins.tyramines.api.ResetCause;
+import com.tyrianplugins.tyramines.model.yaml.PresetReader;
+import com.tyrianplugins.tyramines.model.yaml.MineFormatException;
+import com.tyrianplugins.tyramines.model.RegionDefinition;
+import com.tyrianplugins.tyramines.command.SubCommand;
 import com.tyrianplugins.tyramines.TyraMines;
 import com.tyrianplugins.tyramines.lang.Message;
 import com.tyrianplugins.tyramines.runtime.Mine;
@@ -36,21 +44,61 @@ public final class MineListMenu extends PagedMenu<String> {
     @Override
     protected void draw() {
         super.draw();
+        List<Mine> resettable = resettable();
+        if (player.hasPermission(SubCommand.ADMIN_PERMISSION) && !resettable.isEmpty()) {
+            set(bar() + ROLL, Icons.item(Material.REDSTONE, Icons.LIST_RESET_ALL, player, resettable.size()),
+                    type -> new ConfirmMenu(plugin, player, this, Icons.CONFIRM_RESET_ALL, resettable.size(), () -> {
+                        List<Mine> mines = resettable(); // as they are now
+                        mines.forEach(mine -> plugin.getResetter().reset(mine, ResetCause.COMMAND)
+                                .exceptionally(e -> null)); // problems are logged by the resetter
+                        Message.GUI_RESET_ALL.send(player, mines.size());
+                        open();
+                    }).open());
+        }
         if (!player.hasPermission("tyramines.quick"))
             return;
-        // Left click: a finished mine from the first preset. Right click: an empty one
+        // Left click: a finished mine from a preset. Right click: an empty one
         set(bar() + ADD, Icons.item(Material.EMERALD, Icons.LIST_MINE_ADD, player), type -> {
-            String how = type.isRightClick() ? "create" : "quick";
             if (!hasSelection()) {
                 player.closeInventory();
                 command("wand", "", "wand"); // tells how to select; back here with /tmines gui
                 return;
             }
+            if (!type.isRightClick()) {
+                pickPreset();
+                return;
+            }
             askThen(Message.GUI_PROMPT_NEW_MINE, name -> {
-                if (command(how, name, how + " " + name) && plugin.getMineRegistry().get(name).isPresent())
+                if (command("create", name, "create " + name) && plugin.getMineRegistry().get(name).isPresent())
                     new MineMenu(plugin, player, this, name).open();
             });
         });
+    }
+
+    /** The mines "reset all" is for: working ones the player may reset. */
+    private List<Mine> resettable() {
+        return plugin.getMineRegistry().all().stream()
+                .filter(mine -> player.hasPermission("tyramines.reset")
+                        || player.hasPermission("tyramines.reset." + mine.name()))
+                .filter(mine -> plugin.getResetter().problems(mine).isEmpty()).toList();
+    }
+
+    private void pickPreset() {
+        RegionDefinition selection;
+        try {
+            selection = plugin.getSelections().get(player);
+        } catch (IllegalArgumentException e) {
+            Message.CREATE_UNSUPPORTED_SELECTION.send(player);
+            return;
+        }
+        try {
+            new PresetMenu(plugin, player, this, selection, Presets.load(plugin).values()).open();
+        } catch (MineFormatException e) {
+            Message.QUICK_PRESETS_BROKEN.send(player, String.join("; ", e.getProblems()));
+        } catch (IOException e) {
+            plugin.getLogger().log(Level.WARNING, "Could not read " + PresetReader.FILE, e);
+            Message.QUICK_PRESETS_BROKEN.send(player, String.valueOf(e.getMessage()));
+        }
     }
 
     private boolean hasSelection() {
@@ -73,7 +121,7 @@ public final class MineListMenu extends PagedMenu<String> {
         }
         return Icons.item(MineMenus.icon(mine.definition()), Icons.LIST_MINE, player, name,
                 MineMenus.displayName(mine, player), Math.round(mine.state().remainingPercent()),
-                MineMenus.nextReset(plugin, mine));
+                MineMenus.nextReset(plugin, mine, player));
     }
 
     @Override

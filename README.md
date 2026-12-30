@@ -34,6 +34,7 @@ emerald:
 | `/tmines timer <mine> <10m\|off>` | Resets this often |
 | `/tmines remaining <mine> <20%\|off>` | Resets when this much is left |
 | `/tmines reset <mine>` | Resets now |
+| `/tmines pause <mine>`, `/tmines resume <mine>` | Stops a mine's own resets for a while |
 | `/tmines teleport <mine>` | Takes you there |
 | `/tmines list`, `/tmines delete <mine>` | Lists or deletes mines |
 | `/tmines undo` | Takes back your last change |
@@ -42,6 +43,15 @@ emerald:
 [docs](docs/wiki/index.md) explain them. `/tyramines` works too, and so does `/cm` from CataMines.
 
 Commands need the permission `tyramines.<command>`, like `tyramines.quick`. Operators have all of them.
+
+## For players
+
+`/mines` shows players the mines they can go to, a click takes them there. They need a permission: `tyramines.warp` for
+every mine, or `tyramines.warp.<mine>` for one. With LuckPerms:
+
+```
+/lp group default permission set tyramines.warp.starter true
+```
 
 ## Requirements
 

@@ -1,5 +1,7 @@
 package com.tyrianplugins.tyramines.command;
 
+import com.tyrianplugins.tyramines.commands.mine.WarpCommand;
+import com.tyrianplugins.tyramines.commands.mine.PauseCommand;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -28,11 +30,13 @@ public final class TyraCommand {
     private static final List<String> ALIASES = List.of("tmines", "cm");
 
     private final HelpCommand help;
+    private final SubCommand warp;
     private final List<SubCommand> subCommands;
 
     public TyraCommand(TyraMines plugin) {
         this.help = new HelpCommand(plugin, this);
         SubCommand.onIncomplete(help::showCommand);
+        this.warp = new WarpCommand(plugin);
         this.subCommands = List.of(
                 help,
                 new ListCommand(plugin),
@@ -57,8 +61,11 @@ public final class TyraCommand {
                 new UnsetCommand(plugin),
                 new ResetCommand(plugin),
                 new TeleportCommand(plugin),
+                warp,
                 new TimerCommand(plugin),
                 new RemainingCommand(plugin),
+                PauseCommand.pause(plugin),
+                PauseCommand.resume(plugin),
                 new WorldGuardCommand(plugin),
                 new GuiCommand(plugin),
                 new ReloadCommand(plugin),
@@ -78,6 +85,8 @@ public final class TyraCommand {
                 });
         subCommands.forEach(sub -> sub.createNodes().forEach(root::then));
         registrar.register(root.build(), "TyraMines command", ALIASES);
+        // For players: /mines is /tmines warp
+        registrar.register(warp.createNode("mines"), "The mines you can go to");
     }
 
     public List<SubCommand> getSubCommands() {

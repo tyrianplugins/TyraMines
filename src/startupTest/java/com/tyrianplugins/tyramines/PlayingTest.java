@@ -1,0 +1,127 @@
+package com.tyrianplugins.tyramines;
+
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.tyrianplugins.tyramines.command.TyraCommand;
+import com.tyrianplugins.tyramines.gui.Menu;
+import com.tyrianplugins.tyramines.gui.MineListMenu;
+import com.tyrianplugins.tyramines.gui.MineMenu;
+import com.tyrianplugins.tyramines.gui.ResetConditionsMenu;
+import com.tyrianplugins.tyramines.gui.WarpMenu;
+import com.tyrianplugins.tyramines.model.RegionDefinition;
+import com.tyrianplugins.tyramines.runtime.Mine;
+import com.tyrianplugins.tyramines.utils.Presets;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
+import org.bukkit.Material;
+import org.bukkit.event.inventory.ClickType;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockbukkit.mockbukkit.MockBukkit;
+import org.mockbukkit.mockbukkit.ServerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
+
+import java.lang.reflect.Proxy;
+import java.time.Duration;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/** Commands and menus as an operator and as a player, on a simulated server. */
+class PlayingTest {
+
+    private ServerMock server;
+    private TyraMines plugin;
+    private final CommandDispatcher<CommandSourceStack> commands = new CommandDispatcher<>();
+    private Mine mine;
+
+    @BeforeEach
+    void start() throws Exception {
+        server = MockBukkit.mock();
+        server.addSimpleWorld("world");
+        plugin = MockBukkit.load(TyraMines.class);
+        server.getScheduler().performTicks(5);
+        mine = plugin.getMineRegistry().create(Presets.load(plugin).get("starter").toMine("gold",
+                new RegionDefinition.Cuboid("world", new RegionDefinition.Vec3(0, 10, 0),
+                        new RegionDefinition.Vec3(3, 12, 3))));
+        new TyraCommand(plugin).getSubCommands()
+                .forEach(sub -> sub.createNodes().forEach(commands.getRoot()::addChild));
+    }
+
+    @AfterEach
+    void stop() {
+        MockBukkit.unmock();
+    }
+
+    private void run(PlayerMock player, String command) throws CommandSyntaxException {
+        commands.execute(command, (CommandSourceStack) Proxy.newProxyInstance(getClass().getClassLoader(),
+                new Class<?>[]{CommandSourceStack.class}, (proxy, method, args) -> switch (method.getName()) {
+                    case "getSender", "getExecutor" -> player;
+                    case "getLocation" -> player.getLocation();
+                    default -> null;
+                }));
+    }
+
+    private static Object menu(PlayerMock player) {
+        return player.getOpenInventory().getTopInventory().getHolder();
+    }
+
+    @Test
+    void pausedMinesDontResetByThemselves() throws Exception {
+        PlayerMock admin = server.addPlayer();
+        admin.setOp(true);
+        long now = System.currentTimeMillis();
+        assertTrue(plugin.getResetScheduler().nextReset(mine, now).isPresent());
+        run(admin, "pause gold");
+        assertTrue(mine.definition().reset().paused());
+        assertTrue(plugin.getResetScheduler().nextReset(mine, now).isEmpty());
+        mine.state().skipReset(1); // long overdue
+        server.getScheduler().performTicks(3);
+        assertEquals(1, mine.state().lastReset());
+        run(admin, "resume gold");
+        server.getScheduler().performTicks(3);
+        assertFalse(mine.definition().reset().paused());
+        assertTrue(plugin.getResetScheduler().secondsUntilReset(mine, System.currentTimeMillis() + 2000)
+                .orElseThrow() > 500, "the timer starts over");
+    }
+
+    @Test
+    void adminMenus() throws Exception {
+        PlayerMock admin = server.addPlayer();
+        admin.setOp(true);
+        assertEquals(6, plugin.getTimerChoices().size());
+        new MineListMenu(plugin, admin).open();
+        assertEquals(Material.REDSTONE, admin.getOpenInventory().getTopInventory().getItem(52).getType());
+        MineMenu mineMenu = new MineMenu(plugin, admin, null, "gold");
+        mineMenu.open();
+        assertEquals(Material.LIME_DYE, admin.getOpenInventory().getTopInventory().getItem(53).getType());
+        run(admin, "pause gold");
+        mineMenu.refresh();
+        assertEquals(Material.ORANGE_DYE, admin.getOpenInventory().getTopInventory().getItem(53).getType());
+        Menu reset = new ResetConditionsMenu(plugin, admin, mineMenu, "gold");
+        reset.open();
+        for (int slot = 19; slot <= 24; slot++)
+            assertEquals(Material.CLOCK, admin.getOpenInventory().getTopInventory().getItem(slot).getType());
+        run(admin, "timer gold 7m");
+        assertEquals(Duration.ofMinutes(7), mine.definition().reset().timer());
+        assertTrue(mine.definition().reset().paused());
+    }
+
+    @Test
+    void playersOnlySeeTheirMines() throws Exception {
+        PlayerMock player = server.addPlayer();
+        assertThrows(CommandSyntaxException.class, () -> run(player, "warp"));
+        plugin.getMineRegistry().create(Presets.load(plugin).get("iron").toMine("vip",
+                new RegionDefinition.Cuboid("world", new RegionDefinition.Vec3(20, 10, 0),
+                        new RegionDefinition.Vec3(23, 12, 3))));
+        player.addAttachment(plugin, "tyramines.warp.gold", true);
+        run(player, "warp");
+        assertInstanceOf(WarpMenu.class, menu(player));
+        assertNotNull(player.getOpenInventory().getTopInventory().getItem(0));
+        assertNull(player.getOpenInventory().getTopInventory().getItem(1), "not the vip mine");
+        assertThrows(CommandSyntaxException.class, () -> run(player, "warp vip"));
+        player.simulateInventoryClick(player.getOpenInventory(), ClickType.LEFT, 0);
+        server.getScheduler().performTicks(2);
+        assertEquals(13, player.getLocation().getY());
+        assertEquals(2, player.getLocation().getX(), 0.51);
+    }
+}

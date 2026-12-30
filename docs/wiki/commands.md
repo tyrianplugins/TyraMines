@@ -37,6 +37,8 @@ takes.
 | `/tmines reset <mine[:variant]>` | Resets a mine. With a variant (`/tmines reset gold:special`) it fills that one; the variant rolled for the next reset still comes after it. |
 | `/tmines timer <mine> <time\|off>` | Resets the mine this often: `10m`, `1h30m`, or `90` for seconds (`/tmines delay`). |
 | `/tmines remaining <mine> <amount\|off>` | Resets the mine once this many blocks or fewer are left: a percent (`25%`) or a number of blocks (`100`, `0` = fully mined). The old name `/tmines resetpercentage` works too. |
+| `/tmines pause <mine>`, `/tmines resume <mine>` | Pauses a mine: it keeps its settings and can be mined, but doesn't reset by itself. `/tmines reset` still works. After `resume`, the timer starts over. |
+| `/mines [mine]` | For players: a menu of the mines they can go to, or straight to one (`/tmines warp`, in case another plugin has `/mines` too). See [below](#mines-for-players). |
 | `/tmines worldguard <mine> [remove]` | Creates a [WorldGuard region](integrations.md#worldguard-and-other-protection) for the mine so players can mine it, or removes it (`/tmines wg`). |
 | `/tmines teleport <mine[:region]> [players]` | Teleports you or other players (`@a` works too) to the top of a mine, or of one of its regions (`/tmines tp`). |
 | `/tmines hologram add <mine> [preset]` | Adds a [hologram](mines.md#holograms) at your eye height, with a [preset](mines.md#presets-and-defaults) of `holograms.yml` if you name one (`/tmines holo`). |
@@ -79,6 +81,16 @@ Every command has the permission `tyramines.<command>`, like `tyramines.reset`. 
 | `tyramines.updates` | Hear about new TyraMines versions when joining (turn the check off with `update-check: false` in `config.yml`). |
 
 The others default to operators.
+
+### /mines for players
+
+Players see `/mines` once they have `tyramines.warp` (every mine) or `tyramines.warp.<mine>` (only that one). The menu
+shows only their mines, without suspended ones.
+
+It takes them on top of the mine. To pick the spot yourself, set the mine's `reset-teleport` to a
+[location](settings.md#players-and-drops).
+
+The teleport is instant. If you use a combat plugin, add `mines` and `tmines` to its blocked commands.
 
 ### Admin permissions
 

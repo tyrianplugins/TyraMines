@@ -73,19 +73,22 @@ public abstract class SubCommand {
 
     /** One node for the name and one per alias, so aliases behave exactly like the command. */
     public List<LiteralCommandNode<CommandSourceStack>> createNodes() {
-        return Stream.concat(Stream.of(name), aliases.stream()).map(literal -> {
-            LiteralArgumentBuilder<CommandSourceStack> node = Commands.literal(literal)
-                    .requires(source -> hasAccess(source.getSender()));
-            build(node);
-            if (node.getCommand() == null) {
-                // Typed without its arguments: how to use it
-                node.executes(ctx -> {
-                    showUsage(ctx.getSource().getSender());
-                    return Command.SINGLE_SUCCESS;
-                });
-            }
-            return node.build();
-        }).toList();
+        return Stream.concat(Stream.of(name), aliases.stream()).map(this::createNode).toList();
+    }
+
+    /** This command as a node named {@code literal}. */
+    LiteralCommandNode<CommandSourceStack> createNode(String literal) {
+        LiteralArgumentBuilder<CommandSourceStack> node = Commands.literal(literal)
+                .requires(source -> hasAccess(source.getSender()));
+        build(node);
+        if (node.getCommand() == null) {
+            // Typed without its arguments: how to use it
+            node.executes(ctx -> {
+                showUsage(ctx.getSource().getSender());
+                return Command.SINGLE_SUCCESS;
+            });
+        }
+        return node.build();
     }
 
     /** Shows how to use this command. */

@@ -1,5 +1,8 @@
 package com.tyrianplugins.tyramines;
 
+import com.tyrianplugins.tyramines.model.yaml.TimerChoices;
+import java.util.ArrayList;
+import java.time.Duration;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import com.tyrianplugins.tyramines.api.TyraMinesApi;
 import com.tyrianplugins.tyramines.apiimpl.Api;
@@ -535,6 +538,23 @@ public class TyraMines extends JavaPlugin {
      * @return the problems, empty if it was read fine
      */
     public List<String> loadMineDefaults() {
+        List<String> problems = new ArrayList<>();
+        List<?> choices = getConfig().getList("timer-choices"); // null only if it isn't a list
+        timerChoices = TimerChoices.read(choices == null ? List.of() : choices, problems);
+        problems.replaceAll(problem -> "config.yml: " + problem);
+        problems.forEach(getLogger()::warning);
+        problems.addAll(readMineDefaults());
+        return problems;
+    }
+
+    private volatile List<Duration> timerChoices = List.of();
+
+    /** The reset times to pick from, {@code timer-choices} in {@code config.yml}. */
+    public List<Duration> getTimerChoices() {
+        return timerChoices;
+    }
+
+    private List<String> readMineDefaults() {
         File file = new File(getDataFolder(), "config.yml");
         MineDefaults defaults;
         try {

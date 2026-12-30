@@ -590,7 +590,7 @@ public final class MineListener implements Listener {
         if (hit.compiled().rules().has(RuleDispatcher.REMAINING))
             RuleDispatcher.fireRemaining(event, mine, hit.compiled(), before, beforePercent, after, afterPercent);
         BlocksLeft threshold = mine.definition().reset().remaining();
-        if (threshold != null && before > 0 && threshold.reached(after, afterPercent))
+        if (threshold != null && !mine.definition().reset().paused() && before > 0 && threshold.reached(after, afterPercent))
             resetter.reset(mine, ResetCause.REMAINING).exceptionally(e -> null); // problems are logged by the resetter
     }
 

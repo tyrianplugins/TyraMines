@@ -38,7 +38,7 @@ public class HelpCommand extends SubCommand {
             // Everything a normal mine needs; the rest is for special cases
             List.of("wand", "quick", "gui", "set", "unset", "timer", "remaining", "reset", "teleport", "list", "delete"),
             List.of("create", "info", "redefine", "select", "show", "copy", "rename", "displayname", "hologram",
-                    "worldguard"),
+                    "worldguard", "pause", "resume", "warp"),
             List.of("region", "variant", "pattern", "stats", "top"),
             List.of("item", "var", "undo", "redo", "reload", "version", "help"));
 

@@ -16,10 +16,13 @@ import com.tyrianplugins.tyramines.model.yaml.Durations;
 import org.jetbrains.annotations.Nullable;
 
 import java.time.Duration;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Stream;
 
 /**
  * {@code /tmines timer <mine> <time>} with a time like {@code 90}, {@code 30s}, {@code 7m30s} or {@code 1h}
@@ -33,7 +36,6 @@ public class TimerCommand extends SubCommand {
             "hours", "h", "h", "h",
             "days", "d", "d", "d");
     private static final List<String> UNIT_ORDER = List.of("seconds", "minutes", "hours", "days", "s", "m", "h", "d");
-    private static final List<String> EXAMPLES = List.of("30s", "1m", "5m", "10m", "30m", "1h");
 
     public TimerCommand(TyraMines plugin) {
         super(plugin, "timer", Message.TIMER_USAGE, Message.TIMER_DESCRIPTION, "delay", "setdelay");
@@ -46,7 +48,11 @@ public class TimerCommand extends SubCommand {
                 .then(argument("time", StringArgumentType.word())
                         .suggests((ctx, builder) -> {
                             String partial = builder.getRemainingLowerCase();
-                            EXAMPLES.stream().filter(e -> e.startsWith(partial)).forEach(builder::suggest);
+                            Set<String> times = new LinkedHashSet<>();
+                            if (partial.matches("[1-9]\\d*")) // 7: 7m, 7s or 7h
+                                Stream.of("m", "s", "h").forEach(unit -> times.add(partial + unit));
+                            plugin.getTimerChoices().forEach(choice -> times.add(Durations.format(choice)));
+                            times.stream().filter(time -> time.startsWith(partial)).forEach(builder::suggest);
                             return builder.buildFuture();
                         })
                         .executes(ctx -> setTimer(ctx, parse(ctx, StringArgumentType.getString(ctx, "time"))))

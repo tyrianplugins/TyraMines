@@ -1,5 +1,6 @@
 package com.tyrianplugins.tyramines.commands.mine;
 
+import com.tyrianplugins.tyramines.utils.Presets;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -21,10 +22,7 @@ import com.tyrianplugins.tyramines.blocks.CompiledMine;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
-import java.io.File;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
@@ -49,7 +47,7 @@ public class QuickCommand extends SubCommand {
                 .then(argument("preset", StringArgumentType.word())
                         .suggests((ctx, builder) -> {
                             try {
-                                presets().keySet().stream().filter(name -> name.toLowerCase(Locale.ROOT)
+                                Presets.load(plugin).keySet().stream().filter(name -> name.toLowerCase(Locale.ROOT)
                                         .startsWith(builder.getRemainingLowerCase())).forEach(builder::suggest);
                             } catch (IOException | MineFormatException ignored) {
                                 // running the command tells what's wrong with the file
@@ -59,18 +57,10 @@ public class QuickCommand extends SubCommand {
                         .executes(ctx -> create(ctx, StringArgumentType.getString(ctx, "preset")))));
     }
 
-    /** Read anew every time, so edits to the file work without a reload. */
-    private Map<String, Preset> presets() throws IOException, MineFormatException {
-        File file = new File(plugin.getDataFolder(), PresetReader.FILE);
-        if (!file.exists())
-            plugin.saveResource(PresetReader.FILE, false);
-        return PresetReader.read(Files.readString(file.toPath(), StandardCharsets.UTF_8));
-    }
-
     private Preset preset(Player player, @Nullable String name) throws CommandSyntaxException {
         Map<String, Preset> presets;
         try {
-            presets = presets();
+            presets = Presets.load(plugin);
         } catch (MineFormatException e) {
             throw fail(player, Message.QUICK_PRESETS_BROKEN, String.join("; ", e.getProblems()));
         } catch (IOException e) {

@@ -4,6 +4,9 @@
 # en, hu (magyar), a file you added to lang/ (like de), or auto (each player's game language)
 language: en
 
+# The reset times you can click in /tmines gui and pick with tab in /tmines timer (up to 9). A number alone is minutes.
+timer-choices: [1m, 5m, 10m, 15m, 30m, 1h]
+
 # Without FastAsyncWorldEdit: milliseconds per tick (of 50) resets may use. Lower = smoother, higher = faster.
 reset-ms-per-tick: 10
 

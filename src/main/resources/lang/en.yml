@@ -279,6 +279,7 @@ command:
       none: "-"
     reset-conditions:
       manual: "manually only"
+      paused: "<yellow>paused <gray>(<conditions>)"
       timer: "every <time>"
       remaining: "at <amount> blocks left"
     content:
@@ -413,6 +414,28 @@ command:
     summary: "Resets when nearly mined"
     usage: "/tmines remaining \\<mine> \\<25%|100|off>"
 
+  pause:
+    success: "<prefix> <aqua><mine> <gray>is paused: it doesn't reset by itself until <gold>/tmines resume <mine><gray>."
+    already: "<prefix> <aqua><mine> <gray>is paused already."
+    description: "Pauses a mine: it keeps its settings, but doesn't reset by itself. Players can still mine it."
+    summary: "Stops a mine's own resets"
+    usage: "/tmines pause \\<mine>"
+
+  resume:
+    success: "<prefix> <aqua><mine> <gray>resets by itself again. Its timer starts over."
+    already: "<prefix> <aqua><mine> <gray>isn't paused."
+    description: "Lets a paused mine reset by itself again. Its timer starts over."
+    summary: "Ends a pause"
+    usage: "/tmines resume \\<mine>"
+
+  warp:
+    success: "<prefix> <gray>Welcome to <aqua><mine><gray>!"
+    failed: "<prefix> <red>You can't go to <gold><mine> <red>right now."
+    none: "<prefix> <gray>There's no mine you can go to yet."
+    description: "Shows the mines you can go to, a click takes you there. With a mine, straight to it."
+    summary: "The mine menu for players"
+    usage: "/mines [mine]"
+
   worldguard:
     created: "<prefix> <gray>Created the WorldGuard region <aqua><regions> <gray>for <aqua><mine><gray>: players can mine it now. Change it with /rg flag."
     updated: "<prefix> <gray>Updated the shape of <aqua><regions> <gray>(<aqua><mine><gray>). Its flags stay as they are."
@@ -461,6 +484,7 @@ gui:
   value:
     enabled: "<green>on"
     disabled: "<red>off"
+    paused: "<yellow>paused"
     source-mine: "<dark_gray>(set for this mine)"
     source-defaults: "<dark_gray>(default from config.yml)"
     source-step: "<dark_gray>(set for this step)"
@@ -612,8 +636,38 @@ gui:
         - "<gray>Select an area first. Without one,"
         - "<gray>you get the selection wand."
         - ""
-        - "<yellow>Left click <gray>for a finished mine"
+        - "<yellow>Left click <gray>to pick a ready-made one"
         - "<yellow>Right click <gray>for an empty one"
+
+    reset-all:
+      name: "<red>Reset all mines"
+      lore:
+        - "<gray>Fills <count> <count:mine:mines> right now."
+        - ""
+        - "<yellow>Click <gray>to reset them"
+    reset-all-done: "<prefix> <gray>Resetting <green><count> <gray><count:mine:mines>."
+
+  presets:
+    title: "<dark_gray>Pick a preset"
+    preset:
+      name: "<aqua><preset>"
+      lore:
+        - "<gray><blocks>"
+        - ""
+        - "<gray>Timer: <yellow><timer>"
+        - "<gray>Reset at blocks left: <yellow><remaining>"
+        - ""
+        - "<yellow>Click <gray>to make a mine with it"
+
+  warp:
+    title: "<dark_gray>Mines"
+    mine:
+      name: "<aqua><display-name>"
+      lore:
+        - "<gray>Blocks left: <green><percent>%"
+        - "<gray>Next reset: <green><next>"
+        - ""
+        - "<yellow>Click <gray>to go there"
 
   mine:
     title: "<dark_gray>Mine <mine>"
@@ -665,6 +719,9 @@ gui:
         - "<yellow>Left click <gray>to type a time"
         - "<yellow>Shift left/right click <gray>+1 / -1 minute"
         - "<yellow>Right click <gray>to turn off"
+    timer-choice:
+      name: "<yellow>Every <time>"
+      lore: ["<yellow>Click <gray>to set the timer"]
     remaining:
       name: "<gold>Reset at blocks left: <yellow><remaining>"
       lore:
@@ -719,6 +776,15 @@ gui:
       lore:
         - "<gray>Blocks left: <green><left><gray>/<green><total> <gray>(<percent>%)"
         - "<gray>Next reset: <green><next>"
+        - ""
+        - "<yellow>Click <gray>to pause its resets"
+    paused:
+      name: "<yellow>Mine is paused"
+      lore:
+        - "<gray>Blocks left: <green><left><gray>/<green><total> <gray>(<percent>%)"
+        - "<gray>It doesn't reset by itself."
+        - ""
+        - "<yellow>Click <gray>to resume"
     suspended:
       name: "<gray>Mine is suspended"
       lore:
@@ -2089,6 +2155,9 @@ gui:
     delete:
       name: "<green><bold>Confirm"
       lore: ["<red>Deletes <mine> <gray>(/tmines undo brings it back)"]
+    reset-all:
+      name: "<green><bold>Confirm"
+      lore: ["<red>Resets <count> <count:mine:mines> now"]
 
 custom:
   example: "<gold>A text of your own, used in mine files as \\<lang:custom.example>"
