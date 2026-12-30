@@ -67,6 +67,7 @@ dependencies {
     implementation(project(":api"))
 
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
+    testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.+")
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation("org.yaml:snakeyaml:2.2") // the version Paper ships at runtime
@@ -107,6 +108,7 @@ tasks {
 
     test {
         useJUnitPlatform()
+        testLogging { showStandardStreams = true; exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
     }
 
     jar {
