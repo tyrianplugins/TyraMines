@@ -51,6 +51,7 @@ import com.tyrianplugins.tyramines.worldguard.MineRegions;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.Nullable;
@@ -68,6 +69,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.stream.Stream;
 
+/** Not final: the startup test runs a subclass of it. */
 public class TyraMines extends JavaPlugin {
 
     private static TyraMines INSTANCE;
@@ -288,8 +290,11 @@ public class TyraMines extends JavaPlugin {
         }
 
         TyraCommand tyraCommand = new TyraCommand(this);
-        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS,
-                event -> tyraCommand.register(event.registrar()));
+        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            tyraCommand.register(event.registrar());
+            commandsRegistered = true;
+        });
+        getServer().getScheduler().runTaskLater(this, this::ensureCommands, 20);
 
         if (CompatibilityProvider.isPapiEnabled()) {
             new TyraMinePlaceHolders(this, "tyramines").register();
@@ -326,6 +331,31 @@ public class TyraMines extends JavaPlugin {
         if (variables != null)
             saveVariables();
         INSTANCE = null;
+    }
+
+    private volatile boolean commandsRegistered;
+
+    /**
+     * Paper asks for commands while the server starts and when its data is reloaded. A plugin loaded later (by a
+     * plugin manager) would have none, so then the data is reloaded once, like with {@code /minecraft:reload}.
+     */
+    private void ensureCommands() {
+        if (commandsRegistered)
+            return;
+        getLogger().warning("Loaded while the server was running: reloading the server's data to add /tyramines. "
+                + "Restart the server instead when you can.");
+        try {
+            getServer().reloadData();
+        } catch (RuntimeException e) {
+            getLogger().log(Level.WARNING, "That didn't work. Restart the server to get the commands", e);
+            return;
+        }
+        getServer().getScheduler().runTaskLater(this, () -> {
+            if (commandsRegistered)
+                getServer().getOnlinePlayers().forEach(Player::updateCommands);
+            else
+                getLogger().warning("/tyramines still isn't there. Restart the server to get the commands");
+        }, 40);
     }
 
     @FunctionalInterface

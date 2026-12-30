@@ -2,6 +2,11 @@
 
 TyraMines starts from CataMines 3.4.2 by CatalysmRL.
 
+## 1.2.1
+
+**Fixed**
+- Without a server restart (with a plugin manager like PlugMan), the plugin ran but `/tyramines` and `/tmines` didn't exist. They are added now, though a restart is still the safer way.
+
 ## 1.2.0
 
 **Changed**
