@@ -34,6 +34,21 @@ public final class MineListMenu extends PagedMenu<String> {
     }
 
     @Override
+    protected void draw() {
+        super.draw();
+        if (!player.hasPermission("catamines.quick"))
+            return;
+        // Left click: a finished mine from the first preset. Right click: an empty one
+        set(bar() + ADD, Icons.item(Material.EMERALD, Icons.LIST_MINE_ADD, player), type -> {
+            String how = type.isRightClick() ? "create" : "quick";
+            askThen(Message.GUI_PROMPT_NEW_MINE, name -> {
+                if (command(how, name, how + " " + name) && plugin.getMineRegistry().get(name).isPresent())
+                    new MineMenu(plugin, player, this, name).open();
+            });
+        });
+    }
+
+    @Override
     protected ItemStack icon(String name) {
         Mine mine = plugin.getMineRegistry().get(name).orElse(null);
         if (mine == null)

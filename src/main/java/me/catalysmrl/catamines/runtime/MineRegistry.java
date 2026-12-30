@@ -130,7 +130,6 @@ public final class MineRegistry {
         mines.values().forEach(this::rememberRegions);
         Files.createDirectories(minesDir);
         Files.createDirectories(stateDir);
-        mines.clear();
         broken.clear();
         brokenRegions.clear();
 
@@ -138,10 +137,11 @@ public final class MineRegistry {
         try (Stream<Path> stream = Files.list(minesDir)) {
             files = stream.filter(p -> p.getFileName().toString().endsWith(".yml")).sorted().toList();
         }
-        for (Path file : files) {
-            String fileName = file.getFileName().toString();
-            load(fileName.substring(0, fileName.length() - ".yml".length()));
-        }
+        List<String> names = files.stream().map(file -> file.getFileName().toString())
+                .map(file -> file.substring(0, file.length() - ".yml".length())).toList();
+        // Mines that still have a file stay the same objects: one that is resetting right now finishes that reset
+        mines.keySet().retainAll(names);
+        names.forEach(this::load);
         Map<String, MineFormatException> failed = new TreeMap<>();
         broken.forEach((name, e) -> failed.put(name + ".yml", e));
         return new LoadResult(mines.size(), failed);
@@ -194,6 +194,10 @@ public final class MineRegistry {
             logger.warning(e.getMessage());
         } catch (IOException e) {
             markBroken(name, new MineFormatException(name + ".yml", List.of("can't read file: " + e.getMessage())), text);
+            logger.log(Level.WARNING, "Could not read " + file, e);
+        } catch (RuntimeException e) {
+            // Whatever is wrong with one file, the other mines still load
+            markBroken(name, new MineFormatException(name + ".yml", List.of("can't be read: " + e)), text);
             logger.log(Level.WARNING, "Could not read " + file, e);
         }
         return false;

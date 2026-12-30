@@ -1,8 +1,8 @@
 site_name: CataMines Wiki
 site_description: Auto-resetting mines for Paper servers
 site_url: https://catalysmrl.github.io/CataMines/
-repo_url: https://github.com/CatalysmRL/CataMines
-repo_name: CatalysmRL/CataMines
+repo_url: https://github.com/tyrianplugins/CataMines
+repo_name: tyrianplugins/CataMines
 edit_uri: edit/main/wiki/
 docs_dir: wiki
 

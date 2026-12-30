@@ -6,8 +6,7 @@ Which version you need depends on your server.
 
 For Paper 1.21 - 26.4.1 and forks of Paper (Purpur, Pufferfish, Leaf, ...), with Java 21 or newer.
 
-- [Hangar](https://hangar.papermc.io/Catalysm/CataMines/versions)
-- [GitHub](https://github.com/CatalysmRL/CataMines/releases)
+- [GitHub](https://github.com/tyrianplugins/CataMines/releases)
 
 You also need [WorldEdit](https://modrinth.com/plugin/worldedit) or
 [FastAsyncWorldEdit](https://modrinth.com/plugin/fastasyncworldedit) (recommended: resets run in the background).

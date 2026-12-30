@@ -1,43 +1,69 @@
-# CataMines
+# CataMines (Tyrian fork)
 
-A mines management plugin for Paper servers.
+Mines that reset by themselves, for Paper servers. This is a fork of
+[CataMines by CatalysmRL](https://github.com/CatalysmRL/CataMines) that makes setting up a mine one command and fixes
+several bugs. Your existing CataMines 3 mines, settings, permissions and placeholders keep working.
 
-**Download:** see the [download page](https://catalysmrl.github.io/CataMines/download/) (CataMines 3 for Paper, CataMines 2
-for Spigot). Back up your server before updating, and report bugs in the
-[issues](https://github.com/CatalysmRL/CataMines/issues).
+**[Download the latest version](https://github.com/tyrianplugins/CataMines/releases/latest)**
 
-- Mines that reset on a timer, when they're mined out, or by command
-- Random block compositions with variants, several regions per mine and schematics
-- WorldEdit patterns and blocks with NBT (player heads, loot chests, ...)
-- Custom drops with Fortune support, and an item library for custom items
-- Rewards and rules on block breaks, resets and reset warnings (messages, commands, items, money, ...)
-- A GUI for everything, with undo
-- Messages in your own language and style (MiniMessage), per player
-- Great for SkyMining and prison servers
+## Make a mine
 
-## Dependencies
+1. Select an area with the WorldEdit wand (`//wand`).
+2. Type `/cm quick gold`.
 
-- [WorldEdit](https://enginehub.org/worldedit/#downloads)
-  or [FastAsyncWorldEdit](https://www.spigotmc.org/resources/13932) (recommended: resets run asynchronously)
-- [PlaceholderAPI](https://www.spigotmc.org/resources/6245) (optional): placeholders in messages and rules
-- [Vault](https://www.spigotmc.org/resources/34315) with an economy plugin (optional): money rewards
-- [Skript](https://github.com/SkriptLang/Skript/releases) 2.15 or newer (optional): mine events and syntax
+That's it: the mine is filled, resets by itself, and players can mine it even in a WorldGuard region. Pick other blocks
+with a preset, like `/cm quick gold diamond`, change anything in `/cm gui`, or take it back with `/cm undo`.
 
-## Compatibility
+The presets `starter`, `iron`, `gold`, `diamond` and `nether` are in `plugins/CataMines/presets.yml`. Adding your own
+takes three lines and no reload:
 
-- Paper (or a fork) 1.21 - 26.4.1
-- On 26.4, use WorldEdit 7.4.7-beta-01 or newer: FastAsyncWorldEdit doesn't support it yet
-- Java 21 or newer
+```yaml
+emerald:
+  blocks: { stone: 80, emerald_ore: 20 }
+  timer: 10m
+  remaining: 20%
+```
 
-## 🔗 Links
+## Commands you need
 
-- [Wiki](https://catalysmrl.github.io/CataMines/)
-- [Hangar](https://hangar.papermc.io/Catalysm/CataMines)
-- [Discord](https://discord.gg/CFGKQ3rRD5)
-- [Spigot Page (CataMines 2)](https://www.spigotmc.org/resources/96457)
-- [bStats](https://bstats.org/plugin/bukkit/CataMines/12889)
+| Command | What it does |
+|---|---|
+| `/cm quick <mine> [preset]` | Makes a finished mine from your selection |
+| `/cm gui` | Every mine and setting in menus |
+| `/cm set <mine> <block> [weight]` | Adds a block, or changes how common it is |
+| `/cm unset <mine> <block>` | Removes a block |
+| `/cm timer <mine> <10m\|off>` | Resets this often |
+| `/cm remaining <mine> <20%\|off>` | Resets when this much is left |
+| `/cm reset <mine>` | Resets now |
+| `/cm teleport <mine>` | Takes you there |
+| `/cm list`, `/cm delete <mine>` | Lists or deletes mines |
+| `/cm undo` | Takes back your last change |
 
-## 📜 License
+`/cm help 2` and later pages have the rest: several regions, variants, holograms, rules, custom drops. The
+[wiki](https://catalysmrl.github.io/CataMines/) of the original plugin explains those (it doesn't know `/cm quick`).
 
-CataMines is licensed under GNU General Public License v3.0. Please
-see [LICENSE.md](https://github.com/CatalysmRL/CataMines/blob/main/LICENSE.md) for more info.
+Commands need the permission `catamines.<command>`, like `catamines.quick`. Operators have all of them.
+
+## Requirements
+
+- Paper 1.21 or newer, or a fork like Purpur
+- Java 21 or newer (or whatever your server version needs)
+- [WorldEdit](https://modrinth.com/plugin/worldedit) or
+  [FastAsyncWorldEdit](https://modrinth.com/plugin/fastasyncworldedit) (recommended, resets run in the background)
+
+Optional: WorldGuard, PlaceholderAPI, Vault, Skript, ItemsAdder, Oraxen, Nexo, MMOItems, MythicMobs.
+
+## Switching from the original
+
+Stop the server, back up `plugins/CataMines/`, replace the jar, start. What changed is in the
+[changelog](CHANGELOG.md).
+
+## Releasing a version
+
+Change `version` in `build.gradle.kts`, add a `## <version>` section to `CHANGELOG.md` and push to `main`. GitHub
+Actions builds it, runs the tests and publishes the release with the jar. Other pushes are only built and tested.
+
+## License
+
+GNU General Public License v3.0, see [LICENSE.md](LICENSE.md). CataMines is made by CatalysmRL (C4t4lysm) and
+contributors; modified by TyrianPlugins since 2026-12-30.

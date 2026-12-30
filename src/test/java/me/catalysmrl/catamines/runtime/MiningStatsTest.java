@@ -3,6 +3,7 @@ package me.catalysmrl.catamines.runtime;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.UUID;
@@ -60,5 +61,38 @@ class MiningStatsTest {
         assertEquals(1, loaded.blocks(steve, "gold_mine"));
         assertEquals(0, loaded.blocks(steve, "gold"));
         assertEquals("Steve", loaded.top(null, 1, 0).getFirst().name());
+    }
+
+    @Test
+    void totalsFollowRenamesAndTheFile() throws Exception {
+        Path file = dir.resolve("stats.yml");
+        MiningStats stats = new MiningStats(file);
+        for (String player : List.of("Steve", "Alex")) {
+            UUID id = UUID.randomUUID();
+            stats.blockMined(id, player, "gold");
+            stats.blockMined(id, player, "iron");
+        }
+        stats.renameMine("gold", "iron"); // both counts end up together
+        assertEquals(4, stats.total("iron"));
+        assertEquals(0, stats.total("gold"));
+        assertEquals(4, stats.total(null));
+        stats.saveIfChanged();
+
+        MiningStats loaded = new MiningStats(file);
+        loaded.load();
+        loaded.load(); // twice doesn't count twice
+        assertEquals(4, loaded.total("iron"));
+        assertEquals(4, loaded.total(null));
+    }
+
+    @Test
+    void anUnreadableFileIsReported() throws Exception {
+        Path file = dir.resolve("stats.yml");
+        Files.writeString(file, "a: [unclosed");
+        assertThrows(RuntimeException.class, () -> new MiningStats(file).load());
+        Variables variables = new Variables(file);
+        assertThrows(RuntimeException.class, variables::load);
+        variables.saveIfChanged(); // nothing changed: the file isn't touched
+        assertEquals("a: [unclosed", Files.readString(file));
     }
 }

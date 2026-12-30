@@ -33,8 +33,11 @@ import me.catalysmrl.catamines.model.Step;
 import me.catalysmrl.catamines.runtime.Mine;
 import me.catalysmrl.catamines.runtime.MineRegistry;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
@@ -44,6 +47,7 @@ import java.io.File;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -356,6 +360,14 @@ public final class MineResetter {
      */
     private void finish(Mine mine, ResetCause cause, CompiledMine compiledMine, ResetPlan plan, List<CompiledMine.CompiledStep> steps,
             long startedAt, long blocks, CompletableFuture<Result> future, boolean moveTrapped) {
+        if (registry.get(mine.name()).orElse(null) != mine) {
+            // Deleted while it was filling: saving its state would bring its data file back, and its rules are gone
+            mine.finishReset();
+            if (moveTrapped)
+                moveTrappedPlayers(compiledMine, steps);
+            future.complete(Result.CANCELLED);
+            return;
+        }
         mine.state().recordReset(plan, startedAt, blocks);
         registry.saveState(mine);
         mine.finishReset();
@@ -406,6 +418,7 @@ public final class MineResetter {
         /** Chunks asked for, and those loaded and held by a ticket. */
         private final Set<ChunkRef> requested = new HashSet<>();
         private final Set<ChunkRef> ready = new HashSet<>();
+        private final Set<ChunkRef> held = new HashSet<>();
         private volatile BukkitTask task;
         private boolean done;
 
@@ -481,26 +494,42 @@ public final class MineResetter {
                         if (done)
                             return;
                         // Hold it until the reset is done (a failed load is loaded by the fill itself)
-                        if (error == null)
-                            chunk.world().addPluginChunkTicket(chunk.x(), chunk.z(), plugin);
+                        if (error == null && held.add(chunk))
+                            hold(chunk);
                         ready.add(chunk);
                     });
                 }
             }
         }
 
-        /** Fills everything that's left at once (on shutdown). */
+        /** Ends the reset and lets go of its chunks; what isn't filled yet stays as it is. */
         private void stop() {
             done = true;
             spreading.remove(this);
             if (task != null)
                 task.cancel();
-            for (ChunkRef chunk : requested)
-                chunk.world().removePluginChunkTicket(chunk.x(), chunk.z(), plugin);
+            held.forEach(MineResetter.this::release);
+            held.clear();
         }
     }
 
     private record ChunkRef(World world, int x, int z) {
+    }
+
+    /**
+     * How many resets hold each chunk. The server keeps one ticket per plugin and chunk, so mines next to each other
+     * that reset together must share it: the first one done may not unload the other one's chunks. Main thread only.
+     */
+    private final Map<ChunkRef, Integer> chunkHolds = new HashMap<>();
+
+    private void hold(ChunkRef chunk) {
+        if (chunkHolds.merge(chunk, 1, Integer::sum) == 1)
+            chunk.world().addPluginChunkTicket(chunk.x(), chunk.z(), plugin);
+    }
+
+    private void release(ChunkRef chunk) {
+        if (chunkHolds.computeIfPresent(chunk, (c, holds) -> holds > 1 ? holds - 1 : null) == null)
+            chunk.world().removePluginChunkTicket(chunk.x(), chunk.z(), plugin);
     }
 
     /** How close someone must be for a reset-style to be used; without anyone around the mine fills at once. */
@@ -610,7 +639,7 @@ public final class MineResetter {
             MineSettings.ResetTeleport mode = compiledMine.definition().settings().resetTeleport();
             if (mode == MineSettings.ResetTeleport.NONE)
                 return;
-            for (Player player : Bukkit.getOnlinePlayers()) {
+            for (Player player : trappable()) {
                 Location location = player.getLocation();
                 BlockVector3 feet = BlockVector3.at(location.getBlockX(), location.getBlockY(), location.getBlockZ());
                 BlockVector3 head = feet.add(0, 1, 0);
@@ -778,7 +807,8 @@ public final class MineResetter {
 
     /**
      * Counts positions covered by the steps that placed something, each position once: a position counts for the
-     * last step whose region contains it.
+     * last step whose region contains it. Only steps that overlap a later one are counted block by block: this runs
+     * on the main thread, and most mines (one box) are done without looking at a single position.
      */
     static long countBlocks(List<CompiledMine.CompiledStep> steps) {
         long count = 0;
@@ -786,19 +816,34 @@ public final class MineResetter {
             CompiledMine.CompiledStep step = steps.get(i);
             if (!step.places())
                 continue;
+            List<CompiledMine.CompiledStep> over = steps.subList(i + 1, steps.size()).stream()
+                    .filter(later -> later.places() && overlap(step, later)).toList();
+            if (over.isEmpty() && step.region().shape() != null) {
+                count += step.region().shape().size();
+                continue;
+            }
+            if (over.isEmpty() && step.region().region() instanceof CuboidRegion box) {
+                count += box.getVolume();
+                continue;
+            }
             for (BlockVector3 position : step.positions()) {
-                boolean coveredLater = false;
-                for (int j = i + 1; j < steps.size() && !coveredLater; j++) {
-                    CompiledMine.CompiledStep later = steps.get(j);
-                    coveredLater = later.places()
-                            && later.region().world().getName().equals(step.region().world().getName())
-                            && covers(later, position);
-                }
-                if (!coveredLater)
+                if (over.stream().noneMatch(later -> covers(later, position)))
                     count++;
             }
         }
         return count;
+    }
+
+    /** Whether the boxes around two steps' regions touch the same blocks. */
+    private static boolean overlap(CompiledMine.CompiledStep a, CompiledMine.CompiledStep b) {
+        if (!a.region().world().getName().equals(b.region().world().getName()))
+            return false;
+        BlockVector3 minA = a.region().region().getMinimumPoint();
+        BlockVector3 maxA = a.region().region().getMaximumPoint();
+        BlockVector3 minB = b.region().region().getMinimumPoint();
+        BlockVector3 maxB = b.region().region().getMaximumPoint();
+        return minA.x() <= maxB.x() && maxA.x() >= minB.x() && minA.y() <= maxB.y() && maxA.y() >= minB.y()
+                && minA.z() <= maxB.z() && maxA.z() >= minB.z();
     }
 
     /**
@@ -819,7 +864,7 @@ public final class MineResetter {
         MineSettings.ResetTeleport mode = compiled.definition().settings().resetTeleport();
         if (mode == MineSettings.ResetTeleport.NONE)
             return;
-        for (Player player : Bukkit.getOnlinePlayers()) {
+        for (Player player : trappable()) {
             Location location = player.getLocation();
             for (CompiledMine.CompiledStep step : steps) {
                 if (!step.places() || !step.region().contains(location))
@@ -835,7 +880,7 @@ public final class MineResetter {
             List<Section> filled) {
         if (filled.isEmpty() || compiled.definition().settings().resetTeleport() == MineSettings.ResetTeleport.NONE)
             return;
-        for (Player player : Bukkit.getOnlinePlayers()) {
+        for (Player player : trappable()) {
             Location location = player.getLocation();
             BlockVector3 feet = BlockVector3.at(location.getBlockX(), location.getBlockY(), location.getBlockZ());
             BlockVector3 head = feet.add(0, 1, 0);
@@ -860,8 +905,30 @@ public final class MineResetter {
             target = location.clone();
             target.setY(step.region().region().getMaximumPoint().y() + 1);
             lift(steps, target);
+            outOfRoof(target);
         }
         return target;
+    }
+
+    /** How far above a mine to look for room, if something solid is right on top of it. */
+    private static final int ROOF_SEARCH = 32;
+
+    /** A mine under a roof (a cave, a building): up to the first spot with room to stand, not into the roof. */
+    private static void outOfRoof(Location spot) {
+        Block block = spot.getBlock();
+        for (int up = 0; up <= ROOF_SEARCH; up++) {
+            Block feet = block.getRelative(BlockFace.UP, up);
+            if (feet.isPassable() && feet.getRelative(BlockFace.UP).isPassable()) {
+                spot.setY(spot.getY() + up);
+                return;
+            }
+        }
+    }
+
+    /** Everyone a reset may move. Spectators fly through blocks, so filling a mine never traps them. */
+    private static List<Player> trappable() {
+        return Bukkit.getOnlinePlayers().stream().filter(player -> player.getGameMode() != GameMode.SPECTATOR)
+                .<Player>map(player -> player).toList();
     }
 
     /** Moves the spot up until neither the feet nor the head are in a region one of the steps fills. */

@@ -12,6 +12,9 @@ public final class Durations {
     private static final Pattern FULL = Pattern.compile("(?:\\d+[smhd])+");
     private static final Pattern PART = Pattern.compile("(\\d+)([smhd])");
 
+    /** Longer times are typos, and would overflow once they're counted in milliseconds. */
+    private static final Duration MAX = Duration.ofDays(36_500);
+
     private Durations() {
     }
 
@@ -21,16 +24,20 @@ public final class Durations {
             return Optional.empty();
         Duration total = Duration.ZERO;
         Matcher m = PART.matcher(s);
-        while (m.find()) {
-            long amount = Long.parseLong(m.group(1));
-            total = total.plus(switch (m.group(2)) {
-                case "s" -> Duration.ofSeconds(amount);
-                case "m" -> Duration.ofMinutes(amount);
-                case "h" -> Duration.ofHours(amount);
-                default -> Duration.ofDays(amount);
-            });
+        try {
+            while (m.find()) {
+                long amount = Long.parseLong(m.group(1));
+                total = total.plus(switch (m.group(2)) {
+                    case "s" -> Duration.ofSeconds(amount);
+                    case "m" -> Duration.ofMinutes(amount);
+                    case "h" -> Duration.ofHours(amount);
+                    default -> Duration.ofDays(amount);
+                });
+            }
+        } catch (NumberFormatException | ArithmeticException e) {
+            return Optional.empty(); // too big to be a time
         }
-        return Optional.of(total);
+        return total.compareTo(MAX) > 0 ? Optional.empty() : Optional.of(total);
     }
 
     /** The shortest form, e.g. 5400 seconds → {@code 1h30m}. */

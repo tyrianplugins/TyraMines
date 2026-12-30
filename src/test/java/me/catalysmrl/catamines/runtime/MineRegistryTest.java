@@ -283,4 +283,18 @@ class MineRegistryTest {
         fresh.reload("yaml");
         assertFalse(fresh.brokenRegions().containsKey("yaml"));
     }
+
+    @Test
+    void reloadingEverythingKeepsRunningMines() throws Exception {
+        Mine mine = registry.create(definition("alpha"));
+        registry.create(definition("gone"));
+        assertTrue(mine.tryStartReset());
+        Files.delete(mines.resolve("gone.yml"));
+
+        registry.loadAll();
+        // The same object, so the reset that is running ends on the mine in use
+        assertSame(mine, registry.get("alpha").orElseThrow());
+        assertTrue(mine.isResetting());
+        assertEquals(List.of("alpha"), registry.names());
+    }
 }

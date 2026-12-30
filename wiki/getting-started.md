@@ -18,6 +18,7 @@ CataMines creates `plugins/CataMines/` with:
 | `rules.yml` | Shared rules, see [Rule library](rules/rule-library.md) |
 | `drop-tables.yml` | Shared drop lists, see [Drop tables](drops.md#drop-tables) |
 | `holograms.yml` | How holograms look by default, and presets to pick from, see [Holograms](mines.md#presets-and-defaults) |
+| `presets.yml` | Ready-made mines for `/cm quick` |
 | `schematics/` | Schematics for mines |
 | `data/` | What CataMines keeps track of by itself: mined blocks per player (`stats.yml`), tries for drops with `pity` (`pity.yml`), [variables](rules/variables.md) (`variables.yml`) and the state of each mine. Don't edit it |
 
@@ -25,6 +26,11 @@ By default only operators can use CataMines. To let others build mines, see
 [Commands and permissions](commands.md#permissions).
 
 ## Your first mine
+
+Select an area with the WorldEdit wand (`//wand`) and run `/cm quick gold`. The mine is filled, resets by itself and
+players can mine it. `/cm quick gold diamond` uses another preset of `presets.yml`, where you can add your own.
+
+To do it step by step instead:
 
 1. **Select the area** with the WorldEdit wand (`//wand`), like any WorldEdit selection.
 2. **Create the mine:** `/cm create gold`

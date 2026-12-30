@@ -1,0 +1,31 @@
+# Ready-made mines for /cm quick <mine> [preset]. The first one is used when you don't name one.
+# Changes work right away, no reload needed.
+#
+# blocks:    how common each block is, compared to the others
+# timer:     resets this often (30s, 10m, 1h30m), leave it out for no timer
+# remaining: resets when this much is left (20%, or a number of blocks), leave it out to turn it off
+
+starter:
+  blocks: { stone: 70, coal_ore: 20, iron_ore: 10 }
+  timer: 10m
+  remaining: 20%
+
+iron:
+  blocks: { stone: 50, coal_ore: 20, iron_ore: 25, gold_ore: 5 }
+  timer: 10m
+  remaining: 20%
+
+gold:
+  blocks: { stone: 45, iron_ore: 25, gold_ore: 20, redstone_ore: 10 }
+  timer: 15m
+  remaining: 20%
+
+diamond:
+  blocks: { deepslate: 60, deepslate_gold_ore: 15, deepslate_redstone_ore: 15, deepslate_diamond_ore: 10 }
+  timer: 20m
+  remaining: 15%
+
+nether:
+  blocks: { netherrack: 70, nether_quartz_ore: 20, nether_gold_ore: 9, ancient_debris: 1 }
+  timer: 20m
+  remaining: 15%

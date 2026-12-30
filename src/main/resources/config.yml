@@ -1,4 +1,5 @@
-# CataMines settings. Wiki: https://catalysmrl.github.io/CataMines/
+# CataMines settings. You don't need to change anything here: /cm quick <mine> makes a working mine.
+# Everything below is a default; a mine's own settings (/cm gui) win. Wiki: https://catalysmrl.github.io/CataMines/
 
 # en, a file you added to lang/ (like de), or auto (each player's game language)
 language: en
@@ -9,7 +10,7 @@ reset-ms-per-tick: 10
 # true: blocks players place in a mine give no rewards, rules or drops when broken. false: they count like mine blocks.
 track-placed-blocks: true
 
-# Tells the console and players with catamines.updates (operators) when a new version is out on Hangar or Modrinth.
+# Tells the console and players with catamines.updates (operators) when a new version is out.
 update-check: true
 
 # /cm worldguard <mine>: the WorldGuard region it creates, so players can mine there. Afterwards, change a

@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "me.catalysmrl"
-version = "3.4.2"
+version = "3.5.0"
 description = "Mines management plugin"
 
 // Supported range follows FastAsyncWorldEdit: 2.16.3 supports Minecraft 1.21 - 26.3.
@@ -65,7 +65,6 @@ dependencies {
 
     // The API for other plugins (api/), shaded in
     implementation(project(":api"))
-    implementation("org.bstats:bstats-bukkit:3.2.1")
 
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -104,8 +103,6 @@ tasks {
         archiveBaseName.set("catamines")
         archiveVersion.set(project.version.toString())
         archiveClassifier.set("")
-
-        relocate("org.bstats", "me.catalysmrl.catamines.shaded.metrics")
     }
 
     test {

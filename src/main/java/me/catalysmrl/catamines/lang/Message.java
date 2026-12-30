@@ -127,6 +127,11 @@ public final class Message {
     public static final Message REDO_USAGE = of("command.redo.usage");
 
     // ---- Mine commands ----
+    public static final Message QUICK_SUCCESS = of("command.quick.success", "mine", "preset");
+    public static final Message QUICK_UNKNOWN_PRESET = of("command.quick.unknown-preset", "preset", "presets");
+    public static final Message QUICK_PRESETS_BROKEN = of("command.quick.presets-broken", "problems");
+    public static final Message QUICK_DESCRIPTION = of("command.quick.description");
+    public static final Message QUICK_USAGE = of("command.quick.usage");
     public static final Message CREATE_MINE_EXISTS = of("command.create.mine-exists", "mine");
     public static final Message CREATE_INCOMPLETE_REGION = of("command.create.incomplete-region");
     public static final Message CREATE_UNSUPPORTED_SELECTION = of("command.create.unsupported-selection");
@@ -357,6 +362,7 @@ public final class Message {
     public static final Message GUI_PROMPT_REMAINING = of("gui.input.remaining");
     public static final Message GUI_PROMPT_WARNING_TIMES = of("gui.input.warning-times");
     public static final Message GUI_PROMPT_DISPLAY_NAME = of("gui.input.display-name");
+    public static final Message GUI_PROMPT_NEW_MINE = of("gui.input.new-mine");
     public static final Message GUI_PROMPT_RENAME = of("gui.input.rename");
     public static final Message GUI_INVALID_TIMES = of("gui.input.invalid-times", "input");
     public static final Message GUI_TITLE_VARIANTS = of("gui.variants.title", "mine");

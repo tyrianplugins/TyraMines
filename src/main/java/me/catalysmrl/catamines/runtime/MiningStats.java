@@ -43,6 +43,9 @@ public final class MiningStats {
     private final Path file;
     private final Map<UUID, Player> players = new HashMap<>();
     private final Map<String, Top> tops = new HashMap<>();
+    /** Blocks everyone mined per mine, and in total under {@link #EVERYWHERE}; scoreboards ask for them all the time. */
+    private final Map<String, Long> totals = new HashMap<>();
+    private static final String EVERYWHERE = ""; // no mine can have this name
     private boolean changed;
 
     private record Top(long made, List<Entry> entries) {
@@ -57,6 +60,8 @@ public final class MiningStats {
         stats.name = name;
         stats.total++;
         stats.mines.merge(mine, 1L, Long::sum);
+        totals.merge(EVERYWHERE, 1L, Long::sum);
+        totals.merge(mine, 1L, Long::sum);
         changed = true;
     }
 
@@ -81,10 +86,7 @@ public final class MiningStats {
 
     /** Blocks everyone mined in {@code mine}, or everywhere. */
     public synchronized long total(@Nullable String mine) {
-        long sum = 0;
-        for (Player stats : players.values())
-            sum += mine == null ? stats.total : stats.mines.getOrDefault(mine, 0L);
-        return sum;
+        return totals.getOrDefault(mine == null ? EVERYWHERE : mine, 0L);
     }
 
     /** The players who mined the most, in every mine or in {@code mine}; sorted again at most every 10 seconds. */
@@ -112,6 +114,9 @@ public final class MiningStats {
             if (blocks != null)
                 stats.mines.merge(to, blocks, Long::sum);
         }
+        Long total = totals.remove(from);
+        if (total != null)
+            totals.merge(to, total, Long::sum);
         tops.clear();
         changed = true;
     }
@@ -121,6 +126,7 @@ public final class MiningStats {
     public synchronized void load() throws IOException {
         players.clear();
         tops.clear();
+        totals.clear();
         changed = false;
         if (!Files.exists(file))
             return;
@@ -147,6 +153,8 @@ public final class MiningStats {
             stats.total = map.get("blocks") instanceof Number n ? n.longValue()
                     : stats.mines.values().stream().mapToLong(Long::longValue).sum();
             players.put(uuid, stats);
+            totals.merge(EVERYWHERE, stats.total, Long::sum);
+            stats.mines.forEach((mine, blocks) -> totals.merge(mine, blocks, Long::sum));
         });
     }
 

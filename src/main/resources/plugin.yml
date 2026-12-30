@@ -3,6 +3,8 @@ version: ${version}
 main: me.catalysmrl.catamines.CataMines
 api-version: '1.21'
 authors: [ CatalysmRL (C4t4lysm) ]
+contributors: [ TyrianPlugins ]
+website: https://github.com/tyrianplugins/CataMines
 description: ${description}
 load: POSTWORLD
 depend: [ WorldEdit ]
@@ -23,6 +25,7 @@ permissions:
       catamines.stats: true
       catamines.top: true
       catamines.info: true
+      catamines.quick: true
       catamines.create: true
       catamines.delete: true
       catamines.rename: true
@@ -75,6 +78,9 @@ permissions:
     default: op
   catamines.info:
     description: Lets you see a mine's regions, variants and state.
+    default: op
+  catamines.quick:
+    description: Lets you make finished mines from presets.
     default: op
   catamines.create:
     description: Lets you create mines.

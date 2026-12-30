@@ -566,10 +566,11 @@ public final class MineListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void countBlocks(BlockBreakEvent event) {
+        lastBrokenAt = event.getBlock().getLocation();
+        lastBrokenHit = null; // also for placed blocks: a mine block broken here earlier must not lend them its drops
         if (forgetPlaced(event.getBlock(), brokenType(event)))
             return;
         Hit hit = find(event);
-        lastBrokenAt = event.getBlock().getLocation();
         lastBrokenHit = hit;
         if (hit == null)
             return;

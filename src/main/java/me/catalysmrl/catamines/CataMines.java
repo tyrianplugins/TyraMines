@@ -13,6 +13,7 @@ import me.catalysmrl.catamines.items.ItemHooks;
 import me.catalysmrl.catamines.items.ItemLibrary;
 import me.catalysmrl.catamines.model.yaml.MineFormatException;
 import me.catalysmrl.catamines.model.yaml.MineReader;
+import me.catalysmrl.catamines.model.yaml.PresetReader;
 import me.catalysmrl.catamines.reset.MineListener;
 import me.catalysmrl.catamines.reset.MineResetter;
 import me.catalysmrl.catamines.reset.ResetScheduler;
@@ -36,7 +37,6 @@ import me.catalysmrl.catamines.rules.Popups;
 import me.catalysmrl.catamines.rules.RuleLibrary;
 import me.catalysmrl.catamines.rules.RuleTasks;
 import me.catalysmrl.catamines.rules.WorldComponents;
-import me.catalysmrl.catamines.runtime.FeatureUsage;
 import me.catalysmrl.catamines.runtime.Mine;
 import me.catalysmrl.catamines.runtime.MiningStats;
 import me.catalysmrl.catamines.runtime.PityCounters;
@@ -46,10 +46,6 @@ import me.catalysmrl.catamines.utils.UpdateChecker;
 import me.catalysmrl.catamines.utils.placeholders.CataMinePlaceHolders;
 import me.catalysmrl.catamines.worldedit.CompiledMine;
 import me.catalysmrl.catamines.worldguard.MineRegions;
-import org.bstats.bukkit.Metrics;
-import org.bstats.charts.AdvancedPie;
-import org.bstats.charts.SimplePie;
-import org.bstats.charts.SingleLineChart;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
@@ -65,10 +61,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
-import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.stream.Stream;
@@ -97,7 +90,6 @@ public final class CataMines extends JavaPlugin {
     private MineResetter resetter;
     private Variables variables;
     private Holograms holograms;
-    private Metrics metrics;
     private ResetScheduler resetScheduler;
     private @Nullable MineRegions mineRegions;
     private UpdateChecker updateChecker;
@@ -128,6 +120,8 @@ public final class CataMines extends JavaPlugin {
         dropTables = new DropTables(
                 getDataFolder().toPath().resolve(DropTables.FILE), getLogger());
         dropTables.load();
+        if (!new File(getDataFolder(), PresetReader.FILE).exists())
+            saveResource(PresetReader.FILE, false);
         moveOldDataFiles();
         mineRegistry = new MineRegistry(getDataFolder().toPath().resolve("mines"),
                 getDataFolder().toPath().resolve("data").resolve("mines"), getLogger());
@@ -145,19 +139,12 @@ public final class CataMines extends JavaPlugin {
             getLogger().log(Level.SEVERE, "Could not load mines", e);
         }
 
-        variables = new Variables(getDataFolder().toPath().resolve("data").resolve("variables.yml"));
-        try {
-            variables.load();
-        } catch (IOException e) {
-            getLogger().log(Level.SEVERE, "Could not load variables.yml", e);
-        }
+        Path data = getDataFolder().toPath().resolve("data");
+        variables = new Variables(data.resolve("variables.yml"));
+        loadData(data.resolve("variables.yml"), variables::load);
         mineRegistry.setVariables(variables);
-        stats = new MiningStats(getDataFolder().toPath().resolve("data").resolve("stats.yml"));
-        try {
-            stats.load();
-        } catch (IOException | RuntimeException e) {
-            getLogger().log(Level.SEVERE, "Could not load stats.yml", e);
-        }
+        stats = new MiningStats(data.resolve("stats.yml"));
+        loadData(data.resolve("stats.yml"), stats::load);
         mineRegistry.addListener(new MineRegistry.ChangeListener() {
             @Override
             public void renamed(Mine mine,
@@ -165,12 +152,8 @@ public final class CataMines extends JavaPlugin {
                 stats.renameMine(before.name(), mine.name());
             }
         });
-        pity = new PityCounters(getDataFolder().toPath().resolve("data").resolve("pity.yml"));
-        try {
-            pity.load();
-        } catch (IOException | RuntimeException e) {
-            getLogger().log(Level.SEVERE, "Could not load pity.yml", e);
-        }
+        pity = new PityCounters(data.resolve("pity.yml"));
+        loadData(data.resolve("pity.yml"), pity::load);
         // Rules change variables often (every block): save them every minute instead
         getServer().getScheduler().runTaskTimerAsynchronously(this, this::saveVariables, 1200, 1200);
 
@@ -275,7 +258,6 @@ public final class CataMines extends JavaPlugin {
         if (CompatibilityProvider.isPapiEnabled())
             new CataMinePlaceHolders(this).register();
 
-        setupMetrics();
         updateChecker = new UpdateChecker(this);
         updateChecker.start();
     }
@@ -299,13 +281,35 @@ public final class CataMines extends JavaPlugin {
             resetScheduler.stop();
         if (resetter != null)
             resetter.shutdown();
-        if (metrics != null)
-            metrics.shutdown();
         if (mineRegistry != null)
             mineRegistry.saveAllStates();
         if (variables != null)
             saveVariables();
         INSTANCE = null;
+    }
+
+    @FunctionalInterface
+    private interface Loader {
+        void load() throws IOException;
+    }
+
+    /**
+     * Loads a data file. One that can't be read is copied to {@code <name>.broken} first: the plugin starts with
+     * empty data then, and the next save would overwrite what could still be rescued by hand.
+     */
+    private void loadData(Path file, Loader loader) {
+        try {
+            loader.load();
+        } catch (IOException | RuntimeException e) {
+            getLogger().log(Level.SEVERE, "Could not load " + file.getFileName(), e);
+            Path copy = file.resolveSibling(file.getFileName() + ".broken");
+            try {
+                Files.copy(file, copy, StandardCopyOption.REPLACE_EXISTING);
+                getLogger().severe("Starting with empty data. The unreadable file is kept as data/" + copy.getFileName());
+            } catch (IOException copyFailed) {
+                getLogger().log(Level.SEVERE, "Could not keep a copy of " + file.getFileName(), copyFailed);
+            }
+        }
     }
 
     /** Paper, not Spigot: commands and texts use Paper-only APIs. */
@@ -316,52 +320,6 @@ public final class CataMines extends JavaPlugin {
         } catch (ClassNotFoundException e) {
             return false;
         }
-    }
-
-    private void setupMetrics() {
-        metrics = new Metrics(this, 12889);
-        metrics.addCustomChart(new SimplePie("we_implementation",
-                () -> CompatibilityProvider.isFaweEnabled() ? "FastAsyncWorldEdit" : "WorldEdit"));
-        metrics.addCustomChart(new SingleLineChart("mines", () -> mineRegistry.all().size()));
-        // Only counts and names of features are sent, nothing about the mines themselves
-        metrics.addCustomChart(new SimplePie("mine_count",
-                () -> FeatureUsage.countRange(mineRegistry.all().size())));
-        metrics.addCustomChart(new AdvancedPie("features", this::usedFeatures));
-        metrics.addCustomChart(new AdvancedPie("integrations", () -> {
-            Map<String, Integer> installed = new HashMap<>();
-            for (String name : List.of("PlaceholderAPI", "WorldGuard", "Vault", "Skript", "Multiverse-Core"))
-                if (getServer().getPluginManager().isPluginEnabled(name))
-                    installed.put(name, 1);
-            return installed;
-        }));
-        metrics.addCustomChart(new SimplePie("from_v2", () -> {
-            File[] backups = new File(getDataFolder(), "mines/v2-backup").listFiles();
-            return backups != null && backups.length > 0 ? "Yes" : "No";
-        }));
-        metrics.addCustomChart(new SimplePie("language",
-                () -> getConfig().getString("language", "en").toLowerCase(Locale.ROOT)));
-    }
-
-    /** Each feature the mines use, once (bStats adds them up over all servers). */
-    private Map<String, Integer> usedFeatures() {
-        List<MineDefinition> definitions = mineRegistry.all().stream()
-                .map(Mine::definition).toList();
-        Map<String, Integer> used = new HashMap<>();
-        for (String feature : FeatureUsage.of(definitions))
-            used.put(feature, 1);
-        if (!ruleLibrary.names().isEmpty())
-            used.put("Rule library", 1);
-        if (!itemLibrary.names().isEmpty())
-            used.put("Item library", 1);
-        if (mineRegions != null) {
-            try {
-                if (definitions.stream().anyMatch(d -> !mineRegions.existing(d).isEmpty()))
-                    used.put("WorldGuard regions", 1);
-            } catch (RuntimeException ignored) {
-                // WorldGuard's regions weren't readable just now; counted next time
-            }
-        }
-        return used;
     }
 
     public @Nullable UpdateChecker getUpdateChecker() {

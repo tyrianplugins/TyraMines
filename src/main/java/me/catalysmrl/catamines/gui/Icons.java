@@ -39,6 +39,8 @@ public final class Icons {
     public static final Icon LIST_MINE_SUSPENDED = of("gui.list.mine-suspended", "mine", "display-name", "problems");
     public static final Icon LIST_MINE_BROKEN = of("gui.list.mine-broken", "mine");
 
+    public static final Icon LIST_MINE_ADD = of("gui.list.mine-add");
+
     // ---- Mine ----
     public static final Icon MINE_COMPOSITION = of("gui.mine.composition", "blocks", "variants");
     public static final Icon MINE_TIMER = of("gui.mine.timer", "timer");

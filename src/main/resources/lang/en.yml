@@ -33,7 +33,7 @@ mine:
     - "<gray>Resets in <green><mine.next-reset>"
 
 update:
-  available: "<prefix> <gray>CataMines <green><version><gray> is out, you have <current>. <click:open_url:'https://catalysmrl.github.io/CataMines/download/'><hover:show_text:'<gray>Open the download page'><aqua><u>Download</u></hover></click>"
+  available: "<prefix> <gray>CataMines <green><version><gray> is out, you have <current>. <click:open_url:'https://github.com/tyrianplugins/CataMines/releases/latest'><hover:show_text:'<gray>Open the download page'><aqua><u>Download</u></hover></click>"
 
 time:
   short:
@@ -64,7 +64,7 @@ error:
   no-nbt-permission: "<prefix> <red>Blocks with NBT ({...}) need the permission catamines-admin.nbt."
   mine-not-found: "<prefix> <red>That mine doesn't exist."
   invalid-target: "<prefix> <gold><target> <red>isn't a valid target."
-  no-mines: "<prefix> <gray>There are no mines yet. Create one with <aqua>/cm create \\<mine><gray>."
+  no-mines: "<prefix> <gray>There are no mines yet. Select an area with <aqua>//wand<gray>, then type <aqua>/cm quick \\<mine><gray>."
   no-pending-confirmation: "<prefix> <gray>You have nothing to confirm."
   command-failed: "<prefix> <red>Something went wrong for <gold><target><red>. Check the console."
 
@@ -199,6 +199,14 @@ command:
     description: "Redoes your last undone change."
     summary: "Redoes an undone change"
     usage: "/cm redo"
+
+  quick:
+    success: "<prefix> <green><mine> is ready! <gray>(preset <aqua><preset><gray>) Change it with <gold>/cm gui <mine><gray>, or take it back with <gold>/cm undo<gray>."
+    unknown-preset: "<prefix> <red>There is no preset <gold><preset><red>. Presets: <gold><presets>"
+    presets-broken: "<prefix> <red>Can't use that preset, fix presets.yml: <gold><problems>"
+    description: "Makes a finished mine from your WorldEdit selection: filled, resetting by itself and open in WorldGuard."
+    summary: "Makes a finished mine"
+    usage: "/cm quick \\<mine> [preset]"
 
   create:
     mine-exists: "<prefix> <red>Mine <gold><mine> <red>already exists."
@@ -496,6 +504,7 @@ gui:
     targeter: "<prefix> <gray>Who should it go to? Type a targeter, like <aqua>@playersNearMine{d=10}<gray>, <aqua>@playersInMine<gray>, <aqua>@world<gray> or <aqua>@server<gray>, or <aqua>default<gray>."
     invalid-targeter: "<prefix> <red>That doesn't work: <problem>"
     display-name: "<prefix> <gray>The new display name? Colors like <aqua>&b <gray>or <aqua>\\<aqua> <gray>work."
+    new-mine: "<prefix> <gray>What should the mine be called? Letters, numbers, - and _ only."
     rename: "<prefix> <gray>The new name? Letters, numbers, - and _ only."
     invalid-times: "<prefix> <gold><input> <red>aren't times. Use e.g. 60s, 20s, 5s."
     variant-name: "<prefix> <gray>The new variant's name? Letters, numbers, - and _ only."
@@ -580,6 +589,14 @@ gui:
       lore:
         - "<red>The file has errors and isn't loaded."
         - "<gray>See /cm reload <mine>"
+
+    mine-add:
+      name: "<green>New mine"
+      lore:
+        - "<gray>Select an area with WorldEdit first."
+        - ""
+        - "<yellow>Left click <gray>for a finished mine"
+        - "<yellow>Right click <gray>for an empty one"
 
   mine:
     title: "<dark_gray>Mine <mine>"

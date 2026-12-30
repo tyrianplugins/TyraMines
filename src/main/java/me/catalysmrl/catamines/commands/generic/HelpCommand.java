@@ -35,10 +35,11 @@ public class HelpCommand extends SubCommand {
 
     /** The commands of each page, by name. Commands not listed here go on the last page. */
     private static final List<List<String>> PAGES = List.of(
-            List.of("gui", "create", "set", "reset", "info", "list", "teleport", "delete"),
-            List.of("redefine", "region", "variant", "pattern", "unset", "select", "show", "copy", "rename",
-                    "displayname"),
-            List.of("timer", "remaining", "hologram", "worldguard", "stats", "top"),
+            // Everything a normal mine needs; the rest is for special cases
+            List.of("quick", "gui", "set", "unset", "timer", "remaining", "reset", "teleport", "list", "delete"),
+            List.of("create", "info", "redefine", "select", "show", "copy", "rename", "displayname", "hologram",
+                    "worldguard"),
+            List.of("region", "variant", "pattern", "stats", "top"),
             List.of("item", "var", "undo", "redo", "reload", "version", "help"));
 
     /** Commands only clicked in other messages, not shown in the list. */

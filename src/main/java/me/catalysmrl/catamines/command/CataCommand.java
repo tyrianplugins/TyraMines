@@ -39,6 +39,7 @@ public final class CataCommand {
                 new StatsCommand(plugin),
                 new TopCommand(plugin),
                 new InfoCommand(plugin),
+                new QuickCommand(plugin),
                 new CreateCommand(plugin),
                 new DeleteCommand(plugin),
                 new RenameCommand(plugin),

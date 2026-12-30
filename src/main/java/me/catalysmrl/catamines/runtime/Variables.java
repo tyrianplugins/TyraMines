@@ -362,12 +362,7 @@ public final class Variables {
     }
 
     synchronized void read(String yaml) {
-        Object root;
-        try {
-            root = new Yaml(new SafeConstructor(new LoaderOptions())).load(yaml);
-        } catch (RuntimeException e) {
-            return;
-        }
+        Object root = new Yaml(new SafeConstructor(new LoaderOptions())).load(yaml);
         if (!(root instanceof Map<?, ?> map))
             return;
         readValues(map.get("global"), global);
