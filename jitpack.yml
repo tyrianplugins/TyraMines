@@ -1,4 +1,4 @@
-# Builds the API for other plugins (com.github.CatalysmRL.CataMines:catamines-api:<tag>).
+# Builds the API for other plugins (com.github.tyrianplugins.TyraMines:tyramines-api:<tag>).
 # Gradle runs on Java 17 here and downloads the JDK 25 the build uses.
 jdk:
   - openjdk17

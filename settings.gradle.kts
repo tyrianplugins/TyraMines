@@ -3,7 +3,7 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-rootProject.name = "catamines"
+rootProject.name = "tyramines"
 
 // The API other plugins compile against (published through JitPack); shaded into the plugin jar
 include("api")

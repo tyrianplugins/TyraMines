@@ -70,5 +70,5 @@ jobs:
         run: |
           pre=""
           case "$VERSION" in *alpha*|*beta*|*rc*) pre="--prerelease" ;; esac
-          gh release create "v$VERSION" "build/libs/catamines-$VERSION.jar" --target "$GITHUB_SHA" \
-            --title "CataMines $VERSION" --notes-file "$RUNNER_TEMP/notes.md" $pre
+          gh release create "v$VERSION" "build/libs/tyramines-$VERSION.jar" --target "$GITHUB_SHA" \
+            --title "TyraMines $VERSION" --notes-file "$RUNNER_TEMP/notes.md" $pre

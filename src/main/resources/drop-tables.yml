@@ -2,7 +2,7 @@
 # Use one in a drops list with: - table: <name>
 # A table is written like a block's drops: a list, or roll: weighted with items. Tables can use other tables.
 # "chance", "amount" and "if" work on a table line too: amount: 2 rolls the table twice.
-# Reload with /cm reload.
+# Reload with /mine reload.
 #
 # Every block of every mine can drop from a table: in config.yml under mine-defaults, add
 #   drops:

@@ -5,8 +5,8 @@ plugins {
     `maven-publish`
 }
 
-// JitPack serves it as com.github.<user>.<repo>:catamines-api:<tag>
-group = System.getenv("GROUP")?.let { "$it.${System.getenv("ARTIFACT")}" } ?: "me.catalysmrl"
+// JitPack serves it as com.github.<user>.<repo>:tyramines-api:<tag>
+group = System.getenv("GROUP")?.let { "$it.${System.getenv("ARTIFACT")}" } ?: "com.tyrianplugins"
 version = System.getenv("VERSION") ?: rootProject.version
 
 java {
@@ -41,7 +41,7 @@ tasks {
 publishing {
     publications {
         create<MavenPublication>("maven") {
-            artifactId = "catamines-api"
+            artifactId = "tyramines-api"
             from(components["java"])
         }
     }

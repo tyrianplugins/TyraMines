@@ -1,5 +1,5 @@
-# CataMines settings. You don't need to change anything here: /cm quick <mine> makes a working mine.
-# Everything below is a default; a mine's own settings (/cm gui) win. Wiki: https://catalysmrl.github.io/CataMines/
+# TyraMines settings. You don't need to change anything here: /mine quick <mine> makes a working mine.
+# Everything below is a default; a mine's own settings (/mine gui) win. Docs: https://github.com/tyrianplugins/TyraMines/tree/main/docs/wiki
 
 # en, a file you added to lang/ (like de), or auto (each player's game language)
 language: en
@@ -10,11 +10,11 @@ reset-ms-per-tick: 10
 # true: blocks players place in a mine give no rewards, rules or drops when broken. false: they count like mine blocks.
 track-placed-blocks: true
 
-# Tells the console and players with catamines.updates (operators) when a new version is out.
+# Tells the console and players with tyramines.updates (operators) when a new version is out.
 update-check: true
 
-# /cm worldguard <mine>: the WorldGuard region it creates, so players can mine there. Afterwards, change a
-# region with /rg flag like any other (its name is catamines_<mine>_<region>).
+# /mine worldguard <mine>: the WorldGuard region it creates, so players can mine there. Afterwards, change a
+# region with /rg flag like any other (its name is tyramines_<mine>_<region>).
 worldguard:
   priority: 10                     # higher than your spawn or world region
   flags:                           # any WorldGuard flags, like in /rg flag
@@ -33,8 +33,8 @@ mine-defaults:
     drops-to: ground               # ground or inventory
     full-inventory: drop           # with drops-to: inventory: drop, owned (only they can pick it up) or stop
     xp: vanilla                    # experience from mine blocks: vanilla, 5, a range like 2-6, or 0 for none
-    # Items from mine blocks are multiplied by this. Boosters: "cm var set global.booster 1 for 1h" doubles drops
-    # for everyone for an hour, "cm var set player.booster 0.5 for 30m Steve" gives Steve 50% more. 1 = no boosters.
+    # Items from mine blocks are multiplied by this. Boosters: "mine var set global.booster 1 for 1h" doubles drops
+    # for everyone for an hour, "mine var set player.booster 0.5 for 30m Steve" gives Steve 50% more. 1 = no boosters.
     drop-multiplier: "(1 + <var.global.booster>) * (1 + <var.player.booster>)"
     warnings: false                # true or false: chat warnings before a timer reset
     warning-times: [60s, 20s, 5s]

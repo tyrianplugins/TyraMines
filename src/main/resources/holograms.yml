@@ -1,5 +1,5 @@
-# How mine holograms look (/cm hologram). Every setting is explained on the wiki page "Mines", section "Holograms".
-# /cm reload reads this file again.
+# How mine holograms look (/mine hologram). Every setting is explained on the wiki page "Mines", section "Holograms".
+# /mine reload reads this file again.
 
 # The look every hologram starts with. A hologram's own settings and its preset's go over these.
 defaults:
@@ -14,7 +14,7 @@ defaults:
   # brightness: 15               # 0 to 15, or leave it out for the light of the world around it
   # view-range: 64               # blocks
 
-# Looks to pick for a hologram, like "/cm hologram add <mine> title" or the Preset button in its menu. Every setting
+# Looks to pick for a hologram, like "/mine hologram add <mine> title" or the Preset button in its menu. Every setting
 # of defaults can be used, also per line (text lines: size, outline, colors... item and block lines: size, spin,
 # glow). Make your own: copy one, give it a name (lowercase letters, digits, - and _).
 presets:
@@ -83,9 +83,9 @@ presets:
     lines:
       - { text: "<gold><bold>Top miners", size: 1.5, outline: black, shadow: false }
       - "<gray><mine.display-name>"
-      - "<yellow>1. <white>%catamines_top_1_name_<mine.name>% <gray>%catamines_top_1_blocks_<mine.name>%"
-      - "<yellow>2. <white>%catamines_top_2_name_<mine.name>% <gray>%catamines_top_2_blocks_<mine.name>%"
-      - "<yellow>3. <white>%catamines_top_3_name_<mine.name>% <gray>%catamines_top_3_blocks_<mine.name>%"
+      - "<yellow>1. <white>%tyramines_top_1_name_<mine.name>% <gray>%tyramines_top_1_blocks_<mine.name>%"
+      - "<yellow>2. <white>%tyramines_top_2_name_<mine.name>% <gray>%tyramines_top_2_blocks_<mine.name>%"
+      - "<yellow>3. <white>%tyramines_top_3_name_<mine.name>% <gray>%tyramines_top_3_blocks_<mine.name>%"
   # One line
   minimal:
     background: none

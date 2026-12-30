@@ -3,8 +3,8 @@ plugins {
     id("com.gradleup.shadow") version "9.6.1"
 }
 
-group = "me.catalysmrl"
-version = "3.5.0"
+group = "com.tyrianplugins"
+version = "1.0.0"
 description = "Mines management plugin"
 
 // Supported range follows FastAsyncWorldEdit: 2.16.3 supports Minecraft 1.21 - 26.3.
@@ -48,7 +48,7 @@ dependencies {
     compileOnly("com.sk89q.worldedit:worldedit-core:$worldEditVersion")
     compileOnly("com.sk89q.worldedit:worldedit-bukkit:$worldEditVersion") { isTransitive = false }
 
-    // Optional: creates WorldGuard regions for mines (/cm worldguard)
+    // Optional: creates WorldGuard regions for mines (/mine worldguard)
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.17") { isTransitive = false }
     compileOnly("com.sk89q.worldguard:worldguard-core:7.0.17") { isTransitive = false }
 
@@ -82,10 +82,10 @@ tasks {
 
         // Resolve values at configuration time (accessing `project` during execution is deprecated).
         val props = mapOf(
-            "pluginName" to "CataMines",
+            "pluginName" to "TyraMines",
             "version" to project.version.toString(),
             "description" to (project.description ?: ""),
-            "main" to "me.catalysmrl.catamines.CataMines",
+            "main" to "com.tyrianplugins.tyramines.TyraMines",
         )
         inputs.properties(props)
 
@@ -100,7 +100,7 @@ tasks {
     }
 
     shadowJar {
-        archiveBaseName.set("catamines")
+        archiveBaseName.set("tyramines")
         archiveVersion.set(project.version.toString())
         archiveClassifier.set("")
     }

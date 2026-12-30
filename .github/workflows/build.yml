@@ -23,6 +23,6 @@ jobs:
         run: bash ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
-          name: CataMines
-          path: build/libs/catamines-*.jar
+          name: TyraMines
+          path: build/libs/tyramines-*.jar
           if-no-files-found: error

@@ -1,0 +1,186 @@
+# Integrations
+
+## WorldEdit
+
+TyraMines works without it. With [WorldEdit](https://modrinth.com/plugin/worldedit) or
+[FastAsyncWorldEdit](https://modrinth.com/plugin/fastasyncworldedit) installed you also get:
+
+| | Without | With WorldEdit |
+|---|---|---|
+| Selecting | `/mine wand`: boxes | Also WorldEdit's selections: spheres, cylinders, polygons. The one you made last counts |
+| Patterns and `match` | Blocks, percents, `##tags` | Everything `//set` and `//mask` take |
+| Blocks with extra data | No | Loot chests, player heads with skins, signs |
+| Schematics, clipboard | No | Yes |
+| Resets | Spread over ticks | FastAsyncWorldEdit: in the background |
+
+Mines that use one of these are suspended while WorldEdit is missing, and work again once it's back.
+
+## PlaceholderAPI
+
+With [PlaceholderAPI](https://modrinth.com/plugin/placeholderapi) installed, its placeholders work in rules, and
+TyraMines adds its own for scoreboards, holograms and other plugins. Replace `<mine>` with the mine's name:
+
+| Placeholder | |
+|---|---|
+| `%tyramines_name_<mine>%` | The mine's name |
+| `%tyramines_displayname_<mine>%` | Its display name |
+| `%tyramines_remaining_<mine>%` | Blocks left |
+| `%tyramines_total_<mine>%` | Blocks after a reset |
+| `%tyramines_mined_<mine>%` | Blocks mined since the reset |
+| `%tyramines_remainingpercent_<mine>%` | Blocks left in percent |
+| `%tyramines_players_<mine>%` | Players inside the mine |
+| `%tyramines_nextreset_<mine>%` | Time until the timer reset (`4:10`), `-` without a timer |
+| `%tyramines_nextresetshort_<mine>%`, `%tyramines_nextresetlong_<mine>%` | The same as `4m10s` and `4 minutes 10 seconds` |
+| `%tyramines_nextresetseconds_<mine>%` | The same in seconds |
+| `%tyramines_variant_<mine>%` | The variant of the last reset |
+| `%tyramines_nextvariant_<mine>%` | The variant the next reset will fill (picked right after a reset) |
+| `%tyramines_resetpercentage_<mine>%` | The percent of blocks left at which it resets (`0` if it doesn't) |
+| `%tyramines_blocks%`, `%tyramines_blocks_<mine>%` | Blocks the player mined, everywhere or in the mine |
+| `%tyramines_allblocks%`, `%tyramines_allblocks_<mine>%` | Blocks everyone mined, everywhere or in the mine |
+| `%tyramines_top_<place>_name%`, `%tyramines_top_<place>_blocks%` | The player on that [top list](mines.md#mining-stats) place (1 to 100) and their blocks, like `%tyramines_top_1_name%`. `-` and `0` if nobody is there yet |
+| `%tyramines_top_<place>_name_<mine>%`, `%tyramines_top_<place>_blocks_<mine>%` | The same for one mine |
+| `%tyramines_prefix%` | The prefix |
+| `%tyramines_var_...%` | [Variables](rules/variables.md#placeholderapi) |
+| `%tyramines_countdown%` | The countdown text the player would see in the action bar, from the mine they're in or near (see below), whatever the mine's `countdown` setting is. Empty when there's none. |
+
+### The mine near the player
+
+Without `_<mine>`, the placeholders above are about the mine whose countdown reaches the player (its
+[`countdown-to`](settings.md#messages), by default players in the mine or 5 blocks around it): the one they're in,
+else the closest. For example `%tyramines_nextreset%`, `%tyramines_remaining%`, `%tyramines_displayname%`. The `nextreset`
+ones only look at mines with a reset timer. Empty when there's no such mine, so you can show them always. Only the
+mining stats are different: `%tyramines_blocks%` and `%tyramines_allblocks%` count every mine.
+
+To show the countdown with another plugin that uses the action bar (like TAB), set the mines' `countdown` to `none` or
+`bossbar` and put `%tyramines_countdown%` (or your own text with the placeholders without a mine) in that plugin's action bar.
+
+The placeholders of CataMines 2 still work, so scoreboards and holograms keep working after an update. See
+[Migrating from CataMines 2](migrating-from-v2.md#placeholders-and-permissions).
+
+## Vault
+
+With [Vault](https://www.spigotmc.org/resources/34315) and an economy plugin (like EssentialsX), the `money` action
+gives and takes money:
+
+```yaml
+on-break:
+  - money{amount=5-20} @trigger
+```
+
+## Skript
+
+With Skript 2.15 or newer, TyraMines adds this syntax:
+
+| Kind | Syntax |
+|---|---|
+| Event | `on mine reset [of %strings%]` (cancellable), `on mine reset complete [of %strings%]`, `on mine block break [in %strings%]` (cancellable: skips the rules and drops). `event-string` is the mine's name; the break event also has `event-player` and `event-block` |
+| Effect | `reset mine %strings%` |
+| Expression | `reset cause`, `blocks left in mine %string%`, `total blocks in mine %string%`, `percent left in mine %string%`, `time until reset of mine %string%`, `all mines` |
+| Condition | `%locations% is in mine %string%`, `%locations% is not in mine %string%` |
+
+From a rule, `skript{function=reward, args="5"}` calls a Skript function like
+`function reward(p: player, mine: text, n: number)`:
+
+```
+function reward(p: player, mine: text, n: number):
+    send "You got %{_n}% points in %{_mine}%!" to {_p}
+```
+
+## WorldGuard and other protection
+
+TyraMines respects protection plugins: a block that WorldGuard doesn't let a player break runs no rules and gives
+nothing. The mine's `break-requires` are checked after them.
+
+If WorldGuard protects your world, players can't mine a new mine until a region allows it. You don't have to make
+that region yourself: once the mine is ready, run
+
+```
+/mine worldguard <mine>
+```
+
+It creates a WorldGuard region in the shape of the mine, named `tyramines_<mine>_<region>` (one per mine region),
+with the flags from `config.yml`:
+
+```yaml
+worldguard:
+  priority: 10             # higher than your spawn or world region
+  flags:                   # any WorldGuard flags
+    block-break: allow
+    # block-place: allow   # to let players place blocks too
+```
+
+It's a normal WorldGuard region: change it afterwards with `/rg flag`, add members, and so on. Nothing happens on
+its own, so a mine you're still building stays protected until you run the command.
+
+Once a mine has its region, the region follows the mine: it changes shape when you redefine or add a region, is
+renamed with the mine and removed when the mine is deleted. Its flags stay as you set them.
+`/mine worldguard <mine> remove` removes it. `/mine worldguard *` does every mine at once.
+
+!!! note "Round mines"
+    WorldGuard regions are boxes or flat polygons. A cylinder, sphere or schematic mine gets the box around it, so
+    players can also break the few blocks in the corners of that box.
+
+## ItemsAdder, Oraxen, Nexo and MMOItems
+
+Items of these plugins can be used by their own id anywhere TyraMines takes an item: drops, `give`, `drop`,
+`holding`, `hasitem` and mine icons.
+
+| Plugin | Write |
+|---|---|
+| ItemsAdder | `itemsadder:namespace:id`, like `itemsadder:myitems:ruby` |
+| Oraxen | `oraxen:id`, like `oraxen:ruby` |
+| Nexo | `nexo:id`, like `nexo:ruby` |
+| MMOItems | `mmoitems:TYPE:ID`, like `mmoitems:SWORD:CUTLASS` |
+
+```yaml
+drops:
+  - item: "nexo:ruby"
+    chance: 2
+```
+
+The item always comes fresh from its plugin, so when you change it there, the drops change too. In the drops menu,
+clicking such an item in your inventory adds it by its id. `holding{item=nexo:ruby_pickaxe}` checks for that item
+whatever its damage or name.
+
+These plugins load their items a little after the server starts. Until then, mines that use them wait, and they start
+by themselves once the items are there.
+
+Their blocks can be put in mines by id too, like `- block: "oraxen:ruby_ore"`, see
+[Custom blocks of other plugins](blocks.md#custom-blocks-of-other-plugins).
+
+## MythicMobs
+
+With [MythicMobs](https://mythiccraft.io/index.php?pages/official-mythicmobs/) installed, rules can spawn its mobs and
+cast its skills.
+
+`summon` takes MythicMobs mobs with `mythic:` in front of their name, and their level:
+
+```yaml
+on-break:
+  - if: [ "chance{c=0.1}" ]
+    do:
+      - summon{mob=mythic:SkeletonKing, level=3}
+      - message{m="<red>The Skeleton King rises!"} @playersNearMine
+```
+
+`level` can be math, like `level="1 + <stats.mine-blocks> / 10000"` for a boss that gets stronger the more a player
+mined there. Mobs keep their own MythicMobs drops and skills.
+
+`mythicskill` casts one of your MythicMobs skills, so all its effects can be used in mines. The player is the caster,
+and the broken block is where it happens:
+
+```yaml
+on-break:
+  - if: [ "chance{c=1}" ]
+    do:
+      - mythicskill{skill=MeteorStrike}
+```
+
+A skill always needs a player to cast it: it works in `on-break` and with player targeters like `@playersInMine`,
+and is skipped in `on-reset` lines that only target places. In the skill, `@origin` and `@targetlocation` are the broken
+block (or with `at=player`, the player), and `@trigger` is the player.
+
+## For developers
+
+Plugins can read and reset mines, use variables and listen to mine events through the API, see
+[Developer API](developers.md).

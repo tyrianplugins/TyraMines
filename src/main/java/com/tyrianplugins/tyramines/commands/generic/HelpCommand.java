@@ -1,0 +1,246 @@
+package com.tyrianplugins.tyramines.commands.generic;
+
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
+import com.tyrianplugins.tyramines.TyraMines;
+import com.tyrianplugins.tyramines.command.TyraCommand;
+import com.tyrianplugins.tyramines.command.ChatLayout;
+import com.tyrianplugins.tyramines.command.SubCommand;
+import com.tyrianplugins.tyramines.lang.Message;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.JoinConfiguration;
+import net.kyori.adventure.text.TextComponent;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.HoverEvent;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
+import org.bukkit.command.CommandSender;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * {@code /mine help [page|command]}: the commands a player can use, a page per topic, each with a short description.
+ * A command typed without its arguments (and {@code /mine help <command>}) shows how to use that command.
+ */
+public class HelpCommand extends SubCommand {
+
+    /** The commands of each page, by name. Commands not listed here go on the last page. */
+    private static final List<List<String>> PAGES = List.of(
+            // Everything a normal mine needs; the rest is for special cases
+            List.of("wand", "quick", "gui", "set", "unset", "timer", "remaining", "reset", "teleport", "list", "delete"),
+            List.of("create", "info", "redefine", "select", "show", "copy", "rename", "displayname", "hologram",
+                    "worldguard"),
+            List.of("region", "variant", "pattern", "stats", "top"),
+            List.of("item", "var", "undo", "redo", "reload", "version", "help"));
+
+    /** Commands only clicked in other messages, not shown in the list. */
+    private static final List<String> HIDDEN = List.of("confirm");
+
+    /** The bold prefix, for people without permission. Not in the language files on purpose. */
+    private static final Component BOLD_PREFIX = MiniMessage.miniMessage()
+            .deserialize("<bold><gradient:#55ffff:#55ff55>TyraMines</gradient></bold> <dark_gray>»");
+
+    private static final TextColor SLASH = NamedTextColor.AQUA;
+    private static final TextColor LITERAL = NamedTextColor.WHITE;
+    private static final TextColor REQUIRED = NamedTextColor.GREEN;
+    private static final TextColor OPTIONAL = NamedTextColor.GRAY;
+
+    private final TyraCommand root;
+
+    public HelpCommand(TyraMines plugin, TyraCommand root) {
+        super(plugin, "help", Message.HELP_USAGE, Message.HELP_DESCRIPTION);
+        this.root = root;
+    }
+
+    @Override
+    protected void build(LiteralArgumentBuilder<CommandSourceStack> node) {
+        node.executes(ctx -> {
+            show(sender(ctx), 1);
+            return Command.SINGLE_SUCCESS;
+        }).then(argument("page", IntegerArgumentType.integer(1)).executes(ctx -> {
+            show(sender(ctx), IntegerArgumentType.getInteger(ctx, "page"));
+            return Command.SINGLE_SUCCESS;
+        })).then(argument("command", StringArgumentType.word()).suggests((ctx, builder) -> {
+            for (SubCommand command : root.getSubCommands()) {
+                if (!HIDDEN.contains(command.getName()) && command.hasAccess(ctx.getSource().getSender())
+                        && command.getName().startsWith(builder.getRemainingLowerCase()))
+                    builder.suggest(command.getName());
+            }
+            return builder.buildFuture();
+        }).executes(ctx -> {
+            CommandSender sender = sender(ctx);
+            String name = StringArgumentType.getString(ctx, "command").toLowerCase(Locale.ROOT);
+            SubCommand command = find(name);
+            if (command == null || !command.hasAccess(sender))
+                throw fail(sender, Message.HELP_UNKNOWN_COMMAND, name);
+            showCommand(sender, command);
+            return Command.SINGLE_SUCCESS;
+        }));
+    }
+
+    /** {@code /mine}: the first page, or who made it and which version without permission. */
+    public void show(CommandSender sender) {
+        show(sender, 1);
+    }
+
+    private void show(CommandSender sender, int page) {
+        if (!hasAccess(sender)) {
+            sender.sendMessage(BOLD_PREFIX.append(Component.space())
+                    .append(Message.HELP_NO_ACCESS.component(sender, plugin.getPluginMeta().getVersion())));
+            return;
+        }
+        List<List<SubCommand>> pages = pages(sender);
+        if (pages.isEmpty()) {
+            Message.NO_PERMISSION.send(sender);
+            return;
+        }
+        int index = Math.clamp(page, 1, pages.size()) - 1;
+        header(sender);
+        for (SubCommand command : pages.get(index)) {
+            Component description = command.getDescription() == null ? Component.empty()
+                    : command.getDescription().summary().component(sender);
+            Component hover = Component.join(JoinConfiguration.newlines(),
+                    usageLines(sender, command)).append(Component.newline())
+                    .append(Message.HELP_ENTRY_HOVER.component(sender));
+            sender.sendMessage(Message.HELP_ENTRY.component(sender, command.getName(), description)
+                    .hoverEvent(HoverEvent.showText(hover))
+                    .clickEvent(ClickEvent.suggestCommand("/mine " + command.getName() + " ")));
+        }
+        sender.sendMessage(Component.empty());
+        sender.sendMessage(ChatLayout.divider(Message.HELP_FOOTER.component(sender,
+                ChatLayout.arrow(sender, Message.HELP_PREVIOUS, index, "/mine help"),
+                index + 1, pages.size(),
+                ChatLayout.arrow(sender, Message.HELP_NEXT, index + 1 < pages.size() ? index + 2 : 0, "/mine help"))));
+    }
+
+    /** The plugin's name in the middle of a line, with the version on hover, and an empty line. */
+    private void header(CommandSender sender) {
+        sender.sendMessage(ChatLayout.divider(Message.HELP_HEADER.component(sender))
+                .hoverEvent(HoverEvent.showText(Message.HELP_VERSION_HOVER.component(sender,
+                        plugin.getPluginMeta().getVersion()))));
+        sender.sendMessage(Component.empty());
+    }
+
+    /** How to use {@code command}: its description and every way to type it. */
+    public void showCommand(CommandSender sender, SubCommand command) {
+        header(sender);
+        if (command.getDescription() != null) {
+            Message.HELP_COMMAND_DESCRIPTION.send(sender, command.getDescription().component(sender));
+            sender.sendMessage(Component.empty());
+        }
+        for (Component line : usageLines(sender, command)) {
+            String typed = PlainTextComponentSerializer.plainText().serialize(line);
+            sender.sendMessage(line.hoverEvent(HoverEvent.showText(Message.HELP_ENTRY_HOVER.component(sender)))
+                    .clickEvent(ClickEvent.suggestCommand(fillIn(typed))));
+        }
+        ChatLayout.footer(sender);
+    }
+
+    /** The commands of every page with at least one the sender can use. */
+    private List<List<SubCommand>> pages(CommandSender sender) {
+        List<List<SubCommand>> pages = new ArrayList<>();
+        for (List<String> names : PAGES) {
+            List<SubCommand> commands = new ArrayList<>();
+            for (String name : names) {
+                SubCommand command = find(name);
+                if (command != null && command.hasAccess(sender))
+                    commands.add(command);
+            }
+            pages.add(commands);
+        }
+        // Commands nobody put on a page yet: on the last page
+        for (SubCommand command : root.getSubCommands()) {
+            if (PAGES.stream().noneMatch(names -> names.contains(command.getName()))
+                    && !HIDDEN.contains(command.getName()) && command.getUsage() != null && command.hasAccess(sender))
+                pages.getLast().add(command);
+        }
+        pages.removeIf(List::isEmpty);
+        return pages;
+    }
+
+    private @Nullable SubCommand find(String name) {
+        for (SubCommand command : root.getSubCommands()) {
+            if (command.getName().equals(name))
+                return command;
+        }
+        return null;
+    }
+
+    // ---- Usage lines ----
+
+    /**
+     * The command's usage text, one line per way to type it ({@code |} between them, like
+     * {@code /mine region add <mine> <name> | remove <mine:region>}), in colors: {@code <required>} and
+     * {@code [optional]}.
+     */
+    private static List<Component> usageLines(CommandSender sender, SubCommand command) {
+        if (command.getUsage() == null)
+            return List.of(Component.text("/mine " + command.getName(), LITERAL));
+        String usage = PlainTextComponentSerializer.plainText().serialize(command.getUsage().component(sender));
+        List<Component> lines = new ArrayList<>();
+        for (String way : usage.split(" \\| ")) {
+            way = way.trim();
+            if (!way.startsWith("/"))
+                way = "/mine " + command.getName() + " " + way;
+            lines.add(colored(way));
+        }
+        return lines;
+    }
+
+    /** Colors the words of a usage line: the command white, {@code <required>} green, {@code [optional]} gray. */
+    private static Component colored(String line) {
+        TextComponent.Builder built = Component.text();
+        List<String> words = words(line);
+        for (int i = 0; i < words.size(); i++) {
+            String word = words.get(i);
+            TextColor color = i == 0 ? SLASH : word.startsWith("<") ? REQUIRED : word.startsWith("[") ? OPTIONAL : LITERAL;
+            if (i > 0)
+                built.append(Component.space());
+            built.append(Component.text(word, color));
+        }
+        return built.build().decoration(TextDecoration.ITALIC, false);
+    }
+
+    /** Splits on spaces, but keeps {@code <display name>} and {@code [for <time>]} together. */
+    private static List<String> words(String line) {
+        List<String> words = new ArrayList<>();
+        StringBuilder word = new StringBuilder();
+        int depth = 0;
+        for (char c : line.toCharArray()) {
+            if (c == '<' || c == '[')
+                depth++;
+            else if ((c == '>' || c == ']') && depth > 0)
+                depth--;
+            if (c == ' ' && depth == 0) {
+                if (!word.isEmpty())
+                    words.add(word.toString());
+                word.setLength(0);
+            } else {
+                word.append(c);
+            }
+        }
+        if (!word.isEmpty())
+            words.add(word.toString());
+        return words;
+    }
+
+    /** What clicking a usage line types: the words before the first argument. */
+    private static String fillIn(String line) {
+        StringBuilder typed = new StringBuilder();
+        for (String word : words(line)) {
+            if (word.startsWith("<") || word.startsWith("[") || word.contains("|"))
+                break;
+            typed.append(word).append(' ');
+        }
+        return typed.toString();
+    }
+}

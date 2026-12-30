@@ -1,4 +1,4 @@
-# CataMines v3 mine format
+# TyraMines mine format
 
 Design spec for mine files (`format-version: 1`). Changes to the format after the first release raise the version
 and come with a migration.
@@ -7,7 +7,7 @@ and come with a migration.
 
 | Term | Meaning |
 |---|---|
-| **Mine** | A named set of regions that regenerate. One file per mine: `plugins/CataMines/mines/<name>.yml`. |
+| **Mine** | A named set of regions that regenerate. One file per mine: `plugins/TyraMines/mines/<name>.yml`. |
 | **Region** | A named shape: any WorldEdit selection, or a schematic placement. Defined once per mine. |
 | **Variant** | One possible outcome of a reset. A reset rolls one variant (by default by weight) and runs its steps. |
 | **Step** | "Fill region X with this content." Steps run in order; later steps overwrite earlier ones where regions overlap. |
@@ -78,7 +78,7 @@ on-reset:
 | `reset` | reset conditions | none | Without any, the mine only resets manually. |
 | `on-<trigger>` | rules | none | Mine-level triggers, see [Triggers](#triggers). |
 | `settings` | settings | defaults | See [Settings](#settings). |
-| `holograms` | list | none | Floating text, items and blocks at the mine (display entities, not saved in the world), see "Holograms". Set with `/cm hologram` or the menu. |
+| `holograms` | list | none | Floating text, items and blocks at the mine (display entities, not saved in the world), see "Holograms". Set with `/mine hologram` or the menu. |
 | `drops` | list or section | none | Extra drops for every block of the mine (also pattern and schematic steps), on top of the blocks' own: like a block's `drops`, but they never replace the vanilla drops (no `replace`). See "Drops". |
 | `block-settings` | list | none | Drops, rules, hits, hardness, xp and glow for blocks that aren't in the `blocks:` list of the step that placed them: from `pattern:` and schematic steps, or put there by rules (`setblock`). Block entries without `weight`. See "Block settings". |
 
@@ -90,32 +90,32 @@ Any WorldEdit selection type, plus schematics. Coordinates are `[x, y, z]` (or `
 |---|---|
 | `cuboid` | `min`, `max` |
 | `poly2d` | `points: [[x, z], ...]`, `min-y`, `max-y` |
-| `ellipsoid` | `center`, `radius: [rx, ry, rz]` (a sphere is an ellipsoid with equal radii); optional `min-y`, `max-y` cut it: only the layers from `min-y` to `max-y` (both included) belong to it, like a dome on the ground. Set with `/cm region cut <mine:region> below\|above <y\|here>` or `none` |
+| `ellipsoid` | `center`, `radius: [rx, ry, rz]` (a sphere is an ellipsoid with equal radii); optional `min-y`, `max-y` cut it: only the layers from `min-y` to `max-y` (both included) belong to it, like a dome on the ground. Set with `/mine region cut <mine:region> below\|above <y\|here>` or `none` |
 | `cylinder` | `center`, `radius: [rx, rz]`, `min-y`, `max-y` |
 | `convex` | `points: [[x, y, z], ...]` |
-| `schematic` | `file` (in `plugins/CataMines/schematics/`), `origin`, optional `rotate: 0/90/180/270` |
+| `schematic` | `file` (in `plugins/TyraMines/schematics/`), `origin`, optional `rotate: 0/90/180/270` |
 
 All regions also take `world`. Region names follow the same rules as mine names.
 
 A step on a `schematic` region without `blocks:`/`pattern:` pastes the schematic as it is. With `blocks:` or a
 `pattern:`, it fills the schematic's shape (its non-air blocks, rotated and placed like a paste) instead, so a
-dome or statue can refill with ores. Regions are added with `/cm region add <mine> <name> [clipboard|schematic]`
-(your WorldEdit selection, or a schematic, see below), moved with `/cm redefine` and removed with
-`/cm region remove <mine:region>` (only when no step uses them), or in the GUI.
+dome or statue can refill with ores. Regions are added with `/mine region add <mine> <name> [clipboard|schematic]`
+(your selection, or a schematic, see below), moved with `/mine redefine` and removed with
+`/mine region remove <mine:region>` (only when no step uses them), or in the GUI.
 
-The schematic argument of `/cm create` and `/cm region add` is one of:
+The schematic argument of `/mine create` and `/mine region add` is one of:
 
 - `clipboard`: the player's WorldEdit clipboard, saved as `schematics/<mine or region>.schem` (`-2`, `-3`, ... if
   taken). A clipboard turned with `//rotate` keeps that as `rotate:`; flipped, or turned by an angle that isn't a
   multiple of 90, is refused.
-- a file in `plugins/CataMines/schematics/`.
+- a file in `plugins/TyraMines/schematics/`.
 - a file in WorldEdit's schematics folder (with FAWE also the player's own folder in it), copied into
-  `plugins/CataMines/schematics/` on use.
+  `plugins/TyraMines/schematics/` on use.
 
 It's placed where `//paste` would put it: the clipboard's origin (where you stood when copying) goes to where you
 stand.
 
-A step is filled with a pattern with `/cm pattern <mine[:variant[:region]]> <pattern>` (a region no step of the
+A step is filled with a pattern with `/mine pattern <mine[:variant[:region]]> <pattern>` (a region no step of the
 variant fills yet gets a new step), or in the GUI.
 
 ## Variants
@@ -134,7 +134,7 @@ variant fills yet gets a new step), or in the GUI.
 |---|---|---|---|
 | `fill` | region name | required | |
 | `blocks` | list of block entries | one of `blocks`/`pattern` | Editable in the GUI; supports per-block triggers. |
-| `pattern` | WorldEdit pattern | one of `blocks`/`pattern` | Anything `//set` accepts (`##ores`, `50%stone,50%andesite`, ...). Passed to WorldEdit/FAWE as is. Set with `/cm pattern` or in the menus, `N%block,...` and a block tag (`##oak_logs`, weight 1 per block) become a block list instead; in the file only `N%block,...` does. |
+| `pattern` | WorldEdit pattern | one of `blocks`/`pattern` | Anything `//set` accepts (`##ores`, `50%stone,50%andesite`, ...). Passed to WorldEdit/FAWE as is. Set with `/mine pattern` or in the menus, `N%block,...` and a block tag (`##oak_logs`, weight 1 per block) become a block list instead; in the file only `N%block,...` does. |
 | `chance` | 0-100 | `100` | Percent of resets the step runs in (`100` = every reset), e.g. a glass cube with a diamond core in 10% of resets. With `steps-roll: weighted` it is the weight. |
 | `refill` | `all` / `air` | `all` | `air`: only refill mined-out (air) spots, keep blocks that are still there. Not for steps that paste a schematic. |
 | `regenerate` | `none` / `instant` / a time | the mine's | This step's own `regenerate` (see Settings), e.g. only the ore layer of an arena grows back. |
@@ -222,7 +222,7 @@ Blocks of plugins like ItemsAdder, Oraxen or Nexo are vanilla block states with 
 blocks, mushroom blocks or tripwire). They can be written by id: `itemsadder:namespace:id`, `oraxen:id`, `nexo:id`,
 `mmoitems:N` (`items/ItemHooks` resolves the id to the plugin's block state when the mine is compiled, and such an
 entry always matches by all states of it). For other plugins, write the state they use for the block (F3 shows it)
-and set `match-by: states`. WorldEdit places it, the plugin gives it its texture, hardness and drops, and CataMines
+and set `match-by: states`. WorldEdit places it, the plugin gives it its texture, hardness and drops, and TyraMines
 tells the blocks apart for rules and drops. Furniture (entities) can't be placed in a mine.
 
 ```yaml
@@ -303,7 +303,7 @@ click sets one up.
 | `chance` | 0-100 or math | `100` | Percent chance this item drops (every item rolls on its own). With `roll: weighted` it is the weight. `5%` works too. Math with placeholders (`"0.5 * (1 + <var.player.luck>)"`) is worked out on every break: 100 or more always drops, 0 or less never. |
 | `owner` | `true` or a time | none | Only the player who mined it can pick it up: until it's gone (`true`) or for a while (`30s`, `5m`). Mobs and hoppers still can. Only for items on the ground (`drops-to: inventory` puts them in the inventory). |
 | `pity` | tries | none | Bad luck protection: drops at the latest on this try (2 to 1000000). A try is every roll of this item (its `if` held); a drop (by chance or pity) starts the count over. Counted per player and `item` (or `table:<name>`), the same in every mine, kept in `pity.yml`. Only in lists that roll `each`. `<drop.tries>` in `on-drop` is the try it dropped on. |
-| `glow` | `true` or a color | none | A glowing outline while it lies on the ground: `true` for the color of its name (white for plain items), one of the 16 chat colors (`gold`, `light_purple`, ...) or `#rrggbb` (glows in the nearest of those). Uses teams on the main scoreboard (`catamines_glow_<color>`): players shown another scoreboard see white. |
+| `glow` | `true` or a color | none | A glowing outline while it lies on the ground: `true` for the color of its name (white for plain items), one of the 16 chat colors (`gold`, `light_purple`, ...) or `#rrggbb` (glows in the nearest of those). Uses teams on the main scoreboard (`tyramines_glow_<color>`): players shown another scoreboard see white. |
 | `beam` | `true` or a color | none | A column of particles above it while it lies there (64 blocks around), any `#rrggbb`. At most 100 at once, the oldest stops. |
 | `beam-style` | `particles` or `pillar` | `particles` | `pillar`: instead of particles, a full-bright stained glass pillar 40 blocks tall (a block display riding the item, the nearest of the 16 glass colors, seen about 250 blocks away). Needs `beam`. |
 | `show-name` | `true` or text | none | A name floating above it: `true` for the item's own, or MiniMessage with rule placeholders (no command clicks). |
@@ -330,7 +330,7 @@ drop tables. A list that misses doesn't count tries for `pity`.
 ### Item library
 
 Detailed items (names, lore, enchantments, custom data, player heads) don't need to be written out. Hold the
-item and run `/cm item save <name>`; it's stored in `plugins/CataMines/items.yml` and keeps working
+item and run `/mine item save <name>`; it's stored in `plugins/TyraMines/items.yml` and keeps working
 across Minecraft updates. Items can also be written there by hand in `/give` syntax
 (`my_item: { item: "diamond[...]" }`). Use them anywhere an item goes as `@name`:
 
@@ -341,8 +341,8 @@ on-break:
   - give{item=@vip_key}
 ```
 
-`/cm item give <name> [player] [amount]`, `/cm item list`, `/cm item delete <name>`. Saving or deleting an item
-updates the mines that use it; after editing `items.yml` by hand, `/cm reload`. `holding{item=@name}` matches the
+`/mine item give <name> [player] [amount]`, `/mine item list`, `/mine item delete <name>`. Saving or deleting an item
+updates the mines that use it; after editing `items.yml` by hand, `/mine reload`. `holding{item=@name}` matches the
 item exactly.
 
 Drops follow `settings.drops-to`, don't drop in creative mode, and don't depend on the tool (use `if:` or
@@ -362,9 +362,9 @@ drops:
 
 ### Drop tables
 
-`plugins/CataMines/drop-tables.yml` holds named drop lists, written like a mine's `drops:`. Any drops use one with
+`plugins/TyraMines/drop-tables.yml` holds named drop lists, written like a mine's `drops:`. Any drops use one with
 `table: <name>`; tables can use other tables (not themselves). Mines are checked with the tables they use, and
-`/cm reload` re-reads the file.
+`/mine reload` re-reads the file.
 
 ```yaml
 # drop-tables.yml
@@ -387,7 +387,7 @@ mine-defaults:
 
 `holograms:` is a list. Only `world`, `x`, `y` and `z` are needed; the position is the bottom of the hologram (lines
 stack up from there). Text display, item display and block display entities, never saved with the world, plus an
-interaction entity over it that only players with `catamines.hologram` (or `catamines.hologram.<mine>`) see: they
+interaction entity over it that only players with `tyramines.hologram` (or `tyramines.hologram.<mine>`) see: they
 sneak + right click it to open the hologram's menu.
 
 ```yaml
@@ -485,7 +485,7 @@ A hologram shows its own keys, then its preset's, then the `defaults`, then the 
 
 Preset names are lowercase letters, digits, `-` and `_`. A hologram whose preset isn't in `holograms.yml` shows the
 default look (the console says so once). The file is made with the bundled presets when it's missing and never
-changed by updates. `/cm reload` re-reads it and redraws the holograms; with problems, the previous looks stay in use.
+changed by updates. `/mine reload` re-reads it and redraws the holograms; with problems, the previous looks stay in use.
 
 
 ## Roll modes
@@ -559,16 +559,16 @@ settings:
 | `warnings` | `false` | Chat countdown at each of `warning-times` before a timer reset. |
 | `warning-times` | 60s, 20s, 5s | When the warnings come. |
 | `reset-message` | `false` | A message after each reset (any cause). |
-| `countdown` | `none` | A countdown to the next reset for mines with a reset timer: `actionbar` (above the hotbar), `bossbar` (a boss bar that empties as the reset gets closer) or `none`. The action bar one waits 2 seconds after another CataMines text there (hits left, a full inventory, the `actionbar` action). PlaceholderAPI: `%catamines_countdown%` is the text for the mine the player is in or near. |
+| `countdown` | `none` | A countdown to the next reset for mines with a reset timer: `actionbar` (above the hotbar), `bossbar` (a boss bar that empties as the reset gets closer) or `none`. The action bar one waits 2 seconds after another TyraMines text there (hits left, a full inventory, the `actionbar` action). PlaceholderAPI: `%tyramines_countdown%` is the text for the mine the player is in or near. |
 | `bossbar-color` | `green` | The color of the countdown's boss bar: `pink`, `blue`, `red`, `green`, `yellow`, `purple` or `white`. |
 | `bossbar-style` | `progress` | The style of that boss bar: `progress` (solid), or with notches: `notched-6`, `notched-10`, `notched-12` or `notched-20`. |
 | `messages-to` | `"@playersNearMine{d=5}"` | Who gets the warnings and the reset message: any player targeter (see the components table below), like `@playersInMine`, `@playersNearMine{d=10}`, `@playersInRegion{r=top}`, `@world` or `@server`. Run like an `on-warning` rule (no trigger player, from the middle of the mine). |
-| `countdown-to` | `"@playersNearMine{d=5}"` | Who sees the countdown, a targeter like `messages-to`. Placeholders without a mine name (`%catamines_countdown%`, `%catamines_nextreset%`, ...) use the mine whose `countdown-to` picks the player: the one they're in, else the closest. Older files' `broadcast-distance: N` still loads as `@playersNearMine{d=N}` for both. |
+| `countdown-to` | `"@playersNearMine{d=5}"` | Who sees the countdown, a targeter like `messages-to`. Placeholders without a mine name (`%tyramines_countdown%`, `%tyramines_nextreset%`, ...) use the mine whose `countdown-to` picks the player: the one they're in, else the closest. Older files' `broadcast-distance: N` still loads as `@playersNearMine{d=N}` for both. |
 | `warning-text`, `reset-text`, `countdown-text` | language file | Own texts instead of the language file's `mine.*` texts (the same for every player). `<mine>` is the display name, `<time>`/`<time-short>`/`<time-long>` the time left (see "Times"); rule placeholders like `<mine.next-reset>` work too. |
 | `hit-display` | `text` | How the hits left of a block with `hits` are shown to the players hitting it: `text` (floating at the block, each player sees their own), `bossbar`, `actionbar` or `none` (only the cracks). The action bar stays while the player digs the block and is cleared as soon as they stop. |
 | `hit-text` | language file | Own text for that display instead of `mine.hit` (blocks with up to 10 hits) and `mine.hit-many` (more, where the bar of at most 10 squares needs the count). `<hp>` is the hits left, `<max-hp>` all hits, `<bar>` a bar of them. |
 | `hit-range` | none | Players within this many blocks (1 to 64) of a block that was hit see its hits left too, not only the players hitting it; every hit updates it for all of them, and near several such blocks they see the closest one. Without it, only the players hitting a block see it. |
-| `break-requires` | none | Conditions (rule syntax) that must all hold to break a mine block, checked after protection plugins. Bypass: `catamines-admin.bypass` (not in `catamines.*`). |
+| `break-requires` | none | Conditions (rule syntax) that must all hold to break a mine block, checked after protection plugins. Bypass: `tyramines-admin.bypass` (not in `tyramines.*`). |
 | `break-denied` | none | Message when `break-requires` denies a break. |
 
 All settings are optional. What a mine doesn't set comes from `mine-defaults`, then from the defaults above.
@@ -585,7 +585,7 @@ them itself; drops come on top of every mine's own (see "Drops for the whole min
   default warnings off for a mine, `countdown: none` the default countdown.
 
 The defaults are never copied into mine files, so changing them changes every mine that uses them.
-`/cm reload` re-reads them; with problems, the previous defaults stay in use and the problems are listed.
+`/mine reload` re-reads them; with problems, the previous defaults stay in use and the problems are listed.
 
 ## Triggers
 
@@ -660,11 +660,11 @@ variants:
           - message{m="<gold>Special Beacon <gray>resets in 1 minute! Come quick for extra rewards"} @server
 ```
 
-`/cm reset mine:variant` fills that variant once; the variant rolled for the next reset still comes after it.
+`/mine reset mine:variant` fills that variant once; the variant rolled for the next reset still comes after it.
 
 ### Which rules run on a break
 
-When a block breaks, CataMines finds the step it came from: the last step of the last reset whose region
+When a block breaks, TyraMines finds the step it came from: the last step of the last reset whose region
 contains the block and that could have placed it (one of the entries of a `blocks:` step matches it, see
 `match-by`; `pattern:` steps could place anything). With `refill: air`, blocks can be left over from an earlier
 step or an earlier reset, so if no step of the last reset fits, the other steps of its variants are checked, then
@@ -736,7 +736,7 @@ action{arg=value,...} @targeter{arg=value} ?condition{arg=value} ?!negatedCondit
   `"permission{p=vip} || <var.player.level> >= 10"`, `"tool{t=pickaxe} && !(chance{c=50} || permission{p=x})"`.
   The same works in `break-requires` and drop conditions.
 - Names and argument keys are case-insensitive. Unknown actions, targeters, conditions and arguments are reported
-  when the mine loads (in the console and in `/cm info`), with the path to the line.
+  when the mine loads (in the console and in `/mine info`), with the path to the line.
 
 In the mine file, lines don't need YAML quotes when they're in a `-` list (like in MythicMobs), so quotes inside
 them need no escaping:
@@ -748,7 +748,7 @@ do:
 ```
 
 Wrap a line in `'...'` if it contains `: ` or ` #`, starts with `!`, `@`, `&` or `*`, or sits in a `[ ... ]`
-list. Inside a line, values can be quoted with `"` or `'`. CataMines writes lines this way when it saves a file.
+list. Inside a line, values can be quoted with `"` or `'`. TyraMines writes lines this way when it saves a file.
 
 Placeholders in args: `<trigger.name>`, `<trigger.uuid>`, `<stats.blocks>`, `<stats.mine-blocks>`, `<stats.mine-total>`, `<target.name>`, `<mine.name>`, `<mine.display-name>`,
 `<var.scope.name>` (a variable, `0` if not set), `<mine.remaining>`, `<mine.total>`, `<mine.mined>`,
@@ -764,18 +764,18 @@ In texts shown to players (`message`, `actionbar`, `title`, `warning-text`, `res
 instead of formatting the message, so players can't sneak in click events. Color codes in PlaceholderAPI values (like
 rank prefixes) still work, and `<mine.display-name>` and `<param.x>` keep their formatting. In commands, items and
 numbers, PlaceholderAPI values lose quotes, brackets, backslashes and line breaks (`"` `'` `` ` `` `\` `{` `}` `[`
-`]`), so a value a player wrote can't add JSON to a `tellraw` or components to an item; CataMines' own placeholders
+`]`), so a value a player wrote can't add JSON to a `tellraw` or components to an item; TyraMines' own placeholders
 (names, numbers) are put in as they are.
 
 Display names and the texts in `settings` can't have click events that run or suggest commands (links and copying
 still work): they are shown to everyone, and whoever may change them shouldn't get to run commands as the player
 clicking.
 
-Permissions: editing rules in the GUI needs `catamines-admin.rules` (rules can run console commands), blocks and
-patterns with NBT (`{...}`) in `/cm set`, `/cm pattern` and the GUI need `catamines-admin.nbt` (command blocks,
-signs with click events). Both default to op. They have their own name, so `catamines.*` never grants them (also not
-with permission plugins that grant everything starting with `catamines.`): they give console access and have to be
-granted on purpose. `catamines-admin.rules.<mine>` works for one mine.
+Permissions: editing rules in the GUI needs `tyramines-admin.rules` (rules can run console commands), blocks and
+patterns with NBT (`{...}`) in `/mine set`, `/mine pattern` and the GUI need `tyramines-admin.nbt` (command blocks,
+signs with click events). Both default to op. They have their own name, so `tyramines.*` never grants them (also not
+with permission plugins that grant everything starting with `tyramines.`): they give console access and have to be
+granted on purpose. `tyramines-admin.rules.<mine>` works for one mine.
 
 When nobody triggered the event (`on-reset`), `@trigger` runs the action once without a player: console commands
 work, messages go nowhere. To message players on reset (or warn them), use `@playersNearMine` for everyone in or
@@ -809,9 +809,9 @@ Rules can remember numbers and text in variables. A variable's name starts with 
 | `mine.player.` | player in each mine | `mine.player.blocks` |
 
 Player variables belong to the action's target (in `if:`, the player who triggered the rule); without a player they
-are skipped. Variables are kept in `plugins/CataMines/data/variables.yml` and survive restarts. Read them anywhere
-placeholders work with `<var.mine.jackpot>`. PlaceholderAPI: `%catamines_var_global.x%`, `%catamines_var_player.x%`,
-and with the mine first for mine scopes: `%catamines_var_gold:mine.jackpot%`, `%catamines_var_gold:mine.player.blocks%`.
+are skipped. Variables are kept in `plugins/TyraMines/data/variables.yml` and survive restarts. Read them anywhere
+placeholders work with `<var.mine.jackpot>`. PlaceholderAPI: `%tyramines_var_global.x%`, `%tyramines_var_player.x%`,
+and with the mine first for mine scopes: `%tyramines_var_gold:mine.jackpot%`, `%tyramines_var_gold:mine.player.blocks%`.
 
 Math and comparisons work in `compare`, in `setvar`/`addvar` values and in number arguments (`money`, `title`
 times, ...): `+ - * / %`, parentheses, `== != < <= > >=`, `&&` (and), `||` (or), `!` (not). Text compares with
@@ -839,7 +839,7 @@ on-reset:
 
 ### Rule library
 
-Rules used in many places can be written once in `plugins/CataMines/rules.yml` and called from any rule line with
+Rules used in many places can be written once in `plugins/TyraMines/rules.yml` and called from any rule line with
 `rule{r=<name>, <parameter>=<value>}`, like MythicMobs' `skill{s=...}`:
 
 ```yaml
@@ -877,7 +877,7 @@ on-break:
 - `if:`, `do:` and `cooldown:` work like in mine files (the cooldown counts per player in each mine); `match:` and
   `at:` don't. Rules can call other rules.
 - Unknown rule names, unknown or missing parameters and `<param.x>` without a parameter `x` are reported when the
-  mines load. `/cm reload` reloads `rules.yml`.
+  mines load. `/mine reload` reloads `rules.yml`.
 
 ### Delays and sequences
 
@@ -913,7 +913,7 @@ on-warning:
 
 - Lines after a delay see the mine and players as they are then: `<mine.remaining>` has changed, and targeters look
   again (`@playersNearMine` finds whoever is near the mine by then). The block placeholders keep the broken block.
-- What's waiting is dropped if the player who triggered the rule leaves, the mine is deleted or `/cm reload` runs.
+- What's waiting is dropped if the player who triggered the rule leaves, the mine is deleted or `/mine reload` runs.
 - A `delay` written as a rule of its own in a trigger's list (`- delay 2s`, or a rule whose only line is a delay,
   without `if`, `else` or `match`) holds back the rules after it in that list (not the lists of other levels): they
   become its own and run when the delay is over, checked then, with `match:` checked at the break. A `final` rule
@@ -1031,24 +1031,24 @@ on-warning:
 Examples: `break-requires: [ "tool{type=pickaxe}", "enchant{e=efficiency, min=3}" ]` (v2's min-efficiency),
 `if: [ "enchant{e=silk_touch}" ]` / `if: [ "!enchant{e=silk_touch}" ]` for Silk Touch rewards.
 
-Other plugins can register actions, targeters and conditions through `CataMines#getRuleRegistry()` in their
+Other plugins can register actions, targeters and conditions through `TyraMines#getRuleRegistry()` in their
 `onEnable`.
 
 ### Events for other plugins
 
-In `me.catalysmrl.catamines.api.event`, all on the main thread:
+In `com.tyrianplugins.tyramines.api.event`, all on the main thread:
 
 | Event | When | Cancelling |
 |---|---|---|
-| `CataMineResetEvent` | before a reset; `getCause()` | skips the reset (a timer reset waits a full timer cycle) |
-| `CataMineResetCompleteEvent` | after the reset and its `on-reset` rules; `getVariants()`, `getBlocks()` | - |
-| `CataMineBlockBreakEvent` | a player breaks a mine block, before `on-break` rules and custom drops; `getBreakEvent()` | skips the rules and drops (the block still breaks) |
+| `TyraMineResetEvent` | before a reset; `getCause()` | skips the reset (a timer reset waits a full timer cycle) |
+| `TyraMineResetCompleteEvent` | after the reset and its `on-reset` rules; `getVariants()`, `getBlocks()` | - |
+| `TyraMineBlockBreakEvent` | a player breaks a mine block, before `on-break` rules and custom drops; `getBreakEvent()` | skips the rules and drops (the block still breaks) |
 
-Other plugins reset a mine with `CataMines.getInstance().getResetter().reset(mine, ResetCause.PLUGIN)`.
+Other plugins reset a mine with `TyraMines.getInstance().getResetter().reset(mine, ResetCause.PLUGIN)`.
 
 ### Skript
 
-With Skript 2.15 or newer installed, CataMines adds this syntax. An unsupported Skript version only turns it off,
+With Skript 2.15 or newer installed, TyraMines adds this syntax. An unsupported Skript version only turns it off,
 with a line in the console.
 
 | Kind | Syntax |
@@ -1063,11 +1063,11 @@ From a mine's rules, `skript{function=reward, args="5"}` calls for example
 
 ## Language system
 
-**Files.** One file per language in `plugins/CataMines/lang/` (`en.yml`, `de.yml`, ...), grouped by area
+**Files.** One file per language in `plugins/TyraMines/lang/` (`en.yml`, `de.yml`, ...), grouped by area
 (`command`, `gui`, `mine`, `error`). The bundled files are copied once; edits are never overwritten. After a
 plugin update, new keys are added with their default text, and texts the admin never changed get the new default
 (the plugin remembers which defaults it gave the file in `data/lang-defaults/<lang>.yml`; the previous file is kept
-as `<lang>.yml.old`). `/cm reload` re-reads the files and lists problems.
+as `<lang>.yml.old`). `/mine reload` re-reads the files and lists problems.
 
 **Lookup.** A key is looked up in the player's language, then the server's `language`, then the bundled English
 text, so a missing or broken key never shows up as a raw key. `language: auto` uses each player's client language
@@ -1110,7 +1110,7 @@ mine. `on-warning`/`on-reset` stay for anything beyond that (titles, sounds, com
 **Times.** Every time in a message comes in three styles: `<time>` is a clock (`7:45`, `1:02:03`, just `5` under a
 minute), `<time-short>` uses the unit letters from `time.short.*` (`7m45s`), `<time-long>` the words from
 `time.long.<unit>.*` (`7 minutes 45 seconds`). Each unit has a text per number (`1`), per range (`2-4`) or for `other` numbers, with `<n>` for the
-number, so languages with several plural forms can be translated. `/cm timer` takes the short style (`7m30s`).
+number, so languages with several plural forms can be translated. `/mine timer` takes the short style (`7m30s`).
 
 **Counts.** A number placeholder also picks the word that fits it: `<count> <count:rule:rules>` is "1 rule" or
 "5 rules". Languages with more forms give them per number or range, the last one for all other numbers:
@@ -1125,7 +1125,7 @@ language and uses all its placeholders.
 Each file has `format-version`. On load, older files are upgraded step by step by migrators, after backing up
 the original.
 
-Mine files of CataMines 2 (a `Mine:` section) are converted when the mines load (on startup, or `/cm reload <mine>`
+Mine files of CataMines 2 (a `Mine:` section) are converted when the mines load (on startup, or `/mine reload <mine>`
 for a file put there later). The original is kept in `mines/v2-backup/`. A name with characters that aren't allowed
 anymore (spaces) gets `_` instead. What carries over:
 
@@ -1144,10 +1144,10 @@ anymore (spaces) gets `_` instead. What carries over:
 | own messages | `warning-text`, `reset-text`, `countdown-text`; `%mine%`, `%cm%`, `%seconds%`, `/n` and the like become `<mine>`, `<prefix>`, `<time>`, `<newline>`; "default" uses the language file |
 | minimum Efficiency level | `break-requires: enchant{e=efficiency, min=N}` |
 
-The PlaceholderAPI placeholders of CataMines 2 (`%catamines_countdown_<mine>%`, `remainingblocks`, ...) keep working
+The PlaceholderAPI placeholders of CataMines 2 (`%tyramines_countdown_<mine>%`, `remainingblocks`, ...) keep working
 next to the new names.
 
-The mine's own teleport location isn't taken over (`/cm teleport` goes to the top of the mine). Anything that
+The mine's own teleport location isn't taken over (`/mine teleport` goes to the top of the mine). Anything that
 doesn't carry over exactly is listed in the console for that mine. The old `config.yml` and language files aren't
 converted.
 

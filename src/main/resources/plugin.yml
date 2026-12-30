@@ -1,174 +1,177 @@
 name: ${pluginName}
 version: ${version}
-main: me.catalysmrl.catamines.CataMines
+main: com.tyrianplugins.tyramines.TyraMines
 api-version: '1.21'
 authors: [ CatalysmRL (C4t4lysm) ]
 contributors: [ TyrianPlugins ]
-website: https://github.com/tyrianplugins/CataMines
+website: https://github.com/tyrianplugins/TyraMines
 description: ${description}
 load: POSTWORLD
-depend: [ WorldEdit ]
-softdepend: [ PlaceholderAPI , Multiverse-Core , Vault , Skript , WorldGuard , ItemsAdder , Oraxen , Nexo , MMOItems , MythicMobs ]
+softdepend: [ WorldEdit , FastAsyncWorldEdit , PlaceholderAPI , Multiverse-Core , Vault , Skript , WorldGuard , ItemsAdder , Oraxen , Nexo , MMOItems , MythicMobs ]
 
-# Commands are registered with Brigadier in code (/catamines, aliases /cm, /cmine, /cmines).
-# Every command uses catamines.<command>. Mine commands also accept catamines.<command>.<mine>
+# Commands are registered with Brigadier in code (/tyramines, aliases /mine, /cmine, /cmines).
+# Every command uses tyramines.<command>. Mine commands also accept tyramines.<command>.<mine>
 # to grant the command for a single mine only.
 
 permissions:
-  catamines.*:
-    description: Grants access to every command. catamines-admin.rules and catamines-admin.nbt are separate (they give console access, so grant them on purpose), and so is catamines-admin.bypass.
+  tyramines.*:
+    description: Grants access to every command. tyramines-admin.rules and tyramines-admin.nbt are separate (they give console access, so grant them on purpose), and so is tyramines-admin.bypass.
     default: op
     children:
-      catamines.admin: true
-      catamines.help: true
-      catamines.list: true
-      catamines.stats: true
-      catamines.top: true
-      catamines.info: true
-      catamines.quick: true
-      catamines.create: true
-      catamines.delete: true
-      catamines.rename: true
-      catamines.displayname: true
-      catamines.redefine: true
-      catamines.select: true
-      catamines.hologram: true
-      catamines.copy: true
-      catamines.show: true
-      catamines.region: true
-      catamines.variant: true
-      catamines.pattern: true
-      catamines.set: true
-      catamines.unset: true
-      catamines.reset: true
-      catamines.teleport: true
-      catamines.timer: true
-      catamines.remaining: true
-      catamines.worldguard: true
-      catamines.gui: true
-      catamines.settings: true
-      catamines.reload: true
-      catamines.version: true
-      catamines.item: true
-      catamines.var: true
-      catamines.confirm: true
-      catamines.undo: true
-      catamines.redo: true
-      catamines.updates: true
-  catamines.updates:
-    description: Tells you when you join that a new CataMines version is out.
+      tyramines.admin: true
+      tyramines.help: true
+      tyramines.list: true
+      tyramines.stats: true
+      tyramines.top: true
+      tyramines.info: true
+      tyramines.wand: true
+      tyramines.quick: true
+      tyramines.create: true
+      tyramines.delete: true
+      tyramines.rename: true
+      tyramines.displayname: true
+      tyramines.redefine: true
+      tyramines.select: true
+      tyramines.hologram: true
+      tyramines.copy: true
+      tyramines.show: true
+      tyramines.region: true
+      tyramines.variant: true
+      tyramines.pattern: true
+      tyramines.set: true
+      tyramines.unset: true
+      tyramines.reset: true
+      tyramines.teleport: true
+      tyramines.timer: true
+      tyramines.remaining: true
+      tyramines.worldguard: true
+      tyramines.gui: true
+      tyramines.settings: true
+      tyramines.reload: true
+      tyramines.version: true
+      tyramines.item: true
+      tyramines.var: true
+      tyramines.confirm: true
+      tyramines.undo: true
+      tyramines.redo: true
+      tyramines.updates: true
+  tyramines.updates:
+    description: Tells you when you join that a new TyraMines version is out.
     default: op
-  catamines.admin:
+  tyramines.admin:
     description: Lets you target every mine at once with *.
     default: op
-  catamines-admin.bypass:
-    description: Lets you break mine blocks without meeting a mine's break-requires. Not part of catamines.*.
+  tyramines-admin.bypass:
+    description: Lets you break mine blocks without meeting a mine's break-requires. Not part of tyramines.*.
     default: false
-  catamines.help:
+  tyramines.help:
     description: Lets you list all mine commands.
     default: op
-  catamines.list:
+  tyramines.list:
     description: Lets you list all mines.
     default: op
-  catamines.stats:
+  tyramines.stats:
     description: Lets you see how many blocks players mined.
     default: op
-  catamines.top:
+  tyramines.top:
     description: Lets you see the players who mined the most blocks.
     default: op
-  catamines.info:
+  tyramines.info:
     description: Lets you see a mine's regions, variants and state.
     default: op
-  catamines.quick:
+  tyramines.wand:
+    description: Lets you select areas with the selection wand.
+    default: op
+  tyramines.quick:
     description: Lets you make finished mines from presets.
     default: op
-  catamines.create:
+  tyramines.create:
     description: Lets you create mines.
     default: op
-  catamines.delete:
+  tyramines.delete:
     description: Lets you delete mines.
     default: op
-  catamines.rename:
+  tyramines.rename:
     description: Lets you rename a mine.
     default: op
-  catamines.displayname:
+  tyramines.displayname:
     description: Lets you set the display name of a mine.
     default: op
-  catamines.redefine:
+  tyramines.redefine:
     description: Lets you set a region to your selection.
     default: op
-  catamines.copy:
+  tyramines.copy:
     description: Lets you make a new mine as a copy of another.
     default: op
-  catamines.hologram:
+  tyramines.hologram:
     description: Lets you add, remove and change the holograms of mines.
     default: op
-  catamines.select:
-    description: Lets you select a mine's region with WorldEdit.
+  tyramines.select:
+    description: Lets you select a mine's region.
     default: op
-  catamines.show:
+  tyramines.show:
     description: Lets you see the outline of a mine's regions.
     default: op
-  catamines.pattern:
-    description: Lets you fill steps with WorldEdit patterns.
+  tyramines.pattern:
+    description: Lets you fill steps with patterns.
     default: op
-  catamines.region:
+  tyramines.region:
     description: Lets you add and remove regions of a mine.
     default: op
-  catamines.variant:
+  tyramines.variant:
     description: Lets you add, remove, rename and weigh the variants of a mine.
     default: op
-  catamines.set:
-    description: Lets you add blocks, steps and drops to a mine (rules need catamines-admin.rules).
+  tyramines.set:
+    description: Lets you add blocks, steps and drops to a mine (rules need tyramines-admin.rules).
     default: op
-  catamines-admin.rules:
+  tyramines-admin.rules:
     description: Lets you edit the rules of a mine in the GUI. Rules can run console commands, so only give this to people you would give console access.
     default: op
-  catamines-admin.nbt:
-    description: Lets you use blocks with NBT in /cm set and /cm pattern. NBT can hold commands (command blocks, signs), so only give this to people you would give console access.
+  tyramines-admin.nbt:
+    description: Lets you use blocks with NBT in /mine set and /mine pattern. NBT can hold commands (command blocks, signs), so only give this to people you would give console access.
     default: op
-  catamines.unset:
+  tyramines.unset:
     description: Lets you remove blocks from a mine.
     default: op
-  catamines.reset:
+  tyramines.reset:
     description: Lets you reset a mine.
     default: op
-  catamines.teleport:
+  tyramines.teleport:
     description: Lets you teleport to a mine.
     default: op
-  catamines.timer:
+  tyramines.timer:
     description: Lets you set how often a mine resets.
     default: op
-  catamines.remaining:
+  tyramines.remaining:
     description: Lets you set when a mine resets by blocks left.
     default: op
-  catamines.worldguard:
+  tyramines.worldguard:
     description: Lets you create and remove the WorldGuard regions of mines.
     default: op
-  catamines.gui:
+  tyramines.gui:
     description: Lets you open the mine menus. Changes need the permission of the matching command.
     default: op
-  catamines.settings:
+  tyramines.settings:
     description: Lets you change mine settings in the GUI (messages, teleport, drops).
     default: op
-  catamines.reload:
+  tyramines.reload:
     description: Lets you reload all mine files.
     default: op
-  catamines.version:
-    description: Lets you see the versions of CataMines, the server and WorldEdit.
+  tyramines.version:
+    description: Lets you see the versions of TyraMines, the server and WorldEdit.
     default: op
-  catamines.item:
+  tyramines.item:
     description: Lets you save, give and delete library items.
     default: op
-  catamines.var:
+  tyramines.var:
     description: Lets you set, change, remove and look up the variables rules use.
     default: op
-  catamines.confirm:
+  tyramines.confirm:
     description: Lets you confirm actions on many mines.
     default: op
-  catamines.undo:
+  tyramines.undo:
     description: Lets you undo your changes.
     default: op
-  catamines.redo:
+  tyramines.redo:
     description: Lets you redo undone changes.
     default: op

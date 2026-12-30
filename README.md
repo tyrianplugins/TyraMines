@@ -1,21 +1,19 @@
-# CataMines (Tyrian fork)
+# TyraMines
 
-Mines that reset by themselves, for Paper servers. This is a fork of
-[CataMines by CatalysmRL](https://github.com/CatalysmRL/CataMines) that makes setting up a mine one command and fixes
-several bugs. Your existing CataMines 3 mines, settings, permissions and placeholders keep working.
+Mines that reset by themselves, for Paper servers. One jar, no other plugins needed.
 
-**[Download the latest version](https://github.com/tyrianplugins/CataMines/releases/latest)**
+**[Download the latest version](https://github.com/tyrianplugins/TyraMines/releases/latest)**
 
 ## Make a mine
 
-1. Select an area with the WorldEdit wand (`//wand`).
-2. Type `/cm quick gold`.
+1. `/mine wand`, then left click one corner and right click the other.
+2. `/mine quick gold`
 
 That's it: the mine is filled, resets by itself, and players can mine it even in a WorldGuard region. Pick other blocks
-with a preset, like `/cm quick gold diamond`, change anything in `/cm gui`, or take it back with `/cm undo`.
+with a preset, like `/mine quick gold diamond`, change anything in `/mine gui`, or take it back with `/mine undo`.
 
-The presets `starter`, `iron`, `gold`, `diamond` and `nether` are in `plugins/CataMines/presets.yml`. Adding your own
-takes three lines and no reload:
+The presets `starter`, `iron`, `gold`, `diamond` and `nether` are in `plugins/TyraMines/presets.yml`. Adding your own
+takes four lines and no reload:
 
 ```yaml
 emerald:
@@ -28,42 +26,48 @@ emerald:
 
 | Command | What it does |
 |---|---|
-| `/cm quick <mine> [preset]` | Makes a finished mine from your selection |
-| `/cm gui` | Every mine and setting in menus |
-| `/cm set <mine> <block> [weight]` | Adds a block, or changes how common it is |
-| `/cm unset <mine> <block>` | Removes a block |
-| `/cm timer <mine> <10m\|off>` | Resets this often |
-| `/cm remaining <mine> <20%\|off>` | Resets when this much is left |
-| `/cm reset <mine>` | Resets now |
-| `/cm teleport <mine>` | Takes you there |
-| `/cm list`, `/cm delete <mine>` | Lists or deletes mines |
-| `/cm undo` | Takes back your last change |
+| `/mine wand` | Gives you the selection wand |
+| `/mine quick <mine> [preset]` | Makes a finished mine from your selection |
+| `/mine gui` | Every mine and setting in menus |
+| `/mine set <mine> <block> [weight]` | Adds a block, or changes how common it is |
+| `/mine unset <mine> <block>` | Removes a block |
+| `/mine timer <mine> <10m\|off>` | Resets this often |
+| `/mine remaining <mine> <20%\|off>` | Resets when this much is left |
+| `/mine reset <mine>` | Resets now |
+| `/mine teleport <mine>` | Takes you there |
+| `/mine list`, `/mine delete <mine>` | Lists or deletes mines |
+| `/mine undo` | Takes back your last change |
 
-`/cm help 2` and later pages have the rest: several regions, variants, holograms, rules, custom drops. The
-[wiki](https://catalysmrl.github.io/CataMines/) of the original plugin explains those (it doesn't know `/cm quick`).
+`/mine help 2` and later pages have the rest: several regions, variants, holograms, rules, custom drops. The
+[docs](docs/wiki/index.md) explain them. `/tyramines`, `/mines` and `/cm` work too.
 
-Commands need the permission `catamines.<command>`, like `catamines.quick`. Operators have all of them.
+Commands need the permission `tyramines.<command>`, like `tyramines.quick`. Operators have all of them.
 
 ## Requirements
 
 - Paper 1.21 or newer, or a fork like Purpur
 - Java 21 or newer (or whatever your server version needs)
-- [WorldEdit](https://modrinth.com/plugin/worldedit) or
-  [FastAsyncWorldEdit](https://modrinth.com/plugin/fastasyncworldedit) (recommended, resets run in the background)
 
-Optional: WorldGuard, PlaceholderAPI, Vault, Skript, ItemsAdder, Oraxen, Nexo, MMOItems, MythicMobs.
+Optional: [FastAsyncWorldEdit](https://modrinth.com/plugin/fastasyncworldedit) resets mines in the background, and it or
+WorldEdit adds spheres, schematics and more ([full list](docs/wiki/integrations.md#worldedit)). Also works with
+WorldGuard, PlaceholderAPI, Vault, Skript, ItemsAdder, Oraxen, Nexo, MMOItems and MythicMobs.
 
-## Switching from the original
+## Coming from CataMines 3
 
-Stop the server, back up `plugins/CataMines/`, replace the jar, start. What changed is in the
-[changelog](CHANGELOG.md).
+Stop the server, back up `plugins/CataMines`, replace the CataMines jar with this one and start. The first start copies
+your mines, settings and data; `%catamines_...%` placeholders keep working. You need to change:
+
+- permissions: `catamines.` is now `tyramines.`
+- WorldGuard regions made with `/cm worldguard`: run `/mine worldguard *` and delete the old `catamines_...` regions
+- plugins using the CataMines API: the package is now `com.tyrianplugins.tyramines.api`
 
 ## Releasing a version
 
 Change `version` in `build.gradle.kts`, add a `## <version>` section to `CHANGELOG.md` and push to `main`. GitHub
 Actions builds it, runs the tests and publishes the release with the jar. Other pushes are only built and tested.
 
-## License
+## License and credits
 
-GNU General Public License v3.0, see [LICENSE.md](LICENSE.md). CataMines is made by CatalysmRL (C4t4lysm) and
-contributors; modified by TyrianPlugins since 2026-12-30.
+GNU General Public License v3.0, see [LICENSE.md](LICENSE.md). TyraMines is a fork of
+[CataMines](https://github.com/CatalysmRL/CataMines) 3.4.2 by CatalysmRL (C4t4lysm) and contributors, modified by
+TyrianPlugins since 2026-12-30.
