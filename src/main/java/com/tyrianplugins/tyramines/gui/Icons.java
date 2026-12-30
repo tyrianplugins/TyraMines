@@ -40,10 +40,15 @@ public final class Icons {
     public static final Icon LIST_MINE_BROKEN = of("gui.list.mine-broken", "mine");
 
     public static final Icon LIST_MINE_ADD = of("gui.list.mine-add");
+    public static final Icon LIST_RESET_ALL = of("gui.list.reset-all", "count");
+    public static final Icon CONFIRM_RESET_ALL = of("gui.confirm.reset-all", "count");
+    public static final Icon PRESET = of("gui.presets.preset", "preset", "blocks", "timer", "remaining");
+    public static final Icon WARP_MINE = of("gui.warp.mine", "display-name", "percent", "next");
 
     // ---- Mine ----
     public static final Icon MINE_COMPOSITION = of("gui.mine.composition", "blocks", "variants");
     public static final Icon MINE_TIMER = of("gui.mine.timer", "timer");
+    public static final Icon TIMER_CHOICE = of("gui.mine.timer-choice", "time");
     public static final Icon MINE_REMAINING = of("gui.mine.remaining", "remaining");
     public static final Icon MINE_RESET_CONDITIONS = of("gui.mine.reset-conditions", "timer", "remaining");
     public static final Icon MINE_SETTINGS = of("gui.mine.settings", "warnings", "reset-message", "countdown");
@@ -53,6 +58,7 @@ public final class Icons {
     public static final Icon MINE_TELEPORT = of("gui.mine.teleport");
     public static final Icon MINE_DELETE = of("gui.mine.delete", "mine");
     public static final Icon MINE_RUNNING = of("gui.mine.running", "left", "total", "percent", "next");
+    public static final Icon MINE_PAUSED = of("gui.mine.paused", "left", "total", "percent");
     public static final Icon MINE_SUSPENDED = of("gui.mine.suspended", "problems", "mine");
 
     // ---- Composition ----

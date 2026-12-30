@@ -72,7 +72,7 @@ public final class MineReader {
     private static final Pattern MATH = Pattern.compile("[<%+*/()^]");
     private static final Set<String> RULE_KEYS = Set.of("match", "if", "do", "else", "final", "at", "every", "cooldown",
             "distance", "region");
-    private static final Set<String> RESET_KEYS = Set.of("timer", "remaining", "remaining-below");
+    private static final Set<String> RESET_KEYS = Set.of("timer", "remaining", "remaining-below", "paused");
     private static final Set<String> SETTINGS_KEYS = Set.of("reset-teleport", "reset-teleport-location", "drops-to",
             "full-inventory", "full-inventory-text", "xp", "drop-multiplier",
             "warnings", "warning-times", "reset-message", "messages-to", "countdown-to", "broadcast-distance", "warning-text", "reset-text",
@@ -1408,7 +1408,14 @@ public final class MineReader {
                 problem(path + "." + key, "'" + raw + "' must be a percent from 0% to 99% (like 25%) or a number of "
                         + "blocks (like 100)");
         }
-        return new ResetConditions(timer, remaining);
+        boolean paused = false;
+        if (map.containsKey("paused")) {
+            if (map.get("paused") instanceof Boolean on)
+                paused = on;
+            else
+                problem(path + ".paused", "'" + map.get("paused") + "' must be true or false");
+        }
+        return new ResetConditions(timer, remaining, paused);
     }
 
     // ---- Triggers and rules ----

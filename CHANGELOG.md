@@ -2,6 +2,15 @@
 
 TyraMines starts from CataMines 3.4.2 by CatalysmRL.
 
+## 1.3.0
+
+**New**
+- `/mines` for players: a menu of the mines they can go to, a click takes them there. Give them `tyramines.warp` for every mine, or `tyramines.warp.<mine>` for one. `/mines <mine>` goes straight to it.
+- Reset times to click: 1, 5, 10, 15, 30 or 60 minutes under **Reset conditions** in a mine's menu. Choose your own with `timer-choices` in `config.yml`. `/tmines timer` suggests them too, and typing `7` offers `7m`.
+- **New mine** in `/tmines gui` lets you pick a preset and shows its blocks and timer.
+- `/tmines pause <mine>` and `/tmines resume <mine>`, or a click on the status dye in a mine's menu: a paused mine keeps its settings but doesn't reset by itself.
+- **Reset all mines** in `/tmines gui`.
+
 ## 1.2.1
 
 **Fixed**

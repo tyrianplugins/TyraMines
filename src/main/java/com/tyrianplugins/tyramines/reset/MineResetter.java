@@ -818,7 +818,7 @@ public final class MineResetter {
     private static final int ROOF_SEARCH = 32;
 
     /** A mine under a roof (a cave, a building): up to the first spot with room to stand, not into the roof. */
-    private static void outOfRoof(Location spot) {
+    public static void outOfRoof(Location spot) {
         Block block = spot.getBlock();
         for (int up = 0; up <= ROOF_SEARCH; up++) {
             Block feet = block.getRelative(BlockFace.UP, up);

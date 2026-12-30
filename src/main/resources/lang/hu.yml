@@ -278,6 +278,7 @@ command:
       none: "-"
     reset-conditions:
       manual: "csak kézzel"
+      paused: "<yellow>szünetel <gray>(<conditions>)"
       timer: "időzítve (<time>)"
       remaining: "ha már csak <amount> blokk maradt"
     content:
@@ -412,6 +413,28 @@ command:
     summary: "Újratöltés, ha már fogytán van"
     usage: "/tmines remaining \\<bánya> \\<25%|100|off>"
 
+  pause:
+    success: "<prefix> <gray>Szüneteltetve: <aqua><mine><gray>. Magától nem töltődik újra, amíg be nem írod: <gold>/tmines resume <mine>"
+    already: "<prefix> <gray>Ez a bánya már szünetel: <aqua><mine>"
+    description: "Szünetelteti a bánya újratöltését. A beállításai megmaradnak, és bányászni is lehet benne."
+    summary: "Újratöltés szüneteltetése"
+    usage: "/tmines pause \\<bánya>"
+
+  resume:
+    success: "<prefix> <aqua><mine> <gray>megint magától töltődik újra. Az időzítő elölről indul."
+    already: "<prefix> <gray>Ez a bánya nem is szünetel: <aqua><mine>"
+    description: "A szüneteltetett bánya megint magától töltődik újra. Az időzítő elölről indul."
+    summary: "Szünet vége"
+    usage: "/tmines resume \\<bánya>"
+
+  warp:
+    success: "<prefix> <gray>Megérkeztél ide: <aqua><mine><gray>. Jó bányászást!"
+    failed: "<prefix> <red>Ide most nem tudsz menni: <gold><mine>"
+    none: "<prefix> <gray>Még nincs olyan bánya, ahová mehetnél."
+    description: "Megmutatja, melyik bányákba mehetsz, és egy kattintással odavisz. Ha nevet is írsz, egyből oda."
+    summary: "Bányamenü a játékosoknak"
+    usage: "/mines [bánya]"
+
   worldguard:
     created: "<prefix> <gray>Kész a WorldGuard-régió (<aqua><mine><gray>): <aqua><regions><gray>. Mostantól bányászhatnak benne a játékosok. A /rg flag paranccsal állíthatod."
     updated: "<prefix> <gray>Az új alakhoz igazítottam (<aqua><mine><gray>): <aqua><regions><gray>. A flagjei maradtak."
@@ -460,6 +483,7 @@ gui:
   value:
     enabled: "<green>be"
     disabled: "<red>ki"
+    paused: "<yellow>szünetel"
     source-mine: "<dark_gray>(ennél a bányánál állítva)"
     source-defaults: "<dark_gray>(alapérték a config.yml-ből)"
     source-step: "<dark_gray>(ennél a lépésnél állítva)"
@@ -595,7 +619,7 @@ gui:
       lore:
         - "<dark_gray><mine>"
         - ""
-        - "<red>Szünetel, <problems> hiba van benne"
+        - "<red>Nem működik, <problems> hiba van benne"
         - "<gray>Lásd: /tmines info <mine> vagy /tmines reload"
         - ""
         - "<yellow>Katt: <gray>megnyitás"
@@ -611,8 +635,38 @@ gui:
         - "<gray>Előbb jelölj ki egy területet. Ha még"
         - "<gray>nincs meg, kapsz hozzá egy pálcát."
         - ""
-        - "<yellow>Bal katt: <gray>kész bánya"
+        - "<yellow>Bal katt: <gray>választás a kész sablonokból"
         - "<yellow>Jobb katt: <gray>üres bánya"
+
+    reset-all:
+      name: "<red>Összes bánya újratöltése"
+      lore:
+        - "<gray>Most azonnal feltölt <count> bányát."
+        - ""
+        - "<yellow>Katt: <gray>mehet"
+    reset-all-done: "<prefix> <green><count> <gray>bánya töltődik újra."
+
+  presets:
+    title: "<dark_gray>Válassz sablont"
+    preset:
+      name: "<aqua><preset>"
+      lore:
+        - "<gray><blocks>"
+        - ""
+        - "<gray>Időzítő: <yellow><timer>"
+        - "<gray>Hátralévő blokkoknál: <yellow><remaining>"
+        - ""
+        - "<yellow>Katt: <gray>bánya ebből a sablonból"
+
+  warp:
+    title: "<dark_gray>Bányák"
+    mine:
+      name: "<aqua><display-name>"
+      lore:
+        - "<gray>Hátralévő blokkok: <green><percent>%"
+        - "<gray>Következő újratöltés: <green><next>"
+        - ""
+        - "<yellow>Katt: <gray>irány a bánya"
 
   mine:
     title: "<dark_gray>Bánya: <mine>"
@@ -665,6 +719,9 @@ gui:
         - "<yellow>Bal katt: <gray>idő beírása"
         - "<yellow>Shift + bal/jobb katt: <gray>+1 / -1 perc"
         - "<yellow>Jobb katt: <gray>kikapcsolás"
+    timer-choice:
+      name: "<yellow>Ennyi időnként: <time>"
+      lore: ["<yellow>Katt: <gray>erre állítja az időzítőt"]
     remaining:
       name: "<gold>Hátralévő blokkoknál: <yellow><remaining>"
       lore:
@@ -719,8 +776,17 @@ gui:
       lore:
         - "<gray>Hátralévő blokkok: <green><left><gray>/<green><total> <gray>(<percent>%)"
         - "<gray>Következő újratöltés: <green><next>"
+        - ""
+        - "<yellow>Katt: <gray>újratöltés szüneteltetése"
+    paused:
+      name: "<yellow>Az újratöltés szünetel"
+      lore:
+        - "<gray>Hátralévő blokkok: <green><left><gray>/<green><total> <gray>(<percent>%)"
+        - "<gray>Magától most nem töltődik újra."
+        - ""
+        - "<yellow>Katt: <gray>folytatás"
     suspended:
-      name: "<gray>A bánya szünetel"
+      name: "<gray>Hibás a bánya"
       lore:
         - "<red><problems> hiba van a bánya fájljában."
         - "<gray>Amíg nem javítod ki, nem töltődik újra,"
@@ -2094,6 +2160,9 @@ gui:
     delete:
       name: "<green><bold>Igen, mehet"
       lore: ["<red>Törli ezt: <mine> <gray>(/tmines undo visszahozza)"]
+    reset-all:
+      name: "<green><bold>Igen, mehet"
+      lore: ["<red>Most újratölt <count> bányát"]
 
 custom:
   example: "<gold>Egy saját szöveg, a bányafájlokban így használhatod: \\<lang:custom.example>"

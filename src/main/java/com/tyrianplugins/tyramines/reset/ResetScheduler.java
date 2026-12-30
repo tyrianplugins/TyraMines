@@ -5,6 +5,7 @@ import com.tyrianplugins.tyramines.api.event.TyraMineResetWarningEvent;
 import com.tyrianplugins.tyramines.apiimpl.MineView;
 import com.tyrianplugins.tyramines.engine.ResetPlan;
 import com.tyrianplugins.tyramines.lang.Lang;
+import com.tyrianplugins.tyramines.model.BlocksLeft;
 import com.tyrianplugins.tyramines.model.MineSettings;
 import com.tyrianplugins.tyramines.rules.RuleDispatcher;
 import com.tyrianplugins.tyramines.runtime.Mine;
@@ -54,6 +55,8 @@ public final class ResetScheduler {
     private final MineResetter resetter;
     /** For mines never reset: when the plugin first saw them, so their timer starts then. */
     private final Map<String, Long> firstSeen = new ConcurrentHashMap<>();
+    /** Mines that were paused at the previous tick, to notice when they go on. Main thread only. */
+    private final Set<String> paused = new HashSet<>();
     /** Seconds left at the previous tick, per mine, to notice when a warning time is passed. */
     private final Map<String, Long> lastSecondsLeft = new ConcurrentHashMap<>();
     /** The tick each mine's countdown was last sent. */
@@ -100,6 +103,10 @@ public final class ResetScheduler {
         List<Mine> secondChanged = new ArrayList<>();
         for (Mine mine : registry.all()) {
             boolean changed = false;
+            if (mine.definition().reset().paused())
+                paused.add(mine.name());
+            else if (paused.remove(mine.name()))
+                resumed(mine, now);
             if (!mine.isResetting()) {
                 OptionalLong next = nextReset(mine, now);
                 if (next.isPresent() && now >= next.getAsLong() && compiled(mine) != null) {
@@ -126,12 +133,25 @@ public final class ResetScheduler {
             secondListeners.forEach(listener -> listener.accept(secondChanged));
         // Deleted or renamed mines
         if (ticks % 20 == 0) {
+            paused.removeIf(name -> registry.get(name).isEmpty());
             countdownAudience.keySet().removeIf(name -> registry.get(name).isEmpty());
             for (String name : List.copyOf(bossBars.keySet())) {
                 if (registry.get(name).isEmpty())
                     hideBossBars(name);
             }
         }
+    }
+
+    /**
+     * A paused mine goes on: its timer starts over, or the reset due since would come right away. With so few blocks
+     * left that it should have reset, it does now, as nobody may be able to mine another one.
+     */
+    private void resumed(Mine mine, long now) {
+        mine.state().skipReset(now);
+        BlocksLeft threshold = mine.definition().reset().remaining();
+        if (threshold != null && mine.state().totalBlocks() > 0 && !mine.isResetting()
+                && threshold.reached(mine.state().remainingBlocks(), mine.state().remainingPercent()))
+            resetter.reset(mine, ResetCause.REMAINING).exceptionally(e -> null); // problems are logged by the resetter
     }
 
     /**
@@ -376,10 +396,10 @@ public final class ResetScheduler {
         return OptionalLong.of((millis + 999) / 1000);
     }
 
-    /** When the timer will reset the mine (epoch millis), or empty if it has no timer. */
+    /** When the timer will reset the mine (epoch millis), or empty if it has no timer or is paused. */
     public OptionalLong nextReset(Mine mine, long now) {
         Duration timer = mine.definition().reset().timer();
-        if (timer == null)
+        if (timer == null || mine.definition().reset().paused())
             return OptionalLong.empty();
         long last = mine.state().lastReset();
         if (last == 0)

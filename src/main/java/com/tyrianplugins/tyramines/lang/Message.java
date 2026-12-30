@@ -188,6 +188,7 @@ public final class Message {
     public static final Message INFO_TIME_RESETTING = of("command.info.time.resetting");
     public static final Message INFO_TIME_NONE = of("command.info.time.none");
     public static final Message INFO_RESET_MANUAL = of("command.info.reset-conditions.manual");
+    public static final Message INFO_RESET_PAUSED = of("command.info.reset-conditions.paused", "conditions");
     public static final Message INFO_RESET_TIMER = of("command.info.reset-conditions.timer", "time");
     public static final Message INFO_RESET_REMAINING = of("command.info.reset-conditions.remaining", "amount");
     public static final Message INFO_CONTENT_EMPTY = of("command.info.content.empty");
@@ -314,6 +315,19 @@ public final class Message {
     public static final Message WORLDGUARD_DESCRIPTION = of("command.worldguard.description");
     public static final Message WORLDGUARD_USAGE = of("command.worldguard.usage");
 
+    public static final Message PAUSE_SUCCESS = of("command.pause.success", "mine");
+    public static final Message PAUSE_ALREADY = of("command.pause.already", "mine");
+    public static final Message PAUSE_DESCRIPTION = of("command.pause.description");
+    public static final Message PAUSE_USAGE = of("command.pause.usage");
+    public static final Message RESUME_SUCCESS = of("command.resume.success", "mine");
+    public static final Message RESUME_ALREADY = of("command.resume.already", "mine");
+    public static final Message RESUME_DESCRIPTION = of("command.resume.description");
+    public static final Message RESUME_USAGE = of("command.resume.usage");
+    public static final Message WARP_SUCCESS = of("command.warp.success", "mine");
+    public static final Message WARP_FAILED = of("command.warp.failed", "mine");
+    public static final Message WARP_NONE = of("command.warp.none");
+    public static final Message WARP_DESCRIPTION = of("command.warp.description");
+    public static final Message WARP_USAGE = of("command.warp.usage");
     public static final Message TELEPORT_SUCCESS = of("command.teleport.success", "mine");
     public static final Message TELEPORT_SUCCESS_OTHER = of("command.teleport.success-other", "player", "mine");
     public static final Message TELEPORT_FAILED = of("command.teleport.failed", "mine", "reason");
@@ -323,6 +337,10 @@ public final class Message {
 
     // ---- GUI (item texts are in gui/Icons) ----
     public static final Message GUI_TITLE_LIST = of("gui.list.title");
+    public static final Message GUI_TITLE_WARP = of("gui.warp.title");
+    public static final Message GUI_TITLE_PRESETS = of("gui.presets.title");
+    public static final Message GUI_RESET_ALL = of("gui.list.reset-all-done", "count");
+    public static final Message GUI_PAUSED = of("gui.value.paused");
     public static final Message GUI_TITLE_MINE = of("gui.mine.title", "mine");
     public static final Message GUI_TITLE_RESET_CONDITIONS = of("gui.reset-conditions.title", "mine");
     public static final Message GUI_TITLE_SETTINGS = of("gui.settings.title", "mine");

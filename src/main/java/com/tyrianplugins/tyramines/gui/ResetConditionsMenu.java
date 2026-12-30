@@ -12,6 +12,8 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
+import java.time.Duration;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -76,6 +78,17 @@ public final class ResetConditionsMenu extends Menu {
             }
             refresh();
         });
+
+        // Ready-made times (timer-choices in config.yml), in the middle of the row
+        List<Duration> choices = plugin.getTimerChoices();
+        for (int i = 0; i < choices.size(); i++) {
+            Duration choice = choices.get(i);
+            set(18 + (9 - choices.size()) / 2 + i, Icons.glow(Icons.item(Material.CLOCK, Icons.TIMER_CHOICE, player,
+                    Lang.get().time(choice.toSeconds(), "short", player)), choice.equals(reset.timer())), type -> {
+                setTimer(choice.toSeconds());
+                refresh();
+            });
+        }
     }
 
     private void setTimer(long seconds) {

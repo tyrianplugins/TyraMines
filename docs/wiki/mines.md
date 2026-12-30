@@ -197,6 +197,7 @@ How `variants-roll` and `steps-roll` pick:
 reset:
   timer: 10m              # s, m, h, d, like 1h30m
   remaining: 25%          # or a number of blocks, like 100
+  paused: true            # optional: no resets by itself for now (/tmines pause)
 ```
 
 Whichever comes first resets the mine. Without either, the mine only resets by command (`/tmines reset`).

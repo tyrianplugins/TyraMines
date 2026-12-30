@@ -158,7 +158,8 @@ public class InfoCommand extends SubCommand {
         reset.timerOptional().ifPresent(timer -> parts.add(Message.INFO_RESET_TIMER.component(sender, Lang.get().time(timer.toSeconds(), "short", sender))));
         reset.remainingOptional().ifPresent(r ->
                 parts.add(Message.INFO_RESET_REMAINING.component(sender, r.toString())));
-        return parts.isEmpty() ? Message.INFO_RESET_MANUAL.component(sender)
+        Component when = parts.isEmpty() ? Message.INFO_RESET_MANUAL.component(sender)
                 : Component.join(JoinConfiguration.commas(true), parts);
+        return reset.paused() ? Message.INFO_RESET_PAUSED.component(sender, when) : when;
     }
 }

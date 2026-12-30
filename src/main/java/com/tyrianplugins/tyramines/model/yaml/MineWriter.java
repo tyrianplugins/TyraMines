@@ -74,6 +74,8 @@ public final class MineWriter {
         Map<String, Object> reset = new LinkedHashMap<>();
         mine.reset().timerOptional().ifPresent(timer -> reset.put("timer", Durations.format(timer)));
         mine.reset().remainingOptional().ifPresent(r -> reset.put("remaining", blocksLeft(r)));
+        if (mine.reset().paused())
+            reset.put("paused", true);
         if (!reset.isEmpty())
             map.put("reset", reset);
 

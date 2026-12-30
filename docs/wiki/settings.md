@@ -105,6 +105,7 @@ made on the next start or `/tmines reload`.
 
 ```yaml
 language: en                # or auto: each player's own language, when there's a file for it
+timer-choices: [1m, 5m, 10m, 15m, 30m, 1h] # reset times to click in the menu; a number alone is minutes
 reset-ms-per-tick: 10       # only without FastAsyncWorldEdit: how much of each tick resets may use
 track-placed-blocks: true   # blocks players place give no rewards when broken again
 update-check: true          # tells the console and players with tyramines.updates about new versions

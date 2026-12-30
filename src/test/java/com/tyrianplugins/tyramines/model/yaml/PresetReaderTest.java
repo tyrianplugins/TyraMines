@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -58,6 +59,32 @@ class PresetReaderTest {
         assertThrows(MineFormatException.class, () -> PresetReader.read("just text"));
         assertEquals(List.of("a: needs blocks"),
                 assertThrows(MineFormatException.class, () -> PresetReader.read("a: 5")).getProblems());
+    }
+
+    @Test
+    void pausedSurvivesTheFile() throws Exception {
+        MineDefinition mine = PresetReader.read("a: { blocks: { stone: 1 }, timer: 5m }").get("a").toMine("test",
+                new RegionDefinition.Cuboid("world", new RegionDefinition.Vec3(0, 0, 0),
+                        new RegionDefinition.Vec3(1, 1, 1)));
+        assertFalse(MineWriter.write(mine).contains("paused"));
+        MineDefinition paused = mine.withReset(mine.reset().withPaused(true));
+        assertEquals(paused, MineReader.read(MineWriter.write(paused), "test"));
+        // Changing the timer doesn't end the pause
+        assertTrue(paused.reset().withTimer(null).withRemaining(BlocksLeft.percent(5)).paused());
+        assertThrows(MineFormatException.class, () -> MineReader.read(
+                MineWriter.write(paused).replace("paused: true", "paused: maybe"), "test"));
+    }
+
+    @Test
+    void timerChoices() {
+        List<String> problems = new ArrayList<>();
+        assertEquals(List.of(Duration.ofSeconds(30), Duration.ofMinutes(5), Duration.ofMinutes(90)),
+                TimerChoices.read(List.of("30s", 5, "5m", "1h30m"), problems));
+        assertEquals(List.of(), problems);
+        assertEquals(List.of(Duration.ofMinutes(1)), TimerChoices.read(List.of("soon", 0, "1m"), problems));
+        assertEquals(2, problems.size());
+        assertEquals(TimerChoices.MAX, TimerChoices.read(List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10), problems).size());
+        assertEquals(3, problems.size());
     }
 
     @Test

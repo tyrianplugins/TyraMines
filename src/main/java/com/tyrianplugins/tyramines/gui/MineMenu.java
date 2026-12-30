@@ -124,11 +124,22 @@ public final class MineMenu extends Menu {
 
         // Status in the corner, like v2
         List<String> problems = plugin.getResetter().problems(mine);
-        set(bar() + ADD, problems.isEmpty()
-                ? Icons.item(Material.LIME_DYE, Icons.MINE_RUNNING, player, mine.state().remainingBlocks(),
-                        mine.state().totalBlocks(), Math.round(mine.state().remainingPercent()),
-                        MineMenus.nextReset(plugin, mine))
-                : Icons.item(Material.GRAY_DYE, Icons.MINE_SUSPENDED, player, problems.size(), name), null);
+        if (!problems.isEmpty()) {
+            set(bar() + ADD, Icons.item(Material.GRAY_DYE, Icons.MINE_SUSPENDED, player, problems.size(), name), null);
+        } else {
+            // Click: pause or resume
+            boolean paused = reset.paused();
+            set(bar() + ADD, paused
+                    ? Icons.item(Material.ORANGE_DYE, Icons.MINE_PAUSED, player, mine.state().remainingBlocks(),
+                            mine.state().totalBlocks(), Math.round(mine.state().remainingPercent()))
+                    : Icons.item(Material.LIME_DYE, Icons.MINE_RUNNING, player, mine.state().remainingBlocks(),
+                            mine.state().totalBlocks(), Math.round(mine.state().remainingPercent()),
+                            MineMenus.nextReset(plugin, mine, player)), type -> {
+                String how = paused ? "resume" : "pause";
+                command(how, name, how + " " + name);
+                refresh();
+            });
+        }
     }
 
     /** An item clicked in the player's inventory becomes the mine's icon. */

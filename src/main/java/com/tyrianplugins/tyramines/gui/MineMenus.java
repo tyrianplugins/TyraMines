@@ -186,9 +186,11 @@ public final class MineMenus {
     }
 
     /** Time until the next timer reset as a clock, or "-". */
-    static String nextReset(TyraMines plugin, Mine mine) {
+    static Object nextReset(TyraMines plugin, Mine mine, Player player) {
         if (mine.isResetting())
             return "...";
+        if (mine.definition().reset().paused())
+            return Message.GUI_PAUSED.component(player);
         OptionalLong seconds = plugin.getResetScheduler().secondsUntilReset(mine, System.currentTimeMillis());
         return seconds.isEmpty() ? "-" : Lang.get().time(seconds.getAsLong(), "clock", null);
     }

@@ -59,7 +59,8 @@ Open `/tmines gui` and click your mine:
 |---|---|
 | **Blocks** | The mine's variants, their steps and block lists. Add a block by clicking it in your inventory. |
 | **Regions** | Add, move or remove the mine's areas. |
-| **Reset conditions** | The timer and the percentage of blocks left. |
+| **Reset conditions** | The timer, with times to click, and the percentage of blocks left. |
+| The dye in the corner | The mine's status. Click it to pause or resume its resets. |
 | **Settings** | Warnings, the countdown, the reset message, who can mine, where drops go and more. **More settings** in there has your own texts, the drop multiplier and the glow settings. In there too: the mine's [holograms](mines.md#holograms). |
 | **Rules** | Rewards and effects, see [How rules work](rules/index.md). |
 | **Drops of every block** | [Drops](drops.md#drops-for-the-whole-mine) every block of the mine has, on top of its own. |

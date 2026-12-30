@@ -9,7 +9,7 @@ description: ${description}
 load: POSTWORLD
 softdepend: [ WorldEdit , FastAsyncWorldEdit , PlaceholderAPI , Multiverse-Core , Vault , Skript , WorldGuard , ItemsAdder , Oraxen , Nexo , MMOItems , MythicMobs ]
 
-# Commands are registered with Brigadier in code (/tyramines, aliases /tmines, /cm).
+# Commands are registered with Brigadier in code (/tyramines, aliases /tmines, /cm; /mines for players).
 # Every command uses tyramines.<command>. Mine commands also accept tyramines.<command>.<mine>
 # to grant the command for a single mine only.
 
@@ -42,6 +42,9 @@ permissions:
       tyramines.unset: true
       tyramines.reset: true
       tyramines.teleport: true
+      tyramines.warp: true
+      tyramines.pause: true
+      tyramines.resume: true
       tyramines.timer: true
       tyramines.remaining: true
       tyramines.worldguard: true
@@ -138,6 +141,15 @@ permissions:
     default: op
   tyramines.teleport:
     description: Lets you teleport to a mine.
+    default: op
+  tyramines.warp:
+    description: Lets you open /mines and teleport to every mine in it. tyramines.warp.<mine> is for one mine only.
+    default: op
+  tyramines.pause:
+    description: Lets you pause a mine's own resets.
+    default: op
+  tyramines.resume:
+    description: Lets you end a mine's pause.
     default: op
   tyramines.timer:
     description: Lets you set how often a mine resets.

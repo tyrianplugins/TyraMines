@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.tyrianplugins"
-version = "1.2.1"
+version = "1.3.0"
 description = "Mines management plugin"
 
 // Supported range follows FastAsyncWorldEdit: 2.16.3 supports Minecraft 1.21 - 26.3.
@@ -128,7 +128,10 @@ tasks {
         testClassesDirs = startupTest.output.classesDirs
         classpath = startupTest.runtimeClasspath
         useJUnitPlatform()
-        testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
+        testLogging {
+            events("passed", "skipped", "failed") // the simulation skips tests that need something it lacks
+            exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        }
     }
 
     check {
