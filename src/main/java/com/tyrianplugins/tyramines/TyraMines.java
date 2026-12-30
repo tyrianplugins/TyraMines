@@ -68,7 +68,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.stream.Stream;
 
-public final class TyraMines extends JavaPlugin {
+public class TyraMines extends JavaPlugin {
 
     private static TyraMines INSTANCE;
 
