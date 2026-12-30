@@ -287,6 +287,13 @@ hologram nearest to you to your eye height, `/tmines hologram remove gold` remov
 the list instead (`/tmines hologram remove gold 2`). Any [placeholder](rules/placeholders.md) of the mine works, `<var...>` and PlaceholderAPI
 too. `<mine.next-reset>` shows `-` for mines without a timer. The countdown changes on the same tick as the boss bar.
 
+### Players on 1.8 to 1.19.3
+
+Players who join with an older Minecraft through ViaVersion see the same text and items as simple name tags below each
+other: sizes, outlines, backgrounds and floating only exist since 1.19.4. This works with ViaVersion on the server, or
+on Velocity with `send-player-details: true` in its config (the default). To edit a hologram from an old version, use
+`/tmines hologram edit <mine>`.
+
 ### In the menu
 
 Sneak + right click a hologram to open its menu. Only players who can change it (permission

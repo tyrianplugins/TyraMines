@@ -4,12 +4,14 @@ import com.tyrianplugins.tyramines.command.TyraCommand;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Starts the plugin on a simulated Paper server without any other plugin: WorldEdit's classes aren't there either. */
+@ExtendWith(NoSkipping.class)
 class StartupTest {
 
     private ServerMock server;

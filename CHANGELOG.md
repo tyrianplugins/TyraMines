@@ -2,6 +2,11 @@
 
 TyraMines starts from CataMines 3.4.2 by CatalysmRL.
 
+## 1.3.1
+
+**Fixed**
+- Players older than 1.19.4 (like 1.8, through ViaVersion) saw all lines of a hologram on top of each other. They now get their own version of it, with the lines below each other. Works with ViaVersion on the server or on Velocity. Sizes, outlines and backgrounds don't exist in those versions.
+
 ## 1.3.0
 
 **New**
