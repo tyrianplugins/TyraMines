@@ -72,7 +72,7 @@ class OldClientsTest {
     }
 
     @Test
-    void rowsAreBelowEachOtherAndOnlyForOldClients() {
+    void rowsAreBelowEachOtherAndChangeWithTheText() {
         PlayerMock old = server.addPlayer();
         PlayerMock modern = server.addPlayer();
         OldHologram hologram = new OldHologram();
