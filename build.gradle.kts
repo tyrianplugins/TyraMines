@@ -49,6 +49,7 @@ val startupTest: SourceSet by sourceSets.creating {
 
 dependencies {
     "startupTestImplementation"(project(":api"))
+    "startupTestImplementation"("io.papermc.paper:paper-api:$paperApiVersion")
     "startupTestImplementation"("org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.+")
     "startupTestImplementation"(platform("org.junit:junit-bom:6.1.3"))
     "startupTestImplementation"("org.junit.jupiter:junit-jupiter")
