@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.tyrianplugins"
-version = "1.2.0"
+version = "1.2.1"
 description = "Mines management plugin"
 
 // Supported range follows FastAsyncWorldEdit: 2.16.3 supports Minecraft 1.21 - 26.3.
@@ -40,7 +40,21 @@ repositories {
     maven("https://repo.skriptlang.org/releases") { content { includeGroup("com.github.SkriptLang") } }
 }
 
+// Starts the plugin on a simulated server. On its own classpath: the simulation replaces parts of Adventure that the
+// other tests use for real.
+val startupTest: SourceSet by sourceSets.creating {
+    compileClasspath += sourceSets.main.get().output
+    runtimeClasspath += sourceSets.main.get().output
+}
+
 dependencies {
+    "startupTestImplementation"(project(":api"))
+    "startupTestImplementation"("io.papermc.paper:paper-api:$paperApiVersion")
+    "startupTestImplementation"("org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.+")
+    "startupTestImplementation"(platform("org.junit:junit-bom:6.1.3"))
+    "startupTestImplementation"("org.junit.jupiter:junit-jupiter")
+    "startupTestRuntimeOnly"("org.junit.platform:junit-platform-launcher")
+
     compileOnly("io.papermc.paper:paper-api:$paperApiVersion")
     // First on the classpath: Mythic-Dist bundles an old copy that lacks type-use @Nullable
     compileOnly("org.jetbrains:annotations:26.0.2-1")
@@ -107,6 +121,18 @@ tasks {
 
     test {
         useJUnitPlatform()
+    }
+
+    val startup = register<Test>("startupTest") {
+        description = "Starts the plugin on a simulated server."
+        testClassesDirs = startupTest.output.classesDirs
+        classpath = startupTest.runtimeClasspath
+        useJUnitPlatform()
+        testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
+    }
+
+    check {
+        dependsOn(startup)
     }
 
     jar {
