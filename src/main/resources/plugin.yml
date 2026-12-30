@@ -7,7 +7,7 @@ contributors: [ TyrianPlugins ]
 website: https://github.com/tyrianplugins/TyraMines
 description: ${description}
 load: POSTWORLD
-softdepend: [ WorldEdit , FastAsyncWorldEdit , PlaceholderAPI , Multiverse-Core , Vault , Skript , WorldGuard , ItemsAdder , Oraxen , Nexo , MMOItems , MythicMobs ]
+softdepend: [ WorldEdit , FastAsyncWorldEdit , PlaceholderAPI , Multiverse-Core , Vault , Skript , WorldGuard , ItemsAdder , Oraxen , Nexo , MMOItems , MythicMobs , ViaVersion ]
 
 # Commands are registered with Brigadier in code (/tyramines, aliases /tmines, /cm; /mines for players).
 # Every command uses tyramines.<command>. Mine commands also accept tyramines.<command>.<mine>

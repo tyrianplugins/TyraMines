@@ -35,6 +35,8 @@ import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
@@ -66,6 +68,8 @@ import java.util.regex.Pattern;
  * share one text display, items and blocks have their own. An outline is the same text in the outline color, shifted
  * a pixel in 8 directions, just behind the text. Floating and spinning move every piece together: every
  * {@value #ANIMATION_TICKS} ticks they get where they should be by then, and the client glides there.
+ * <p>
+ * Players with a version before display entities, like 1.8, see an {@link OldHologram} instead.
  */
 public final class Holograms implements Listener {
 
@@ -99,13 +103,15 @@ public final class Holograms implements Listener {
         float scale = 1;
         int rows;
         @Nullable String text;
+        /** The lines of {@link #text}, for {@link OldHologram}. */
+        List<Component> parsed = List.of();
         /** What {@link #text} was made from: the lines with their values, and the language texts. */
         @Nullable List<String> resolved;
         @Nullable Translations translations;
     }
 
     private record Shown(Hologram where, HologramTemplate hologram, Map<String, ItemStack> icons, List<Piece> pieces,
-            List<String> defaultLines, Interaction hitbox) {
+            List<String> defaultLines, Interaction hitbox, OldHologram old) {
 
         boolean valid() {
             return hitbox.isValid() && pieces.stream().allMatch(p -> p.entities.stream().allMatch(Display::isValid));
@@ -114,6 +120,7 @@ public final class Holograms implements Listener {
         void remove() {
             pieces.forEach(p -> p.entities.forEach(Display::remove));
             hitbox.remove();
+            old.remove();
         }
 
         /** The frame each text line shows at this tick, to notice when one changes. */
@@ -141,15 +148,18 @@ public final class Holograms implements Listener {
     private final Map<String, Integer> countdownUpdates = new HashMap<>();
     /** Items and blocks that couldn't be made, warned about once. */
     private final Set<String> warned = new HashSet<>();
+    private final OldClients oldClients;
     private @Nullable BukkitTask task;
 
     public Holograms(Plugin plugin, MineRegistry registry, MineResetter resetter) {
         this.plugin = plugin;
         this.registry = registry;
         this.resetter = resetter;
+        this.oldClients = new OldClients(plugin, this::hideFromOldClients);
     }
 
     public void start() {
+        oldClients.start();
         task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 1, 1);
     }
 
@@ -177,6 +187,69 @@ public final class Holograms implements Listener {
         }
         if (tick % ANIMATION_TICKS == 0)
             animate(tick);
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        hideFromOldClients();
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        oldClients.forget(event.getPlayer());
+    }
+
+    /** Right away; what they see instead comes with the next update, within a second. */
+    private void hideFromOldClients() {
+        List<Player> old = oldPlayers();
+        if (old.isEmpty())
+            return;
+        for (List<@Nullable Shown> list : shown.values())
+            for (Shown s : list)
+                if (s != null)
+                    hide(s, old);
+    }
+
+    private List<Player> oldPlayers() {
+        List<Player> old = new ArrayList<>();
+        for (Player player : Bukkit.getOnlinePlayers())
+            if (oldClients.isOld(player))
+                old.add(player);
+        return old;
+    }
+
+    private void hide(Shown shown, List<Player> players) {
+        for (Player player : players)
+            for (Piece piece : shown.pieces())
+                piece.entities.forEach(entity -> player.hideEntity(plugin, entity));
+    }
+
+    /** Shows the hologram's version for old clients to them, if there are any in its world. */
+    private void showOld(Shown shown, Location at, List<Player> old) {
+        hide(shown, old);
+        List<Player> here = old.stream().filter(player -> player.getWorld().equals(at.getWorld())).toList();
+        shown.old().show(plugin, at, here.isEmpty() ? List.of() : oldRows(shown), here);
+    }
+
+    private static List<OldHologram.Row> oldRows(Shown shown) {
+        List<OldHologram.Row> rows = new ArrayList<>();
+        for (Piece piece : shown.pieces()) {
+            if (piece.item == null) {
+                for (Component line : piece.parsed)
+                    OldHologram.split(line).forEach(row -> rows.add(new OldHologram.Row(row, null, null)));
+                continue;
+            }
+            ItemStack item;
+            if (piece.entities.getFirst() instanceof BlockDisplay block) {
+                Material material = block.getBlock().getMaterial();
+                item = new ItemStack(material.isItem() ? material : Material.BARRIER);
+            } else {
+                item = ((ItemDisplay) piece.entities.getFirst()).getItemStack();
+            }
+            rows.add(new OldHologram.Row(null, item,
+                    piece.item.spinTicks() != null ? piece.item.spinTicks() : shown.hologram().spin()));
+        }
+        return rows;
     }
 
     private static void removeAll(List<@Nullable Shown> list) {
@@ -233,6 +306,7 @@ public final class Holograms implements Listener {
             compiled = null; // shown without placeholders until the mine is fixed
         }
         long tick = Bukkit.getCurrentTick();
+        List<Player> oldPlayers = oldPlayers();
         // The variants the mine has now and the ones the next reset fills, for holograms with show: or hide:
         List<String> nowVariants = null;
         List<String> nextVariants = null;
@@ -289,6 +363,7 @@ public final class Holograms implements Listener {
                     : new RuleContext("hologram", mine, compiled, null, null, at, null, null, Map.of());
             for (Piece piece : old.pieces())
                 showText(piece, hologram, defaultLines, ctx, tick);
+            showOld(old, at, oldPlayers);
             next.add(old);
         }
         removeAll(current.subList(Math.min(wanted.size(), current.size()), current.size()));
@@ -318,7 +393,7 @@ public final class Holograms implements Listener {
             else
                 spawnItem(piece, hologram, icons, at);
         }
-        Shown shown = new Shown(where, hologram, icons, pieces, defaultLines, hitbox(pieces, at));
+        Shown shown = new Shown(where, hologram, icons, pieces, defaultLines, hitbox(pieces, at), new OldHologram());
         pose(shown, tick, 0);
         return shown;
     }
@@ -585,6 +660,7 @@ public final class Holograms implements Listener {
         List<Component> parsed = new ArrayList<>();
         for (String line : lines)
             parsed.add(lang.parseSettingText(line, null));
+        piece.parsed = List.copyOf(parsed);
         Component text = Component.join(JoinConfiguration.newlines(), parsed);
         String key = GsonComponentSerializer.gson().serialize(text);
         if (key.equals(piece.text))
@@ -615,8 +691,10 @@ public final class Holograms implements Listener {
     private void animate(long tick) {
         for (List<@Nullable Shown> list : shown.values()) {
             for (Shown s : list) {
-                if (s != null && s.hologram().animated())
+                if (s != null && s.hologram().animated()) {
                     pose(s, tick + ANIMATION_TICKS, ANIMATION_TICKS);
+                    s.old().spin(tick);
+                }
             }
         }
     }
